@@ -29,4 +29,8 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 
 ## v0.3 / Life → Journey → Postcards
 
-[Current UX revision](docs/2026-12-14-v03-life-postcards-review.md) · [Run instructions](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/README.md) · [Single HTML](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/index.html). Replaces dashboard UX with life anchors, state-driven frog travel and swipeable discovery cards. Domain and 10 mock-DOM checks passed; visual and live-model acceptance remain pending. v0.2 remains available; v0.3 currently uses offline snapshots only.
+[Historical v0.3 UX revision](docs/2026-12-14-v03-life-postcards-review.md) · [Run instructions](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/README.md) · [Single HTML](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/index.html). Replaces dashboard UX with life anchors, state-driven frog travel and swipeable discovery cards. Domain and 10 mock-DOM checks passed; visual and live-model acceptance remain pending. v0.2 remains available; v0.3 currently uses offline snapshots only.
+
+## v0.4 / Living Interest Map — current experience specification
+
+**[产品体验规格 v0.4](docs/2026-12-14-v04-product-experience-spec.md)** · Current product and interaction design baseline: a single lightweight scene, a living interest map (past exploration / current weights / future suggestions), state-driven frog journeys, swipeable discoveries, and a bounded AI pipeline. Supersedes the v0.3 three-screen main flow; ADR-002 and prior evaluation/safety contracts remain in effect. Design agreed in direction; implementation, real-browser and real-model evaluation pending. v0.3 remains runnable as historical baseline.
