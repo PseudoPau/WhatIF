@@ -1,0 +1,11 @@
+function makeDesk(){
+ const questions=[["archive","什么被留下，什么没有被留下？"],["daily","日常什么时候成为风景？"],["sound","看不见的东西如何变得可感知？"],["participate","观看如何成为共同创造？"],["nature","尺度怎样改变我们看到的世界？"],["create","规则怎样成为一种表达？"]];
+ const clean=(x,n=180)=>typeof x==="string"?x.replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim().slice(0,n):"";
+ const init=()=>({version:1,round:0,threads:[],active:null,published:[],attempts:[]});
+ function restore(x){return x&&x.version===1&&Array.isArray(x.threads)&&Array.isArray(x.published)&&Array.isArray(x.attempts)&&Number.isInteger(x.round)?x:init()}
+ function begin(s,region,proposal={}){const r=questions.find(x=>x[0]===region)||questions[0],old=s.threads.find(t=>t.id===s.active),change=!old||old.region!==r[0]||proposal.change===true;const q=clean(proposal.question)||(!change&&old.question)||r[1];if(change){const t={id:"thread-"+(s.round+1),region:r[0],question:q,observations:[],objects:[],status:"open"};if(old)old.status="resting";s.threads.push(t);s.active=t.id}else if(q!==old.question){old.previousQuestion=old.question;old.question=q}return s.threads.find(t=>t.id===s.active)}
+ function context(s){const t=s.threads.find(t=>t.id===s.active);return {question:t?.question||"",region:t?.region||null,observations:t?.observations.slice(-5)||[],objects:t?.objects.slice(-8)||[],recent:s.published.slice(-8).map(x=>({id:x.id,name:x.name,lens:x.lens,region:x.region})),resting:s.threads.filter(x=>x.id!==s.active).slice(-4).map(x=>({region:x.region,question:x.question}))}}
+ function record(s,{region,proposal={},card=null,materials=[],query="",error=""}){const t=begin(s,region,proposal);s.round++;const attempt={round:s.round,thread:t.id,query:clean(query,300),materials:materials.slice(0,8).map(x=>({name:clean(x.name,140),url:x.url,evidence:clean(x.body,500)})),selected:card?.id||null,error:clean(error),at:new Date().toISOString()};s.attempts.push(attempt);if(card){t.objects.push({id:card.id,name:card.name,url:card.url});if(card.lens)t.observations.push(clean(card.lens));const pub={id:card.id,name:card.name,lens:clean(card.lens),url:card.url,region,thread:t.id};s.published.push(pub);card.thread={id:t.id,question:t.question,region}}return card}
+ return {init,restore,context,record}
+}
+export {makeDesk};
