@@ -1,0 +1,245 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What If. / 另一种生活</title><style>
+:root{--paper:#f6f4ea;--ink:#253b30;--muted:#6e796d;--line:#d9dbcc;--green:#365b42;--leaf:#c5d8aa;--red:#ae5b48;--white:#fffdf4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--white);padding:10px 16px;border-radius:12px}button:hover,button:focus-visible{border-color:var(--green)}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b36b45;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1;letter-spacing:-.075em}h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.045em;line-height:1.15;font-weight:650}h3{font-size:20px;line-height:1.25}p{margin-top:8px}.small{font-size:12px;color:var(--muted)}.kicker{font:11px/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.wrap{max-width:1000px;margin:auto;padding:0 24px}.header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 18px;border-bottom:1px solid var(--line);gap:12px}.wordmark small{display:block;margin-top:7px}.nav{display:flex;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}.nav button{flex:1;max-width:220px;background:none;border-color:transparent;border-radius:9px;padding:10px 6px;color:var(--muted);white-space:nowrap}.nav button.active{background:#e4e9d7;color:var(--ink);font-weight:650}.nav span{font-size:11px;margin-left:4px}.pane{padding:32px 0 72px}.hero{max-width:640px;margin-bottom:26px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:600}.primary:hover{background:#477253}.chip{font-size:13px;padding:7px 12px;border-radius:99px}.chip.selected{background:#dce9cb;border-color:#8da578}.paper{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px}.life-layout{display:grid;grid-template-columns:1fr .74fr;gap:20px;align-items:start}textarea{resize:vertical;width:100%;min-height:100px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#fffefa;margin:10px 0 16px}label{display:block;font-size:13px;color:var(--muted)}.life-note{padding:15px 0;border-bottom:1px solid var(--line)}.life-note p{overflow-wrap:anywhere}.life-note:last-child{border:0}.quiet{border:0;background:none;font-size:12px;color:var(--muted);padding:4px 8px}.controls{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}details summary{cursor:pointer;font-size:13px;color:var(--muted)}.field{position:relative;height:140px;margin:10px 0;background:linear-gradient(145deg,#e0e7ca,#ebddc8,#d6c8de);border-radius:12px;touch-action:none;cursor:crosshair}.field:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#72805b55 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#72805b55 50%,transparent 50.3%)}.field span{position:absolute;font-size:11px;pointer-events:none}.field i{position:absolute;width:19px;height:19px;border:2px solid white;box-shadow:0 0 0 1px #895946;background:#bd6d4f;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}input[type=range]{accent-color:var(--green);width:100%}.travel-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.habitat{height:300px;position:relative;overflow:hidden;border-radius:20px;background:#e3e9cd;border:1px solid #cfdab6}.habitat svg.bg{position:absolute;inset:0;width:100%;height:100%}.frog{position:absolute;left:50%;top:57%;width:96px;height:90px;transform:translate(-50%,-80%);padding:0;background:none;border:none;transition:left .7s,top .7s;z-index:2}.frog svg{width:100%;height:100%;overflow:visible}.frog .body{animation:breathe 2.5s infinite ease-in-out;transform-origin:50% 75%}.frog.travel .body,.frog.return .body{animation:hop .7s infinite ease-in-out}.frog.observe .body,.frog.curate .body{animation:look 1.3s infinite ease-in-out}.frog.packing .body{animation:look .65s infinite ease-in-out}.frog .bag,.frog .note{opacity:0}.frog.travel .bag,.frog.packing .bag,.frog.return .bag{opacity:1}.frog.observe .note,.frog.curate .note{opacity:1}.frog.hello .body{animation:hop .4s ease-in-out 2}.frog .eye{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes breathe{50%{transform:scaleY(.96)}}@keyframes hop{50%{transform:translateY(-11px) rotate(-5deg)}}@keyframes look{50%{transform:rotate(-9deg)}}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}.travelcaption{position:absolute;bottom:12px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#586b4c}.progress{display:flex;gap:4px;margin:14px 0}.progress i{height:4px;flex:1;background:#e0dfd0;border-radius:9px}.progress i.on{background:#6d9964}.timeline{padding:2px 0 0 20px;border-left:1px solid #bdcbb2;margin:16px 0 0 7px}.timeline div{position:relative;padding:0 0 18px;font-size:14px}.timeline div:before{content:"";position:absolute;left:-25px;top:7px;background:#809f68;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 4px var(--white)}.timeline strong{display:block}.timeline p{font-size:12px;color:var(--muted);margin-top:2px}.deck{max-width:480px;margin:0 auto;position:relative}.card{background:var(--white);border:1px solid #d5d8c4;border-radius:22px;overflow:hidden;box-shadow:0 9px 0 -5px #e4e7d7,0 17px 0 -11px #d9dfcb;touch-action:pan-y;transition:transform .17s,opacity .17s;position:relative}.card.drag{transition:none}.cover{height:170px;overflow:hidden;background:#dfe5ca;position:relative}.cover svg{width:100%;height:100%;display:block}.cover .label{position:absolute;left:16px;top:15px;padding:5px 9px;background:#fffdf1dd;border-radius:20px;font-size:11px}.cardbody{padding:22px}.cardbody h3{font-size:27px;letter-spacing:-.035em}.why{background:#eef0e2;border-radius:9px;padding:10px 12px;margin:12px 0;color:#52684c;font-size:13px;overflow-wrap:anywhere}.sources{border-top:1px solid var(--line);padding-top:10px;margin-top:15px}.sources a{display:block;margin-top:7px;color:#376653;text-underline-offset:3px}.actions{display:grid;grid-template-columns:1fr .8fr 1fr;gap:10px;margin:20px 0 10px}.actions button{border-radius:99px;font-size:14px;padding:12px 8px}.pass{color:var(--red);border-color:#d9bbaf}.keep{background:var(--green);color:white;border-color:var(--green)}.stamp{position:absolute;z-index:3;top:40px;left:20px;background:#fffdf4;border:2px solid #527b4c;color:#527b4c;font-weight:750;padding:7px 13px;border-radius:6px;transform:rotate(-12deg);opacity:0;pointer-events:none}.stamp.no{border-color:#b46d57;color:#b46d57;left:auto;right:20px;transform:rotate(12deg)}.empty{padding:35px 20px;text-align:center;color:var(--muted);background:#eeefe0;border-radius:18px}.library{max-width:480px;margin:24px auto}.saved-item{padding:12px 0;border-bottom:1px solid var(--line)}.saved-item button{padding:5px 9px;font-size:12px}.detail{max-width:480px;margin:20px auto}.detail .paper{padding:16px}.detail input{width:100%}.hidden,[hidden]{display:none!important}.foot{border-top:1px solid var(--line);padding:15px 0 30px;color:var(--muted);font-size:11px}@media(max-width:700px){.wrap{padding:0 16px}.header{padding-top:18px}.nav{padding:10px 0}.pane{padding-top:24px}.life-layout,.travel-layout{grid-template-columns:1fr}.paper{padding:16px}.habitat{height:260px}.cardbody{padding:18px}.cover{height:145px}.actions{gap:6px}.cardbody h3{font-size:24px}}@media(prefers-reduced-motion:reduce){.frog,.frog *,.card{animation:none!important;transition:none!important}}</style></head><body><div class="wrap"><header class="header"><div class="wordmark"><h1>What If<span style="color:#a97852">.</span></h1><small class="small">一条人生，许多可能。</small></div><span class="small">体验原型 · 资料快照<br>非实时 AI</span></header><nav class="nav" aria-label="三个体验空间"><button id="tab-life" class="active">01 我的生活</button><button id="tab-travel">02 它的旅行</button><button id="tab-inbox">03 它的来信 <span id="badge"></span></button></nav><main>
+<section id="life" class="pane"><div class="hero"><div class="kicker">From your life</div><h2>最近，有什么在你心里？</h2><p class="small">一件正在经历的事，一个没实现的愿望，或者一条当时没有选的路。不必写成任务。</p></div><div class="life-layout"><div class="paper"><div id="types" class="row"></div><textarea id="note" aria-label="写下生活中的一件事" placeholder="例如：最近我在想，如果我做一份完全不同的工作……" maxlength="220"></textarea><label>让它从哪些方向出发？（可多选）</label><div id="topics" class="row" style="margin:8px 0 16px"></div><button id="addLife" class="primary">交给小青蛙 →</button><button id="example" class="quiet">试一个虚构例子</button><p id="lifeError" class="small" role="status"></p><p class="small">文字只保存在本地；当前按你选的主题探索，不会理解自由文本的语义。</p></div><div class="paper"><div class="kicker">Your little collection</div><h3>生活的种子</h3><div id="lifeList"></div><div class="controls"><details><summary>它离我多远？ · 探索条件</summary><div class="field" id="field"><span style="top:6px;left:8px">熟悉 / 现实</span><span style="bottom:6px;right:8px">陌生 / 幻想</span><i id="dot"></i></div><label>熟悉 ↔ 陌生<input id="novelty" type="range" min="0" max="100"></label><label>现实 ↔ 幻想<input id="fiction" type="range" min="0" max="100"></label><label>保守 ↔ 冒险<input id="adventure" type="range" min="0" max="100"></label><label>故事时代 <select id="era"><option>任意</option><option>过去</option><option>现在</option><option>未来</option><option>虚构</option></select></label></details></div><div style="margin-top:15px" class="row"><button id="go" class="primary">看看它的旅行 →</button><button id="clear" class="quiet">清除本地数据</button></div></div></div></section>
+<section id="travel" class="pane" hidden><div class="hero"><div class="kicker">Away from home</div><h2 id="travelTitle">它还在家。</h2><p id="travelWhy" class="small"></p></div><div class="travel-layout"><div><div class="habitat"><svg class="bg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="480" height="300" fill="#e8ebcf"/><path d="M0 150Q130 60 260 128T480 100V300H0Z" fill="#c9d9ad"/><path d="M0 226Q90 150 235 205T480 185V300H0Z" fill="#abc89c"/><path d="M285 229Q335 165 415 194T480 260V300H285Z" fill="#b6d5cc"/><path d="M90 239Q191 202 245 161T373 70" stroke="#f8edcc" stroke-width="16" fill="none" stroke-linecap="round"/><g transform="translate(66 179)"><path d="M0 29V0L33 -23L66 0V29Z" fill="#e1b584" stroke="#857a52"/><path d="M-5 0L33 -29L71 0" fill="#a9694c" stroke="#846744" stroke-width="3"/><rect x="26" y="8" width="14" height="21" rx="2" fill="#7d9068"/></g><g fill="#75966a"><circle cx="380" cy="74" r="20"/><circle cx="400" cy="92" r="16"/><circle cx="42" cy="114" r="16"/><circle cx="455" cy="140" r="22"/></g><g stroke="#9bad78" stroke-width="2"><path d="M160 84v20m-5 -9 5 9 8-12M315 130v18m-6-10 6 10 7-12M58 260v15m-7-8 7 8 7-10"/></g></svg><button class="frog" id="frog" aria-label="小青蛙"><svg viewBox="0 0 90 76" aria-hidden="true"><ellipse cx="45" cy="67" rx="29" ry="5" fill="#55774d" opacity=".17"/><g class="body"><path class="bag" d="M68 36Q83 32 83 51L72 58" fill="#bb6b43" stroke="#5d5139" stroke-width="2"/><ellipse cx="27" cy="59" rx="15" ry="7" fill="#73974f" stroke="#36563b" stroke-width="1.5"/><ellipse cx="63" cy="59" rx="15" ry="7" fill="#73974f" stroke="#36563b" stroke-width="1.5"/><path d="M14 48Q7 29 22 23Q16 7 30 8Q40 8 42 20Q47 15 51 19Q50 6 63 8Q76 9 71 24Q83 31 76 49Q73 65 46 65Q18 66 14 48Z" fill="#a4c77a" stroke="#36563b" stroke-width="2"/><ellipse cx="45" cy="48" rx="22" ry="13" fill="#dce4a5"/><ellipse cx="30" cy="22" rx="6" ry="8" fill="#fff9dc"/><ellipse cx="62" cy="22" rx="6" ry="8" fill="#fff9dc"/><ellipse class="eye" cx="30" cy="22" rx="3" ry="4" fill="#253a30"/><ellipse class="eye" cx="62" cy="22" rx="3" ry="4" fill="#253a30"/><circle cx="22" cy="39" r="4" fill="#e9a383" opacity=".75"/><circle cx="70" cy="39" r="4" fill="#e9a383" opacity=".75"/><path d="M37 36Q46 43 55 36" fill="none" stroke="#36563b" stroke-width="1.8" stroke-linecap="round"/><g class="note"><rect x="55" y="46" width="17" height="15" rx="2" fill="#fffbee" stroke="#687956"/><path d="M58 50H69M58 54H66" stroke="#687956"/></g></g></svg></button><div class="travelcaption"><span>原型世界 · 资料旅程</span><span id="phaseLabel"></span></div></div><div id="progress" class="progress"></div><p id="frogHint" class="small" role="status"></p><div class="row" style="margin-top:12px"><button id="start" class="primary">让它出发</button><button id="pause">暂停</button><button id="step">单步</button><label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div><p class="small" id="budget"></p><button class="quiet" id="fund">补充探索额度</button></div><div class="paper"><div class="kicker">Travel journal</div><h3>这次为什么出发</h3><p id="anchor"></p><div id="timeline" class="timeline"></div><button id="seeMail" class="primary" hidden>打开它的来信 →</button></div></div></section>
+<section id="inbox" class="pane" hidden><div class="hero" style="margin-left:auto;margin-right:auto;max-width:480px"><div class="kicker">Postcards from elsewhere</div><h2>它给你带回了什么？</h2><p class="small">左滑：现在没兴趣。右滑：值得留下。不确定可以稍后再看。</p></div><div class="deck"><div id="deck"></div><div id="actions" class="actions"><button id="pass" class="pass" aria-label="左滑，没有兴趣">← 没兴趣</button><button id="later">稍后</button><button id="keep" class="keep" aria-label="右滑，值得留下">值得留下 →</button></div><div class="row" style="justify-content:space-between"><span id="mailCount" class="small"></span><button id="undo" class="quiet">撤销上次判断</button></div></div><div id="detail" class="detail" hidden></div><div class="library"><details><summary id="libraryTitle">我的收藏</summary><div id="saved"></div></details><details><summary id="laterTitle">稍后再看</summary><div id="deferred"></div></details></div></section>
+</main><footer class="foot">What If / v0.3 · 交互实验 · 当前使用人工选取的公开资料和规则策展；不预测你的人生，不后台运行，不调用真实模型。刷新后保留本地记录。</footer></div><script>const CORPUS=[
+ {
+  "id": "ucl",
+  "title": "生物可附着混凝土",
+  "publisher": "UCL Bartlett",
+  "url": "https://www.ucl.ac.uk/bartlett/research-projects/2024/jul/computational-seeding-bio-receptive-materials",
+  "tags": [
+   "建筑",
+   "植物",
+   "时间"
+  ],
+  "fact": "研究团队在城市环境中对18块面板进行335天暴露实验，监测藻类和苔藓生长。",
+  "lens": "让材料表面成为生长的初始条件",
+  "kind": "conditions",
+  "era": "现在",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "sonfist",
+  "title": "Time Landscape",
+  "publisher": "Public Art Fund",
+  "url": "https://www.publicartfund.org/exhibitions/view/time-landscape/",
+  "tags": [
+   "艺术",
+   "植物",
+   "时间"
+  ],
+  "fact": "Alan Sonfist 的公共艺术项目以重建森林的方式呈现纽约的生态历史。",
+  "lens": "将时间与生态过程纳入作品",
+  "kind": "time",
+  "era": "过去",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "kew",
+  "title": "千年种子库",
+  "publisher": "Royal Botanic Gardens, Kew",
+  "url": "https://www.kew.org/science/collections-and-resources/research-facilities/millennium-seed-bank",
+  "tags": [
+   "植物",
+   "自然",
+   "未来"
+  ],
+  "fact": "Kew 的种子库为野生植物多样性的保护和可持续利用保存种子。",
+  "lens": "保存未来可以重新展开的条件",
+  "kind": "conditions",
+  "era": "未来",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "sound",
+  "title": "自然声景",
+  "publisher": "US National Park Service",
+  "url": "https://www.nps.gov/seki/learn/nature/sound.htm",
+  "tags": [
+   "声音",
+   "自然",
+   "空间"
+  ],
+  "fact": "国家公园管理部门将声景定义为人对声学环境的感知，并指出动物也使用声音进行感知。",
+  "lens": "空间体验可以通过听觉被重新认识",
+  "kind": "perception",
+  "era": "现在",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "chladni",
+  "title": "声音变成图案",
+  "publisher": "Exploratorium",
+  "url": "https://www.exploratorium.edu/exhibits/chladni-singing",
+  "tags": [
+   "声音",
+   "艺术",
+   "材料"
+  ],
+  "fact": "展品用声音使金属板上的沙粒振动，形成可以观察的图案。",
+  "lens": "将不可见的作用转译成可见形态",
+  "kind": "perception",
+  "era": "现在",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "maps",
+  "title": "城市的时间切片",
+  "publisher": "Library of Congress",
+  "url": "https://www.loc.gov/collections/sanborn-maps/articles-and-essays/sanborn-time-series/",
+  "tags": [
+   "建筑",
+   "历史",
+   "时间"
+  ],
+  "fact": "不同年份的 Sanborn 地图可以用于研究同一地点的建筑增建、拆除等变化。",
+  "lens": "借不同时间的记录重构变化过程",
+  "kind": "time",
+  "era": "过去",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "nasa",
+  "title": "宜居带",
+  "publisher": "NASA Science",
+  "url": "https://science.nasa.gov/exoplanets/habitable-zone/",
+  "tags": [
+   "宇宙",
+   "自然",
+   "未来"
+  ],
+  "fact": "宜居带是恒星周围在适当条件下可能允许行星表面存在液态水的区域，并不保证存在生命。",
+  "lens": "可能性需要具体的边界条件",
+  "kind": "conditions",
+  "era": "未来",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "eyes",
+  "title": "漫游系外行星",
+  "publisher": "NASA Science",
+  "url": "https://science.nasa.gov/exoplanets/eyes-on-exoplanets-web/",
+  "tags": [
+   "宇宙",
+   "空间",
+   "艺术"
+  ],
+  "fact": "NASA 的交互式三维应用允许用户探索已知的系外行星系统。",
+  "lens": "把抽象知识变成可进入的空间",
+  "kind": "perception",
+  "era": "现在",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "ucl2",
+  "title": "建筑表面与植物",
+  "publisher": "UCL Bartlett",
+  "url": "https://www.ucl.ac.uk/bartlett/case-studies/2019/oct/ucl-experts-develop-poikilohydric-living-walls-technology-greener-cities",
+  "tags": [
+   "建筑",
+   "材料",
+   "植物"
+  ],
+  "fact": "UCL 的研究使用苔藓和地衣探索可供生物定殖的城市表面。",
+  "lens": "设计表面条件而非预设最终外观",
+  "kind": "conditions",
+  "era": "现在",
+  "origin": "curated_snapshot",
+  "checked": "2026-12-14"
+ }
+];
+CORPUS.push(...[{"id":"odyssey","title":"给自己设计三种不同的人生","publisher":"Stanford Life Design Lab","url":"https://lifedesignlab.stanford.edu/resources","tags":["职业","生活","未来"],"fact":"Odyssey Plans 练习鼓励人们探索多种可能的未来，而不是只规划一条人生道路。","lens":"把人生选择展开成几个平行方案","kind":"career","era":"未来","origin":"curated_snapshot","checked":"2026-12-14"},{"id":"onet","title":"从兴趣出发寻找职业","publisher":"O*NET","url":"https://www.onetonline.org/help/onet/mynextmove","tags":["职业","学习","未来"],"fact":"My Next Move 提供职业信息、兴趣测评和按行业探索职业的入口。","lens":"先了解工作内容，再判断是否值得尝试","kind":"career","era":"现在","origin":"curated_snapshot","checked":"2026-12-14"},{"id":"repair","title":"一起修东西的咖啡馆","publisher":"Repair Café","url":"https://www.repaircafe.org/en/about/","tags":["手作","社交","生活"],"fact":"Repair Café 是让人们一起修理物品、交换技能的免费聚会形式。","lens":"把日常动手变成认识他人的机会","kind":"community","era":"现在","origin":"curated_snapshot","checked":"2026-12-14"},{"id":"park","title":"不必跑步也能参加的社区活动","publisher":"Volunteer.gov.sg","url":"https://www.volunteer.gov.sg/volunteer/opportunity/details/?id=c23de849-62cc-e911-a9e3-c19173e2013b","tags":["户外","社交","生活"],"fact":"新加坡志愿服务平台介绍了由志愿者组织的 parkrun 五公里活动，参加者也可步行或志愿协助。","lens":"从低门槛的共同活动开始认识新的人","kind":"community","era":"现在","origin":"curated_snapshot","checked":"2026-12-14"},{"id":"europeana","title":"从日常物件走入历史","publisher":"Europeana","url":"https://www.europeana.eu/en/collections","tags":["艺术","历史","旅行","学习"],"fact":"Europeana 的数字文化馆藏可以按主题、时期和机构探索，包括艺术与摄影。","lens":"借原始文化素材探索另一种生活","kind":"culture","era":"过去","origin":"curated_snapshot","checked":"2026-12-14"},{"id":"three","title":"把另一种人生画出来","publisher":"Johns Hopkins University","url":"https://imagine.jhu.edu/blog/2024/08/20/the-three-lives-activity-on-demand-activity/","tags":["职业","生活","艺术"],"fact":"该校介绍的 Three Lives Exercise 让参与者构思多个不同的未来版本，源自 Odyssey Plan。","lens":"将模糊的愿望变成可以比较的方案","kind":"career","era":"未来","origin":"curated_snapshot","checked":"2026-12-14"}]);
+function Engine(sources){
+ const topics=[...new Set(sources.flatMap(x=>x.tags))], uniq=a=>[...new Set(a)], clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||0));
+ const modes={career:{title:"如果你去过另一种人生",idea:"不急着作决定。先设想一种不同的工作日常，看看其中哪些部分真的吸引你。",labels:["现有路径","另一条路"],branch:["看看另一种职业","试着学一项技能"],tag:["职业","学习"]},community:{title:"把一个人的兴趣变成一次相遇",idea:"用一件小事作为和陌生人共同活动的起点，而不必一开始就有共同话题。",labels:["独自","共同参与"],branch:["找一种共同活动","从手作开始"],tag:["社交","手作"]},culture:{title:"从一件东西出发，去另一段时间",idea:"把档案里的一个物件与现在的生活并置，观察哪些习惯改变了，哪些没有。",labels:["过去","现在"],branch:["探索一段历史","换个旅行视角"],tag:["历史","旅行"]},conditions:{title:"一间只设计起点的房间",idea:"如果不预设最终形态，而只设置允许变化发生的条件，会得到怎样的空间？",labels:["严格约束","开放条件"],branch:["限制条件","自主生长"],tag:["材料","植物"]},time:{title:"一间由时间完成的档案室",idea:"如果同一地点的不同时间切片可以并置，我们是否会改变对空间的判断？",labels:["单一时刻","多层时间"],branch:["历史切片","未来演化"],tag:["历史","未来"]},perception:{title:"一间可以用耳朵看见的房间",idea:"如果用另一种感官或表征进入空间，原先看不见的关系是否会浮现？",labels:["单一感官","多感官"],branch:["听觉空间","可视化表达"],tag:["声音","艺术"]}};
+ const get=id=>sources.find(x=>x.id===id);
+ const event=(s,type,data={})=>{const e={id:"e"+(++s.seq),tick:s.tick,type,...data};s.events.push(e);return e};
+ function birth(seeds,settings={}){return {schema:2,personaId:"local-frog",seeds:uniq(seeds.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,48))).slice(0,30),own:{},settings:{novelty:38,fiction:28,adventure:40,era:"任意",speed:1,...settings},tick:0,seq:0,phase:"home",budget:12,spent:0,trip:[],visited:{},events:[],artifacts:[],edges:[],selected:null,last:null,notice:null,journey:0,extraSources:[],network:{search:0,model:0},pending:[],focus:null,life:[],ratings:{},taste:{},lifeCursor:0}}
+ function configure(s,k,v){if(["novelty","fiction","adventure"].includes(k))s.settings[k]=clamp(v,0,100);else if(k==="era"&&["任意","过去","现在","未来","虚构"].includes(v))s.settings[k]=v;else if(k==="speed"&&[1,2,4,8].includes(Number(v)))s.settings[k]=Number(v)}
+ function seed(s,t){t=String(t).trim().slice(0,48);if(t&&!s.seeds.includes(t)&&s.seeds.length<30){s.seeds.push(t);event(s,"seed",{text:t});return true}return false}
+ function fund(s,n){n=Math.floor(clamp(n,0,24));if(n){const actual=Math.min(24-s.budget,n);s.budget+=actual;if(actual)event(s,"budget",{amount:actual})}}
+ function rank(s){const p=s.settings,n=p.novelty/100,ad=p.adventure/100,prev=get(s.last);return sources.filter(x=>!s.trip.includes(x.id)).map(x=>{let seedMatch=x.tags.filter(t=>s.seeds.includes(t)).length,own=x.tags.reduce((a,t)=>a+(s.own[t]||0),0),unknown=x.tags.filter(t=>!s.seeds.includes(t)&&!s.own[t]).length,vis=s.visited[x.id]||0,link=prev&&(x.kind===prev.kind||x.tags.some(t=>prev.tags.includes(t)))?1:0;let anchor=s.life?.find(x=>x.id===s.activeLife);let lifeMatch=anchor?x.tags.filter(t=>anchor.tags.includes(t)).length:0;let taste=(s.taste?.[x.kind]||0)*.6;let score=lifeMatch*3.5+taste+seedMatch*(1-n)*3.3+own*.55+unknown*n*2.1+link*(1-ad)*1.8-vis*2.5+(s.focus&&s.journey>=s.focus.targetJourney&&x.tags.includes(s.focus.tag)?2.5:0)+(s.pending?.includes(x.id)?5:0)+(p.era==="任意"||p.era==="虚构"?0:p.era===x.era?2:-1)+((s.tick*17+x.id.charCodeAt(0)*7)%19)/19*ad;return {x,score,reason:{lifeMatch,taste,seedMatch,acquired:Math.round(own*10)/10,unknown,vis,continuity:link,score:Math.round(score*100)/100}}}).sort((a,b)=>b.score-a.score||a.x.id.localeCompare(b.x.id))}
+ function curate(s){const a=s.trip.map(get).filter(Boolean);if(a.length<2)return null;const pair=[...a].sort((x,y)=>x.id.localeCompare(y.id)).map(x=>x.id).join("+");if(s.artifacts.some(x=>x.pair===pair))return null;const shared=a[0].kind===a[1].kind?a[0].kind:a[1].kind;const m=modes[shared];const id="j"+s.journey;const tags=uniq(a.flatMap(x=>x.tags));const artifact={id,pair,lifeId:s.activeLife||null,sourceIds:a.map(x=>x.id),title:m.title,insight:`从「${a[0].lens}」到「${a[1].lens}」，我想把它们放进同一个设计实验。`,idea:(s.settings.fiction>=55||s.settings.era==="虚构"?"虚构场景：在一个想象中的世界里，":"假设实验：")+m.idea,labels:m.labels,branches:m.branch.map((label,i)=>({label,seed:m.tag[i]})),kind:shared,mode:s.settings.fiction>=55||s.settings.era==="虚构"?"fiction":"counterfactual",setting:{...s.settings},tags,level:50,origin:"rule_curated_snapshot",createdTick:s.tick,feedback:[]};return artifact}
+ function step(s){if(s.phase==="home"&&s.budget<2)return false;s.tick++;
+ if(s.phase==="home"){s.journey++;s.trip=[];const available=s.life||[];s.activeLife=available.length?available[(s.lifeCursor++||0)%available.length].id:null;s.phase="packing";event(s,"depart",{journey:s.journey,lifeId:s.activeLife});return true}
+ if(s.phase==="packing"){s.phase="travel";event(s,"travel");return true}
+ if(s.phase==="travel"){if(s.budget<1){s.phase="curate";return true}const r=rank(s)[0];if(!r){s.phase="curate";return true}const prev=s.last;s.last=r.x.id;s.trip.push(r.x.id);s.pending=(s.pending||[]).filter(id=>id!==r.x.id);s.visited[r.x.id]=(s.visited[r.x.id]||0)+1;s.budget--;s.spent++;if(prev&&prev!==r.x.id&&!s.edges.some(e=>e[0]===prev&&e[1]===r.x.id))s.edges.push([prev,r.x.id]);event(s,"discover",{source:r.x.id,reason:r.reason,cost:1});s.phase="observe";return true}
+ if(s.phase==="observe"){s.phase=s.trip.length>=2||s.budget===0?"curate":"travel";event(s,"observe",{source:s.last});return true}
+ if(s.phase==="curate"){const a=curate(s);if(a){s.artifacts.unshift(a);s.selected=a.id;const delta={};for(const t of a.tags){let before=s.own[t]||0;const inc=s.seeds.includes(t)?.2:.65;let after=Math.min(5,Math.round((before+inc)*100)/100);s.own[t]=after;delta[t]=Math.round((after-before)*100)/100}event(s,"curate",{artifact:a.id,delta,sources:a.sourceIds});}else event(s,"quiet",{reason:"素材不足或与已有发现重复"});s.phase="return";return true}
+ if(s.phase==="return"){s.phase="home";s.notice=s.artifacts[0]?.createdTick===s.tick-1?s.artifacts[0].id:null;event(s,"return",{artifact:s.notice});s.last=null;s.trip=[];s.pending=[];if(s.focus&&s.journey>=s.focus.targetJourney)s.focus=null;return true}
+ return false}
+ function feedback(s,id,branch){const a=s.artifacts.find(x=>x.id===id),b=a?.branches[branch];if(!b||a.feedback.includes(branch))return false;a.feedback.push(branch);seed(s,b.seed);s.focus={tag:b.seed,targetJourney:s.journey+1,artifact:id,level:a.level};event(s,"feedback",{artifact:id,branch,seed:b.seed,level:a.level,targetJourney:s.focus.targetJourney});return true}
+ function adjust(s,id,v){const a=s.artifacts.find(x=>x.id===id);if(a)a.level=clamp(v,0,100)}
+ function forget(s,t){if(!s.seeds.includes(t))return false;s.seeds=s.seeds.filter(x=>x!==t);s.events=s.events.filter(e=>e.text!==t&&e.seed!==t);if(s.focus?.tag===t)s.focus=null;event(s,"seedRemoved",{scope:"user_seed_only"});return true}
+ function addSource(x){if(!x||typeof x.id!=="string"||!/^live-[0-9]+$/.test(x.id)||typeof x.title!=="string"||typeof x.fact!=="string"||typeof x.url!=="string"||!/^https:\/\/en\.wikipedia\.org\/\?curid=[0-9]+$/.test(x.url)||!Array.isArray(x.tags)||!x.tags.every(t=>topics.includes(t))||!modes[x.kind]||x.origin!=="live_retrieval")return false;if(!get(x.id)&&sources.length>=69)return false;if(!get(x.id))sources.push({id:x.id,title:x.title.slice(0,180),publisher:"Wikipedia",url:x.url,fact:x.fact.slice(0,900),lens:String(x.lens||"新的资料").slice(0,100),tags:x.tags,kind:x.kind,era:"现在",origin:"live_retrieval",checked:String(x.checked||"").slice(0,30)});return true}
+ function modelReflection(s,id,data){const a=s.artifacts.find(x=>x.id===id);if(!a||a.liveNote||typeof data?.note!=="string"||!data.note.trim())return false;a.liveNote=data.note.slice(0,600);const t=data.nextTopic;if(topics.includes(t)&&a.tags.includes(t)){const before=s.own[t]||0;s.own[t]=Math.min(5,Math.round((before+.25)*100)/100);event(s,"modelReflection",{artifact:id,topic:t,delta:{[t]:Math.round((s.own[t]-before)*100)/100}})}else event(s,"modelReflection",{artifact:id});return true}
+ function life(s,type,note,tags){const allowed=["today","wish","fork"];if(!allowed.includes(type))return false;tags=uniq(tags.filter(t=>topics.includes(t)));note=String(note||"").trim().slice(0,220);if(!tags.length||!note||s.life.length>=20)return false;const x={id:"life-"+(s.seq+1),type,note,tags};s.life.push(x);event(s,"lifeAdded",{lifeId:x.id});return true}
+ function rate(s,id,decision){const a=s.artifacts.find(x=>x.id===id);if(!a||!["keep","pass","later"].includes(decision)||s.ratings[id])return false;s.ratings[id]=decision;if(decision!=="later"){const before=s.taste[a.kind]||0;s.taste[a.kind]=clamp(before+(decision==="keep"?1:-1),-3,3);event(s,"taste",{artifact:id,kind:a.kind,decision,delta:s.taste[a.kind]-before})}else event(s,"taste",{artifact:id,decision,delta:0});return true}
+ function undo(s,id){const a=s.artifacts.find(x=>x.id===id),r=s.ratings[id];if(!a||!r)return false;delete s.ratings[id];s.taste={};for(const x of s.artifacts.slice().reverse()){const v=s.ratings[x.id];if(v&&v!=="later")s.taste[x.kind]=clamp((s.taste[x.kind]||0)+(v==="keep"?1:-1),-3,3)}event(s,"tasteUndo",{artifact:id});return true}
+ function removeLife(s,id){if(!s.life.some(x=>x.id===id))return false;s.life=s.life.filter(x=>x.id!==id);if(s.activeLife===id)s.activeLife=null;for(const a of s.artifacts)if(a.lifeId===id)a.lifeId=null;event(s,"lifeRemoved",{lifeId:id});return true}
+ function load(raw){try{const s=JSON.parse(raw);if(s.schema!==2||s.personaId!=="local-frog"||!Array.isArray(s.events)||!Array.isArray(s.artifacts)||!Array.isArray(s.seeds)||!s.settings||!s.own||!s.visited||!Array.isArray(s.edges)||!Array.isArray(s.trip)||!Number.isInteger(s.budget)||s.budget<0||s.budget>24||!["home","packing","travel","observe","curate","return"].includes(s.phase)||s.artifacts.some(a=>!a.sourceIds?.every(id=>get(id))))return null;s.extraSources=Array.isArray(s.extraSources)?s.extraSources:[];s.network=s.network||{search:0,model:0};s.pending=Array.isArray(s.pending)?s.pending:[];s.focus=s.focus||null;s.life=Array.isArray(s.life)?s.life:[];s.ratings=s.ratings||{};s.taste=s.taste||{};s.lifeCursor=s.lifeCursor||0;return s}catch{return null}}
+ return {sources,topics,get,birth,configure,seed,fund,rank,step,feedback,adjust,forget,addSource,modelReflection,life,rate,undo,removeLife,load};
+}
+
+function UI(){
+const $=id=>document.getElementById(id),E=Engine([...CORPUS]),key="whatif-v03",el=(tag,t,c)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(c)n.className=c;return n},btn=(t,f,c)=>{let b=el("button",t,c);b.type="button";b.onclick=f;return b};
+const types={today:"最近发生",wish:"一直想做",fork:"没走的路"},options=["职业","生活","学习","手作","社交","户外","旅行","艺术","建筑","植物","时间","历史","未来","自然","声音","空间","材料","宇宙"];
+let s=E.birth([]),tab="life",type="today",picks=new Set(),timer,running=false,lastRating=null,selected=null,currentCard=null;
+try{const raw=localStorage.getItem(key);if(raw)s=E.load(raw)||s}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
+const phase={home:"在家",packing:"收拾行囊",travel:"在路上",observe:"停下来观察",curate:"整理发现",return:"正在归来"};
+const show=t=>{tab=t;for(const name of ["life","travel","inbox"]){$(name).hidden=name!==t;$("tab-"+name).className=name===t?"active":""}render()};
+for(const t of ["life","travel","inbox"])$("tab-"+t).onclick=()=>show(t);
+function selectors(){$("types").replaceChildren(...Object.keys(types).map(k=>btn(types[k],()=>{type=k;selectors()},"chip"+(type===k?" selected":""))));$("topics").replaceChildren(...options.map(k=>btn(k,()=>{picks.has(k)?picks.delete(k):picks.add(k);selectors()},"chip"+(picks.has(k)?" selected":""))))}
+function setField(k,v){E.configure(s,k,v);save();fieldRender()}
+function fieldRender(){for(const k of ["novelty","fiction","adventure","era","speed"])$(k).value=s.settings[k];$("dot").style.left=s.settings.novelty+"%";$("dot").style.top=s.settings.fiction+"%"}
+for(const k of ["novelty","fiction","adventure","era","speed"])$(k).oninput=()=>setField(k,$(k).value);
+function point(e){let r=$("field").getBoundingClientRect();setField("novelty",Math.round((e.clientX-r.left)/r.width*100));setField("fiction",Math.round((e.clientY-r.top)/r.height*100))}
+$("field").onpointerdown=e=>{$("field").setPointerCapture(e.pointerId);point(e)};$("field").onpointermove=e=>{if(e.buttons)point(e)};
+$("example").onclick=()=>{type="fork";picks=new Set(["职业","生活","学习"]);$("note").value="如果我没有选择现在的工作，而是去学一门手艺，会是什么样的生活？";selectors()};
+$("addLife").onclick=()=>{if(!E.life(s,type,$("note").value,[...picks])){$("lifeError").textContent="写下一件事，并至少选一个探索方向。最多保存 20 条。";return}$("note").value="";picks.clear();$("lifeError").textContent="";save();selectors();show("travel")};
+$("go").onclick=()=>show("travel");
+function lifeRender(){let r=$("lifeList");r.replaceChildren();if(!s.life.length)r.append(el("p","还没有种子。先告诉它一点你的生活。","small"));for(const x of s.life){let d=el("div",undefined,"life-note");d.append(el("span",types[x.type]+" · "+x.tags.join(" / "),"kicker"),el("p",x.note),btn("移除",()=>{E.removeLife(s,x.id);save();render()},"quiet"));r.append(d)}}
+function schedule(){clearTimeout(timer);if(running)timer=setTimeout(tick,1100/s.settings.speed)}
+function tick(){if(!E.step(s)){running=false;save();render();return}if(s.phase==="home"){running=false}save();render();schedule()}
+$("start").onclick=()=>{if(!s.life.length&&s.phase==="home"){show("life");$("lifeError").textContent="先给它留下一件生活中的事。";return}running=true;tick()};$("pause").onclick=()=>{running=false;clearTimeout(timer);render()};$("step").onclick=()=>{if(!s.life.length&&s.phase==="home"){show("life");return}running=false;clearTimeout(timer);tick()};$("fund").onclick=()=>{E.fund(s,6);save();render()};$("seeMail").onclick=()=>show("inbox");
+$("frog").onclick=()=>{$("frog").classList.add("hello");$("frogHint").textContent=s.phase==="home"?"它抬起头，眨了眨眼。":"它停了一下，然后继续旅行。";setTimeout(()=>$("frog").classList.remove("hello"),850)};
+function travelRender(){let anchor=s.life.find(x=>x.id===s.activeLife),lastDepart=s.events.filter(e=>e.type==="depart").at(-1),lastAnchor=s.life.find(x=>x.id===lastDepart?.lifeId),focus=anchor||lastAnchor;
+$("travelTitle").textContent=s.phase==="home"?(s.journey?"它回家了。":"它还在家。"):({packing:"它在收拾行囊。",travel:"它正在去一个新地方。",observe:"它发现了有意思的东西。",curate:"它正在把发现联系起来。",return:"它带着东西回来了。"})[s.phase];
+$("travelWhy").textContent=s.phase==="home"?"你可以让它再出发，也可以先看看来信。":"这次从你给它的生活线索出发，但并不是执行一条指令。";
+$("anchor").textContent=focus?types[focus.type]+"：「"+focus.note+"」":s.life.length?"下一次会从你留下的生活线索出发。":"还没有生活线索。";
+let xy={home:[24,75],packing:[24,75],travel:[57,51],observe:[72,34],curate:[80,46],return:[45,65]}[s.phase];$("frog").className="frog "+s.phase;$("frog").style.left=xy[0]+"%";$("frog").style.top=xy[1]+"%";$("phaseLabel").textContent=phase[s.phase];
+$("frogHint").textContent=s.last?"它正在关注："+E.get(s.last)?.title:s.phase==="home"?"它可以休息，不必每次都有收获。":"它在寻找值得带回来的发现。";
+$("progress").replaceChildren(...["packing","travel","observe","curate","return","home"].map((k,i)=>{let n=el("i");let pos=["packing","travel","observe","curate","return","home"].indexOf(s.phase);if(s.journey&&i<=pos)n.className="on";return n}));
+let list=$("timeline");list.replaceChildren();const from=lastDepart?s.events.indexOf(lastDepart):s.events.length;for(const e of s.events.slice(from).filter(e=>["depart","discover","curate","return","quiet"].includes(e.type))){let x=e.source?E.get(e.source):null,d=el("div");d.append(el("strong",e.type==="depart"?"从生活线索出发":x?x.title:e.type==="curate"?"把两份资料联系起来":e.type==="return"?"回到家":"这次没有新发现"));if(x)d.append(el("p",x.publisher+" · "+x.lens));list.append(d)}
+$("seeMail").hidden=!s.artifacts.some(a=>!s.ratings[a.id]);$("budget").textContent="本次实验剩余 "+s.budget+" 个资料访问额度 · 页面关闭即停止";$("start").disabled=running||(s.phase==="home"&&s.budget<2);$("start").textContent=s.phase==="home"?"让它出发":"继续旅行";$("pause").disabled=!running;$("step").disabled=running||(s.phase==="home"&&s.budget<2)}
+const sv=(tag,attrs)=>{let n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+function art(a,level=50){let g=sv("svg",{viewBox:"0 0 400 175",preserveAspectRatio:"xMidYMid slice","aria-hidden":"true"});let colors={career:"#e7d5b1",community:"#c9dac1",culture:"#e1d3bf",conditions:"#dce7c0",time:"#ded9c4",perception:"#d3deda"};g.append(sv("rect",{width:400,height:175,fill:colors[a.kind]||"#dfe5cc"}));let n=Math.max(2,Math.round(level/13));if(a.kind==="career"){g.append(sv("path",{d:"M28 151Q125 135 176 90M176 90Q243 55 369 26M176 90Q275 93 370 116M176 90Q244 135 369 160",stroke:"#f9f0db","stroke-width":12,fill:"none","stroke-linecap":"round"}));for(let i=0;i<n;i++)g.append(sv("circle",{cx:175+i*24,cy:90-i*7,r:5+i%3,fill:"#8b9768"}))}
+else if(a.kind==="community"){for(let i=0;i<n+2;i++){let ang=i*2.4,x=200+Math.cos(ang)*82,y=90+Math.sin(ang)*50;g.append(sv("circle",{cx:x,cy:y,r:18,fill:i%2?"#8fae85":"#f4e5bd",stroke:"#718d71"}))}g.append(sv("rect",{x:169,y:62,width:62,height:56,rx:9,fill:"#b5845e"}))}
+else if(a.kind==="time"||a.kind==="culture"){for(let i=0;i<n;i++)g.append(sv("rect",{x:72+i*25,y:22+i*4,width:138,height:112,rx:3,fill:"#f7edcf","fill-opacity":.48,stroke:"#8b9576"}));g.append(sv("path",{d:"M82 118L130 63L162 94L193 72L239 118Z",fill:"#9fb18a"}))}
+else if(a.kind==="perception"){for(let i=0;i<n+2;i++)g.append(sv("ellipse",{cx:200,cy:88,rx:20+i*16,ry:12+i*8,fill:"none",stroke:"#79978a","stroke-width":1.7}));g.append(sv("circle",{cx:200,cy:88,r:5,fill:"#be7452"}))}
+else {g.append(sv("rect",{x:85,y:27,width:230,height:121,rx:5,fill:"#c9c9aa",stroke:"#859676"}));for(let i=0;i<n*5;i++)g.append(sv("circle",{cx:95+i*43%210,cy:37+i*29%100,r:3+i%7,fill:i%2?"#89a66b":"#b0c68c"}))}return g}
+const inbox=()=>s.artifacts.filter(a=>!s.ratings[a.id]&&s.events.some(e=>e.type==="return"&&e.artifact===a.id));
+function rate(decision,id=currentCard){if(!id||!E.rate(s,id,decision))return;lastRating=id;selected=decision==="keep"?id:null;save();render()}
+$("pass").onclick=()=>rate("pass");$("keep").onclick=()=>rate("keep");$("later").onclick=()=>rate("later");$("undo").onclick=()=>{if(lastRating){E.undo(s,lastRating);lastRating=null;selected=null;save();render()}};
+function card(a){let c=el("article",undefined,"card"),cover=el("div",undefined,"cover");cover.append(art(a),el("span",a.mode==="fiction"?"虚构想象":"可能生活 · 推演","label"));let yes=el("div","值得留下","stamp"),no=el("div","现在没兴趣","stamp no");c.append(cover,yes,no);let d=el("div",undefined,"cardbody");d.append(el("div","来自第 "+a.id.slice(1)+" 次旅行","kicker"),el("h3",a.title),el("p",a.idea));const anchor=s.life.find(x=>x.id===a.lifeId);if(anchor)d.append(el("div","从你留下的「"+anchor.note+"」出发","why"));d.append(el("p",a.insight,"small"));let src=el("div",undefined,"sources");src.append(el("span","它找到的真实资料 · 预置快照","kicker"));for(const id of a.sourceIds){let x=E.get(id),link=el("a",x.title+" ↗");link.href=x.url;link.target="_blank";link.rel="noopener noreferrer";src.append(link,el("p",x.fact,"small"))}d.append(src);c.append(d);
+let start=null,dx=0;function reset(){start=null;dx=0;c.classList.remove("drag");c.style.transform="";yes.style.opacity=0;no.style.opacity=0}
+c.onpointerdown=e=>{if(e.target?.closest?.("a,button,input"))return;start={x:e.clientX,y:e.clientY,id:e.pointerId};c.setPointerCapture(e.pointerId);c.classList.add("drag")};c.onpointermove=e=>{if(!start)return;dx=e.clientX-start.x;if(Math.abs(e.clientY-start.y)>Math.abs(dx)*1.4&&Math.abs(dx)<35){reset();return}c.style.transform="translateX("+dx+"px) rotate("+dx/18+"deg)";yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))};c.onpointerup=()=>{if(start&&Math.abs(dx)>80){const direction=dx>0?"keep":"pass";reset();rate(direction,a.id)}else reset()};c.onpointercancel=reset;return c}
+function detail(){const r=$("detail");r.replaceChildren();const a=s.artifacts.find(x=>x.id===selected);r.hidden=!a;if(!a)return;let d=el("div",undefined,"paper"),cover=el("div",undefined,"cover");cover.append(art(a,a.level));d.append(el("div","继续参与 · 概念实验","kicker"),el("h3",a.title),cover,el("p","改变一个条件，看看它可以怎样变化。这是概念图，不是现实预测。","small"));let input=el("input");input.type="range";input.min=0;input.max=100;input.value=a.level;input.setAttribute("aria-label","改变概念实验");input.oninput=()=>{E.adjust(s,a.id,input.value);cover.replaceChildren(art(a,a.level));save()};d.append(input);let row=el("div",undefined,"row");for(let i=0;i<a.branches.length;i++){let b=btn(a.feedback.includes(i)?"已交给它":a.branches[i].label,()=>{E.feedback(s,a.id,i);save();render()},"chip");b.disabled=a.feedback.includes(i);row.append(b)}d.append(row,btn("关闭",()=>{selected=null;detail()},"quiet"));r.append(d)}
+function mailRender(){let a=inbox()[0];currentCard=a?.id||null;$("deck").replaceChildren(a?card(a):el("div","暂时没有新来信。它可以休息，你也可以去过自己的生活。","empty"));$("actions").hidden=!a;$("mailCount").textContent=inbox().length+" 封未读 · "+Object.values(s.ratings).filter(r=>r==="keep").length+" 封收藏";$("undo").disabled=!lastRating;let saved=s.artifacts.filter(a=>s.ratings[a.id]==="keep"),later=s.artifacts.filter(a=>s.ratings[a.id]==="later");$("libraryTitle").textContent="我的收藏 ("+saved.length+")";$("laterTitle").textContent="稍后再看 ("+later.length+")";$("saved").replaceChildren(...saved.map(a=>{let d=el("div",undefined,"saved-item");d.append(el("strong",a.title),btn("打开",()=>{selected=a.id;detail()}));return d}));$("deferred").replaceChildren(...later.map(a=>{let d=el("div",undefined,"saved-item");d.append(el("strong",a.title),btn("重新判断",()=>{E.undo(s,a.id);save();render()}));return d}));detail()}
+$("clear").onclick=()=>{if(confirm("清除所有生活线索、旅行和判断？")){running=false;clearTimeout(timer);s=E.birth([]);lastRating=null;selected=null;localStorage.removeItem(key);show("life")}};
+function render(){$("badge").textContent=inbox().length?"("+inbox().length+")":"";fieldRender();lifeRender();travelRender();if(tab==="inbox")mailRender()}
+selectors();show("life")
+}
+UI();
+</script></body></html>
