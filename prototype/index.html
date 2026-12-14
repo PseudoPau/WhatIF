@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What If. / P0</title><style>
+:root{--bg:#f4f2e9;--ink:#273b30;--muted:#69776b;--line:#c8d0c2;--accent:#bc523a}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font-family:system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 5vw}h1{font-size:clamp(42px,6vw,74px);letter-spacing:-.075em;margin:0;line-height:1}small,.quiet{font-size:12px;color:var(--muted);line-height:1.6}main{padding:24px 5vw;max-width:1500px;margin:auto}.layout{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr) minmax(210px,280px);gap:20px}.panel{border-top:1px solid var(--ink);padding-top:12px;min-width:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:14px}button,input,select{font:inherit;color:inherit}button{border:1px solid var(--line);background:transparent;padding:7px 10px;cursor:pointer;border-radius:3px}button:hover,button.on{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:default}input[type=text],select{background:white;border:1px solid var(--line);padding:7px;max-width:100%}input[type=range]{accent-color:var(--accent);width:100%}.setting{margin:12px 0}.setting label{display:flex;justify-content:space-between;font-size:12px}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.chip{font-size:12px;padding:5px 8px}.map{height:470px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 70%,#d5e1c9,transparent 65%),linear-gradient(120deg,#eceadc,#e0e7dd);border:1px solid var(--line);border-radius:8px}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;transform:translate(-50%,-50%);border:0;background:none;font-size:10px;padding:0;text-align:center;color:var(--muted)}.node:hover{background:none;color:var(--ink)}.dot{display:block;width:10px;height:10px;margin:0 auto 4px;background:var(--bg);border:1px solid #829682;border-radius:50%}.seen .dot{background:#9eb78f;width:14px;height:14px;border-color:var(--ink)}.here .dot{background:var(--accent)}.seen{color:var(--ink)}.sprite{width:58px;height:46px;position:absolute;transform:translate(-50%,-110%);transition:left .75s,top .75s;pointer-events:none;z-index:2}.sprite svg{animation:bob 1.7s ease-in-out infinite}.sprite.travel svg{animation:bob .65s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}.maplabel{position:absolute;top:10px;left:12px;font-size:11px;color:var(--muted)}.status{display:flex;justify-content:space-between;gap:8px;margin:10px 0;font-size:12px}.tag{display:inline-block;padding:3px 5px;border:1px solid var(--line);font-size:10px;color:var(--muted)}.artifact{border:1px solid var(--line);background:#fffdf6;padding:12px;margin:10px 0;max-height:370px;overflow:auto;font-size:13px}.bar{height:5px;background:#dedfd5;margin:4px 0 10px}.bar i{display:block;background:#769a6d;height:100%}.log{max-height:150px;overflow:auto;font-size:11px;color:var(--muted)}.log div{border-bottom:1px solid var(--line);padding:5px}.hidden{display:none!important}.birth{max-width:650px;padding:8vh 0}.birth h2{font-size:30px}.birth input{width:100%;margin:12px 0}@media(max-width:900px){.layout{grid-template-columns:200px minmax(0,1fr)}.right{grid-column:1/-1}.map{height:430px}}@media(max-width:640px){.layout{display:block}.panel{margin-bottom:20px}.map{height:390px}main{padding:16px}}@media(prefers-reduced-motion:reduce){.sprite,.sprite svg{animation:none!important;transition:none}}
+</style></head><body><header><div><h1>What If.</h1><small>A small life, other possible worlds.</small></div><small>LIFE LOOP / P0<br>确定性模拟 · 非真实 AI</small></header><main>
+<section id="birth" class="birth"><h2>它从你这里出发。</h2><p>给它几个兴趣种子，而不是任务。从此，它积累自己的经历。</p><div id="preset" class="row"></div><input id="initial" type="text" placeholder="其他关键词，以逗号分隔"><button id="born">让它诞生 →</button><p class="quiet">只使用内置示例世界，不检索互联网、不调用模型。自定义词仅在匹配示例主题时影响选择。数据保存在此浏览器。</p></section>
+<div id="app" class="layout hidden"><aside class="panel"><h2>01 / 探索场</h2><p class="quiet">改变探索条件，而不是改写它的经历。</p><div id="seeds" class="row"></div><form id="add"><input type="text" id="newSeed" placeholder="新的种子" style="width:65%"><button>＋</button></form><div id="sliders"></div><div class="setting"><label>世界时间</label><select id="era"><option>任意</option><option>过去</option><option>现在</option><option>未来</option><option>虚构</option></select></div><div class="setting"><label>模拟速度</label><select id="speed"><option value="1">1×</option><option value="3">3×</option><option value="8">8×</option></select></div><div class="setting"><label>剩余探索额度 <span id="budget"></span></label><div class="bar"><i id="budgetBar"></i></div></div><p class="quiet">仅页面打开时运行，关闭后不补算。额度为模拟单位。世界耗尽后停止。回看不会改写历史。</p><button id="clear">清除本地数据</button></aside>
+<section class="panel"><h2>02 / 它的世界</h2><div class="map"><svg id="edges" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><span class="maplabel">未走过的路 / POSSIBLE WORLDS</span><div id="nodes"></div><div id="sprite" class="sprite"><svg viewBox="0 0 70 55" aria-label="原创抽象旅行生物"><ellipse cx="35" cy="46" rx="27" ry="4" fill="#5e7965" opacity=".2"/><path d="M11 34 Q4 23 18 20 Q17 5 28 10 Q34 3 40 11 Q53 6 52 23 Q64 25 59 36 Q51 45 35 43 Q19 46 11 34" fill="#a7c88e" stroke="#314c3b" stroke-width="2"/><circle cx="26" cy="23" r="3" fill="#263d2d"/><circle cx="44" cy="23" r="3" fill="#263d2d"/><path d="M29 33 Q35 37 41 33" fill="none" stroke="#314c3b"/><path d="M49 30 Q65 22 65 38 L54 42" fill="#c95136" stroke="#314c3b"/></svg></div></div><div class="status"><strong id="status"></strong><span id="clock"></span></div><div class="row"><button id="run">让它出发</button><button id="step">单步观察</button><button id="pause">暂停</button></div><p id="thought" class="quiet"></p><h3>旅途记录</h3><div id="log" class="log"></div></section>
+<aside class="panel right"><h2>03 / 重逢</h2><div id="finds"></div><h2 style="margin-top:24px">04 / 自己的兴趣</h2><div id="personality" class="quiet"></div><p class="quiet">兴趣权重来自访问节点，并影响后续选择；并非真实人格测评。</p></aside></div></main><script>
+
+const WORLD=[
+["a","会呼吸的建筑",["建筑","生态"],"资料样例","现在",18,23,["b","c","f"],"观察建筑与环境交换物质的关系。"],
+["b","苔藓的时间",["植物","时间"],"资料样例","现在",38,15,["a","d","e"],"从微小生命与表面变化的关系出发，观察时间如何留下痕迹。"],
+["c","未选择的职业",["职业","人生"],"假设","现在",12,57,["a","h","j"],"假设换一条职业道路，比较日常工作、学习门槛与生活节奏。"],
+["d","废墟花园",["生态","建筑"],"假设","未来",56,27,["b","e","g"],"设想废弃建筑多年后成为由植物占领的花园。"],
+["e","石头记得什么",["材料","时间"],"虚构","虚构",76,12,["b","d","k"],"如果石头能记录每一次触碰，材料会不会成为非语言的记忆？"],
+["f","手作与触感",["艺术","材料"],"资料样例","现在",32,49,["a","g","i"],"把手的重复运动看作理解材料的一种方式。"],
+["g","缓慢的城市",["建筑","人生"],"虚构","未来",70,45,["d","f","l"],"想象一座按居民休息、交谈与漫步组织的城市。"],
+["h","山间的日常",["自然","人生"],"假设","现在",16,80,["c","i","j"],"另一种生活节奏也需要新的技能、预算与社交方式。"],
+["i","行走的图书馆",["自然","艺术"],"虚构","虚构",46,76,["f","h","l"],"一个随旅途不断重组藏书的图书馆。"],
+["j","古代旅人的笔记",["历史","人生"],"虚构","过去",31,90,["c","h","k"],"虚构古代旅人的笔记；并非真实史料。"],
+["k","未来的私人博物馆",["艺术","记忆"],"虚构","未来",90,29,["e","j","l"],"把一个人的未走之路收藏为可以重新进入的房间。"],
+["l","另一种问候",["关系","记忆"],"假设","现在",84,80,["g","i","k"],"如果问候不是要求回答，而是分享偶然发现，交流会如何改变？"]
+].map(([id,title,tags,kind,era,x,y,links,note])=>({id,title,tags,kind,era,x,y,links,note}));
+const node=id=>WORLD.find(n=>n.id===id);
+function birth(seeds,settings={}){return {schema:1,seeds:[...seeds],own:{},settings:{novelty:45,fiction:40,adventure:45,era:"任意",speed:1,...settings},phase:"home",current:null,visited:[],events:[],artifacts:[],trip:[],budget:12,tick:0,active:false,selected:null}}
+function choose(s){
+ const p=s.settings,here=node(s.current),nov=p.novelty/100,fic=p.fiction/100,adv=p.adventure/100;
+ return WORLD.filter(n=>!s.visited.includes(n.id)).map(n=>{
+ const inherited=n.tags.filter(t=>s.seeds.includes(t)).length;
+ const acquired=n.tags.reduce((v,t)=>v+(s.own[t]||0),0);
+ const unknown=n.tags.filter(t=>!s.seeds.includes(t)&&!s.own[t]).length;
+ const near=here?.links.includes(n.id)?1:0;
+ const fit=n.kind==="虚构"?fic:n.kind==="资料样例"?1-fic:.55;
+ const era=p.era==="任意"?0:n.era===p.era?2.5:-1.5;
+ const score=inherited*(1-nov)*3.3+acquired*.8+unknown*nov*2.2+near*(1-adv)*2.5+fit*3+era+((s.tick*31+n.id.charCodeAt(0)*13)%97)/97*adv;
+ return {n,score,reason:inherited?"关联用户种子":acquired?"延续自身兴趣":near?"沿发现继续":"进入陌生领域"};
+ }).sort((a,b)=>b.score-a.score||a.n.id.localeCompare(b.n.id))[0]||null;
+}
+function step(s){
+ if(s.phase==="home"&&(!s.budget||!choose(s))){s.active=false;return s}
+ s.tick++;
+ if(s.phase==="home"){s.trip=[];s.phase="travel";s.events.push({tick:s.tick,type:"出发",note:"自行选择方向"});return s}
+ if(s.phase==="travel"){
+  let p=choose(s);
+  if(!p||!s.budget){s.phase="return";return s}
+  let n=p.n;s.current=n.id;s.visited.push(n.id);s.trip.push(n.id);s.budget--;
+  for(let t of n.tags)s.own[t]=Math.min(5,Math.round(((s.own[t]||0)+.8)*10)/10);
+  s.events.push({tick:s.tick,type:"发现",node:n.id,note:p.reason,cost:1});
+  if(s.trip.length>=3||!s.budget||!choose(s))s.phase="return";
+  return s;
+ }
+ if(s.phase==="return"){
+  if(s.trip.length){let n=node(s.trip.at(-1));let a={id:"trip-"+s.tick,nodes:[...s.trip],title:n.title,question:"如果把「"+n.tags.join("」与「")+"」放进自己的生活，还能产生什么可能？",tick:s.tick};s.artifacts.unshift(a);s.selected=a.id;s.events.push({tick:s.tick,type:"重逢",note:"带回 "+s.trip.length+" 个发现"})}
+  s.phase="home";s.current=null;s.trip=[];
+  if(!s.budget||!choose(s))s.active=false;
+ }
+ return s;
+}
+function addSeed(s,t){t=t.trim().slice(0,40);if(t&&!s.seeds.includes(t)){s.seeds.push(t);s.events.push({tick:s.tick,type:"播种",note:t})}}
+
+const $=id=>document.getElementById(id),key="whatif-p0-v1";
+let s=null;try{let v=JSON.parse(localStorage.getItem(key));if(v?.schema===1&&Array.isArray(v.visited)&&v.settings){s=v;s.active=false}}catch{}
+let timer,picks=new Set(["建筑","植物","时间"]);const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{}};const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+function btn(t,f,c){let b=el("button",t,c);b.type="button";b.onclick=f;return b}
+let presets=[...new Set(WORLD.flatMap(n=>n.tags))];function showPresets(){$("preset").replaceChildren(...presets.map(t=>btn(t,()=>{picks.has(t)?picks.delete(t):picks.add(t);showPresets()},"chip"+(picks.has(t)?" on":""))))}showPresets();
+let labels={novelty:"熟悉 ← → 陌生",fiction:"资料样例 ← → 幻想",adventure:"保守 ← → 冒险"};
+for(let [id,label] of Object.entries(labels)){let d=el("div",undefined,"setting"),l=el("label",label),v=el("span"),i=el("input");v.id=id+"V";i.type="range";i.min=0;i.max=100;i.id=id;l.append(v);d.append(l,i);$("sliders").append(d)}
+$("born").onclick=()=>{let seeds=[...new Set([...picks,...$("initial").value.split(/[,，、]/).map(t=>t.trim().slice(0,40)).filter(Boolean)])].slice(0,30);s=birth(seeds.length?seeds:["人生"]);save();render()};
+function render(){
+ $("birth").classList.toggle("hidden",!!s);$("app").classList.toggle("hidden",!s);if(!s)return;
+ $("seeds").replaceChildren(...s.seeds.map(t=>el("span",t,"tag")));
+ for(let id of Object.keys(labels)){$(id).value=s.settings[id];$(id+"V").textContent=s.settings[id]+"%"}$("era").value=s.settings.era;$("speed").value=s.settings.speed;$("budget").textContent=s.budget;$("budgetBar").style.width=s.budget/12*100+"%";
+ let cur=node(s.current),pos=cur||{x:50,y:57};$("sprite").style.left=pos.x+"%";$("sprite").style.top=pos.y+"%";$("sprite").classList.toggle("travel",s.active&&s.phase!=="home");
+ $("edges").replaceChildren();let drawn=new Set;for(let n of WORLD)for(let id of n.links){let pair=[n.id,id].sort().join("");if(drawn.has(pair))continue;drawn.add(pair);let m=node(id),line=document.createElementNS("http://www.w3.org/2000/svg","line"),seen=s.visited.includes(n.id)&&s.visited.includes(id);for(let [k,v] of Object.entries({x1:n.x,y1:n.y,x2:m.x,y2:m.y,stroke:seen?"#78956c":"#bac6b6","stroke-width":".24","stroke-dasharray":seen?"none":"1 1"}))line.setAttribute(k,v);$("edges").append(line)}
+ $("nodes").replaceChildren(...WORLD.map(n=>{let seen=s.visited.includes(n.id),b=btn("",()=>{if(seen){let a=s.artifacts.find(a=>a.nodes.includes(n.id));if(a)s.selected=a.id}else n.tags.forEach(t=>addSeed(s,t));save();render()},"node"+(seen?" seen":"")+(s.current===n.id?" here":""));b.style.left=n.x+"%";b.style.top=n.y+"%";b.title=seen?n.title:"播种："+n.tags.join("/");b.append(el("span","","dot"),el("span",seen?n.title:"· "+n.tags[0]));return b}));
+ $("status").textContent=({home:"在家 · 休息",travel:"在路上 · 漫游",return:"整理发现 · 准备归来"})[s.phase]+(s.active?"":" / 暂停");$("clock").textContent="步 "+s.tick+" · "+s.visited.length+"/"+WORLD.length;$("run").disabled=s.active||(s.phase==="home"&&(!s.budget||!choose(s)));$("step").disabled=s.phase==="home"&&(!s.budget||!choose(s));$("thought").textContent=cur?"它正在关注："+cur.title:s.artifacts.length?"它带回了一些东西。你可以打开，也可以不回应。":"家里很安静，等待一次出发。";
+ $("log").replaceChildren(...s.events.slice().reverse().map(e=>el("div","T"+e.tick+" · "+e.type+" · "+(e.node?node(e.node).title+" / ":"")+e.note)));
+ $("finds").replaceChildren();if(!s.artifacts.length)$("finds").append(el("p","旅途的发现会在这里出现。","quiet"));for(let a of s.artifacts){let card=el("div",undefined,"artifact");card.append(btn(a.title+" / T"+a.tick,()=>{s.selected=s.selected===a.id?null:a.id;save();render()}));if(s.selected===a.id){for(let id of a.nodes){let n=node(id);card.append(el("h3",n.title),el("span",n.kind,"tag"),el("p",n.note))}card.append(el("p",a.question));let branches=[...new Set(a.nodes.flatMap(id=>node(id).links))].filter(id=>!s.visited.includes(id)).slice(0,3);for(let id of branches){let n=node(id);card.append(btn("播种："+n.title,()=>{n.tags.forEach(t=>addSeed(s,t));save();render()},"chip"))}}$("finds").append(card)}
+ $("personality").replaceChildren();let items=Object.entries(s.own).sort((a,b)=>b[1]-a[1]);if(!items.length)$("personality").append(el("p","还没有独立经历。"));for(let [t,v] of items){let bar=el("div",undefined,"bar"),i=el("i");i.style.width=v/5*100+"%";bar.append(i);$("personality").append(el("div",t+" "+v.toFixed(1)),bar)}
+}
+function schedule(){clearTimeout(timer);if(s?.active)timer=setTimeout(()=>{step(s);save();render();schedule()},1800/s.settings.speed)}
+for(let id of [...Object.keys(labels),"era","speed"])$(id).oninput=()=>{s.settings[id]=id==="era"?$(id).value:Number($(id).value);save();render();schedule()};
+$("add").onsubmit=e=>{e.preventDefault();addSeed(s,$("newSeed").value);$("newSeed").value="";save();render()};
+$("run").onclick=()=>{s.active=true;save();render();schedule()};$("pause").onclick=()=>{s.active=false;save();render();schedule()};$("step").onclick=()=>{s.active=false;step(s);save();render();schedule()};$("clear").onclick=()=>{if(confirm("清除全部本地数据？不可撤销。")){clearTimeout(timer);localStorage.removeItem(key);s=null;render()}};render();
+</script></body></html>
