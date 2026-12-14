@@ -4,6 +4,7 @@ const view=()=>({...E.view(s),cap:ports.cap,autonomous:!!ports.autonomous});cons
 const persist=()=>ports.save(s);
 const callPorts=()=>({...ports,model:async(...args)=>{await persist();return ports.model(...args)},search:async(...args)=>{await persist();return ports.search(...args)}});
 async function dispatch(action,p={},signal){
+ if(action==="history")return E.history(s,p);
  if(action==="cancel"){
   if(cancelling)throw Error("正在取消");
   cancelling=true;try{if(active){stopController?.abort();try{await active}catch{}}E.cancel(s);await persist();return view()}finally{cancelling=false}
