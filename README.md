@@ -6,7 +6,7 @@ What If explores a persistent digital persona that wanders through possible live
 
 ## Status · 2026-12-14
 
-Product and architecture review v0.2 complete (desk review). P0 fixed-world simulator exists on [prototype/life-loop](https://github.com/PseudoPau/WhatIF/tree/prototype/life-loop/prototype); real model, new discoveries, background runtime and social exchange are not implemented or validated. No paid services enabled by this review.
+Product and architecture review v0.2 complete. A [source-grounded closure slice](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/prototype/v02/README.md) with frog interaction is now available on prototype/life-loop. 16 grouped domain and 8 mock-DOM checks passed. Actual browser, live model/retrieval, comparative discovery quality, background runtime and social exchange remain unverified or pending. No paid service enabled.
 
 ## Design & production
 
@@ -21,3 +21,8 @@ Product and architecture review v0.2 complete (desk review). P0 fixed-world simu
 M0 baseline/refactor and browser checks → M1 real discovery and curation spike → M2 complete single-persona life loop → M3 local two-persona social experiment → M4 experience iteration and bounded background runtime (if justified).
 M1+M2 constitute the intended minimum product; M3 is a separate validation slice. Use existing open-source components after a small fit test; keep model/harness replaceable. Record real versus simulated behavior, failed tests and costs. Preserve historical design notes.
 
+
+## Implementation evidence
+
+- [ADR-002: Architecture serves the loop](docs/decisions/ADR-002-efficient-closure.md) — current low-overhead implementation decision and limitations.
+- [Run the small version](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/prototype/v02/README.md) · [Retrospective](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/evals/runs/2026-12-14-closure-slice.md).
