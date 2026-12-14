@@ -9,5 +9,5 @@ n.detail.onclick();const t=find(n.sheetBody,x=>x.tagName==="textarea");t.value="
 n.next.onclick();await flush();check("next is a new card, not another vote",JSON.parse(saved).records.length===2&&JSON.parse(saved).records[1].choice===null);
 n.pass.onclick();n.undo.onclick();check("undo clears dislike",JSON.parse(saved).records[1].choice===null);
 n.library.onclick();check("saved archive available",!!find(n.sheetBody,x=>x.tagName==="strong"&&x.textContent.includes("世界")));n.close.onclick();n=boot();await flush();check("reload retains current and prior decisions",JSON.parse(saved).records.length===2&&!!find(n.stage,x=>x.tagName==="h2"));
-for(let i=0;i<7;i++){n.next.onclick();await flush()}check("finite catalog ends without invented cards",JSON.parse(saved).records.length===8&&JSON.parse(saved).current===null);return checks;
+n.map.onclick();check("map opens",n.mapSheet.open&&n.regions.children.length===6);n.closeMap.onclick();for(let i=0;i<7;i++){n.next.onclick();await flush()}check("finite catalog ends without invented cards",JSON.parse(saved).records.length===8&&JSON.parse(saved).current===null);return checks;
 };console.log(await run());
