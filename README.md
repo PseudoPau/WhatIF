@@ -26,3 +26,7 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 
 - [ADR-002: Architecture serves the loop](docs/decisions/ADR-002-efficient-closure.md) — current low-overhead implementation decision and limitations.
 - [Run the small version](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/prototype/v02/README.md) · [Retrospective](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/evals/runs/2026-12-14-closure-slice.md).
+
+## v0.3 / Life → Journey → Postcards
+
+[Current UX revision](docs/2026-12-14-v03-life-postcards-review.md) · [Run instructions](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/README.md) · [Single HTML](https://github.com/PseudoPau/WhatIF/blob/d0d45ea8313c4caa6ff44231621c596ca371621a/prototype/v03/index.html). Replaces dashboard UX with life anchors, state-driven frog travel and swipeable discovery cards. Domain and 10 mock-DOM checks passed; visual and live-model acceptance remain pending. v0.2 remains available; v0.3 currently uses offline snapshots only.
