@@ -75,3 +75,7 @@ D / 体验：同样的卡片比较静态信息流与小猫+地图，判断生命
 
 
 视觉审查 02：详见 [群岛 UI 制作任务书 §8](2026-12-14-v04-archipelago-ui-brief.md#8-视觉审查-02--手绘长卷当前构图方向)；[独立构图样稿](https://github.com/PseudoPau/WhatIF/blob/78d6bf9c70aa74dbc15c4f7524890651ea2cb3a3/prototype/v04/studies/archipelago-study.html) 已提交，未完成产品引擎接入或真实浏览器验收。
+
+
+## 实现进度 / v0.4 验证切片
+[运行说明](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/prototype/v04/README.md) · [整合验证记录](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/evals/runs/2026-12-14-v04-integration.md)。手绘猫群岛、轻量问候/对话、来信、手账、左右评价及尝试结果回写已接同一 backend；默认离线快照，真实模型与公开检索 adapter 可显式启用但未实测。当前固定主题与公共查询目录，暂不实现完整开放世界及后台。现阶段先验证端到端真实浏览器及 AI 产出、独立价值，冻结新增功能。

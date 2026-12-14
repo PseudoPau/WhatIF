@@ -46,3 +46,8 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 ### Differentiation gate (proposed)
 
 [Competitive desk review and overdesign gate](docs/2026-12-14-v04-differentiation-gate.md) — Moonchi/Nomi/Dots/Crate overlap; candidate discovery-to-action loop; cheapest discriminating experiment and stop criteria. No implementation or market validation yet.
+
+
+## v0.4 / Integrated verification slice — current runnable version
+
+[运行说明](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/prototype/v04/README.md) · [整合验证记录](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/evals/runs/2026-12-14-v04-integration.md). The cat/archipelago, conversation, postcards, journal, user judgments and actual-attempt records now use a single local backend and domain engine. Default snapshot mode; explicit opt-in local Ollama + Wikipedia live adapter. Three journeys and feedback persistence tested with actual UI scripts in simulated DOM/transport, 14 grouped domain/adapter, 7 service, 15 integration checks; real browser/HTTP/disk smoke and real model remain unexecuted. No new runtime dependencies or paid calls. Supersedes earlier UI studies for functional verification, not a validated MVP or market claim. Stop adding features; execute real model and isolated comparison next.
