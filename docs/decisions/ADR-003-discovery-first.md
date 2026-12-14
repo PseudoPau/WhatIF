@@ -16,3 +16,7 @@ What If 暂定义为「一个由 AI 持续策展、能够与你共同发展的�
 3. 若普通 AI 已充分满足需求，停在 Skill/Prompt；若主动性有增量，评估持续 agent；只有前台在低摩擦进入、探索乐趣或长期组织上有可观察增量，才继续独立 App。参照 differentiation-gate，不把四张喜欢的卡当市场验证。
 ## 实现状态
 本次仅更新产品决策和文档；v0.4.2 与此前实验分支保留，未重构、未运行真实模型/浏览器、未增加费用。旧旅行规格作为历史设计，不再指导主流程开发。
+
+
+### Discovery 0.1 implementation
+[Run guide and evidence](https://github.com/PseudoPau/WhatIF/blob/56527beddcd1017b2650c9ad4bdef1aba7c8acc4/prototype/discovery/README.md). A separate, lightweight single-card slice with eight editorial seeds (four previously accepted, four new), source entry, neutral next, keep/pass, undo, optional reason, searchable saved/history and local persistence. No cat, map, forced travel or configuration UI. Optional local Ollama + opt-in Brave search adapter; provider may charge, no actual external API/model requests performed. Search result selection is grounded in returned candidate IDs, but full text and quality are unverified. 14 domain checks, 5 injected adapter contract checks, 8 simulated UI/storage checks passed. Real browser/layout, real live research and comparison against chat remain unvalidated. Old v04 is preserved. Commit 56527beddcd1017b2650c9ad4bdef1aba7c8acc4.
