@@ -15,3 +15,7 @@ No end-to-end browser, visual or usability testing has been completed. Browser s
 ## Next
 
 Browser smoke test and visual review; improve autonomous behavior, uncertainty and interaction; introduce structured model adapter and actual bounded exploration; then persistent real-time scheduler. Keep mock results labeled until genuine implementation is verified.
+
+## Current design direction (v0.2)
+
+The historical P0 implementation remains unchanged. Current development gates: [review](https://github.com/PseudoPau/WhatIF/blob/main/docs/2026-12-14-product-review-v0.2.md), [discovery and social contract](https://github.com/PseudoPau/WhatIF/blob/main/docs/discovery-social-spec.md), [evaluation plan](https://github.com/PseudoPau/WhatIF/blob/main/docs/evaluation-plan.md). M0 browser checks/refactor, then M1 discovery spike before expanding the visual world. No new runtime tests or dependencies were introduced by this review.
