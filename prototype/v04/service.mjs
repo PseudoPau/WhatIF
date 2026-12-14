@@ -21,6 +21,7 @@ async function dispatch(action,p={},signal){
   else if(action==="advance"){if(!s.journey)throw Error("没有旅行");if(s.journey.mode==="live"&&!ports.cap.live)E.fail(s,new Error("真实模式未配置"));else try{await E.advance(s,callPorts(),sig)}catch(e){if(sig.aborted)E.cancel(s);else E.fail(s,e)}}
   else if(action==="vote")E.vote(s,p.id,p.action,p.reason);
   else if(action==="follow")E.follow(s,p.id);
+  else if(action==="outcome")E.outcome(s,p.id,p.text);
   else if(action==="reset"){if(s.journey)throw Error("请先取消旅行");const budget=s.budget;s=E.initial();s.budget=budget}
   else if(action==="export")return E.clone(s);
   else throw Error("unknown action");
