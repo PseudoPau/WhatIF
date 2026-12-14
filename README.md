@@ -6,18 +6,18 @@ What If explores a persistent digital persona that wanders through possible live
 
 ## Status · 2026-12-14
 
-Concept and core life loop agreed. Entering prototype production. No validated AI engine, autonomous background runtime, or released product yet.
+Product and architecture review v0.2 complete (desk review). P0 fixed-world simulator exists on [prototype/life-loop](https://github.com/PseudoPau/WhatIF/tree/prototype/life-loop/prototype); real model, new discoveries, background runtime and social exchange are not implemented or validated. No paid services enabled by this review.
 
-## Design archive
+## Design & production
 
-- [v0.1 产品思想与设计原则](docs/2026-12-14-product-foundations-v0.1.md) — founding philosophy and boundaries.
-- [MVP 0.1 制作任务书](docs/2026-12-14-mvp-production-brief.md) — action mechanism, exploration field, time, interaction, staged implementation and acceptance criteria.
+- [Founding philosophy v0.1](docs/2026-12-14-product-foundations-v0.1.md) — historical archive, unchanged.
+- [MVP 0.1 brief](docs/2026-12-14-mvp-production-brief.md) — original baseline, superseded in execution order.
+- **[Product & architecture review v0.2](docs/2026-12-14-product-review-v0.2.md)** — current decisions, competition, reuse shortlist, code audit, production gates.
+- [Discovery & Artifact / Social Protocol](docs/discovery-social-spec.md) — output contract and two-persona experiment.
+- [Evaluation & retrospective](docs/evaluation-plan.md) — hypotheses, comparison, hard gates, user study and review cadence.
 
-## Production sequence
+## Current production sequence
 
-1. P0: deterministic life-loop simulator and interactive creature/world.
-2. P1: real model and bounded retrieval/creation tools.
-3. P2: persistent server-side real-time runtime.
-4. P3: experience tests, fun and liveliness iteration.
+M0 baseline/refactor and browser checks → M1 real discovery and curation spike → M2 complete single-persona life loop → M3 local two-persona social experiment → M4 experience iteration and bounded background runtime (if justified).
+M1+M2 constitute the intended minimum product; M3 is a separate validation slice. Use existing open-source components after a small fit test; keep model/harness replaceable. Record real versus simulated behavior, failed tests and costs. Preserve historical design notes.
 
-The production prototype must preserve birth, sensing, curiosity, exploration, reunion and evolution as one complete cycle. Keep historical notes intact; distinguish mock behavior from implemented capabilities.
