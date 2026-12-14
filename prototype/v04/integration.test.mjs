@@ -45,5 +45,20 @@ n.mail.onclick();const card2=find(n.panelBody,x=>x.className==="cardface");card2
 const undo=find(n.panelBody,x=>x.tagName==="button"&&x.textContent==="撤销上次判断");await undo.onclick();await drain();ck("undo restores unread",svc.view().cards.some(c=>!c.vote));
 n.closePanel.onclick();select("life");await n.focus.onclick();await drain();await complete();ck("three journeys from same UI and service",svc.view().journeys===3&&svc.view().cards.length===3);
 svc=createService(E,E.restore(saved),opts);d=makeDocument();boot(d);await drain();n=d.nodes;n.journal.onclick();await drain();ck("reload retains conversations cards and outcomes",svc.view().cards.length===3&&svc.view().outcomes.length===1&&svc.view().messages.length===1&&n.panelTitle.textContent==="手账");
+
+// Long-history and navigation acceptance: populate enough records to exceed recent-message window.
+for(let i=0;i<65;i++)await svc.dispatch("talk",{text:"历史 "+i+(i===1?" 旧词唯一":"")});
+await pollFn();await drain();
+n.closePanel.onclick();n.cat.dispatchEvent(new Event("click"));
+const earlier=find(n.panelBody,x=>x.tagName==="button"&&String(x.textContent).includes("更早的对话"));
+ck("old dialogue entry available",!!earlier);earlier.onclick();await drain();
+ck("history page is bounded",!!find(n.panelBody,x=>x.tagName==="button"&&x.textContent==="下一页"));
+const q=find(n.panelBody,x=>x.tagName==="input"&&x.placeholder==="搜索历史");q.value="旧词唯一";q.oninput();find(n.panelBody,x=>x.tagName==="button"&&x.textContent==="搜索").onclick();await drain();
+ck("old message searchable in UI",!!find(n.panelBody,x=>x.textContent==="历史 1 旧词唯一"));
+n.backPanel.onclick();ck("back returns to dialogue",n.panelTitle.textContent==="小猫");
+n.closePanel.onclick();n.journal.onclick();await drain();find(n.panelBody,x=>x.tagName==="button"&&x.textContent==="旅程").onclick();await drain();
+find(n.panelBody,x=>x.tagName==="button"&&x.textContent==="打开").onclick();await drain();
+ck("trip detail retains source materials",!!find(n.panelBody,x=>x.textContent==="打开来源 ↗"));
+n.backPanel.onclick();await drain();ck("back retains trip tab",n.panelTitle.textContent==="手账"&&!!find(n.panelBody,x=>x.textContent==="旅程"&&x.attrs["aria-pressed"]==="true"));
 return checks;
 };console.log(await run());
