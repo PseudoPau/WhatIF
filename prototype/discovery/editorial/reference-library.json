@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "status": "editorial calibration, not live feed or verified user taste",
+  "positive": [
+    {
+      "id": "cities",
+      "name": "Cities and Memory",
+      "url": "https://citiesandmemory.com/sound-map/",
+      "region": "声音与感知",
+      "lens": "视角交换",
+      "reason": "同一地点的录音与再创作相互对照",
+      "entry": "听同一地点的两个版本",
+      "preference": "accepted",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "window",
+      "name": "WindowSwap",
+      "url": "https://www.window-swap.com/",
+      "region": "别处的日常",
+      "lens": "视角交换",
+      "reason": "把别人的日常当作风景",
+      "entry": "随机打开一扇窗",
+      "preference": "accepted",
+      "verification": "js-only",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "dust",
+      "name": "Museum of Everyday Life / Dust",
+      "url": "https://www.vermontpublic.org/vpr-news/2015-06-16/from-cosmic-to-comic-dust-exhibit-at-the-museum-of-everyday-life-in-glover",
+      "region": "物与痕迹",
+      "lens": "陌生化",
+      "reason": "被忽略的灰尘成为展览对象",
+      "entry": "读展览报道",
+      "preference": "accepted",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "books",
+      "name": "The Art of Google Books",
+      "url": "https://theartofgooglebooks.tumblr.com/",
+      "region": "物与痕迹",
+      "lens": "意外发现",
+      "reason": "数字化的意外成为人类痕迹",
+      "entry": "翻看扫描档案",
+      "preference": "accepted",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "missing",
+      "name": "The Library of Missing Datasets",
+      "url": "https://www.mimionuoha.com/",
+      "region": "物与痕迹",
+      "lens": "反转",
+      "reason": "把未被收集的数据实体化；与 Google Books 的意外保存形成对照",
+      "entry": "查阅艺术家作品",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "dear-data",
+      "name": "Dear Data",
+      "url": "https://www.dear-data.com/theproject",
+      "region": "别处的日常",
+      "lens": "视角交换",
+      "reason": "将自己的生活画成数据明信片，交换成为关系",
+      "entry": "阅读明信片项目",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "rumsey",
+      "name": "David Rumsey Georeferencer",
+      "url": "https://www.davidrumsey.com/view/georeferencer",
+      "region": "创造与形式",
+      "lens": "时间叠合",
+      "reason": "过去的空间与今天的地图重新对齐",
+      "entry": "叠看历史地图",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "waves",
+      "name": "Hamonshū",
+      "url": "https://library.si.edu/digital-library/book/hamonshuyv1mori",
+      "region": "自然与尺度",
+      "lens": "规则转换",
+      "reason": "将波浪反复观察、组织成图案",
+      "entry": "翻阅1903年公版图集",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "deep",
+      "name": "The Deep Sea",
+      "url": "https://neal.fun/deep-sea/",
+      "region": "自然与尺度",
+      "lens": "尺度转换",
+      "reason": "滚动距离成为水深",
+      "entry": "向下潜行",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "space",
+      "name": "The Size of Space",
+      "url": "https://neal.fun/size-of-space/",
+      "region": "自然与尺度",
+      "lens": "尺度转换",
+      "reason": "比较成为连续的尺度体验",
+      "entry": "逐步放大尺度",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "loopy",
+      "name": "LOOPY",
+      "url": "https://ncase.me/loopy/",
+      "region": "创造与形式",
+      "lens": "规则转换",
+      "reason": "用图形与模拟交流因果观点",
+      "entry": "修改一个系统模型",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "trust",
+      "name": "The Evolution of Trust",
+      "url": "https://ncase.me/trust/",
+      "region": "参与与观察",
+      "lens": "规则转换",
+      "reason": "将信任问题转化为可实验的互动规则",
+      "entry": "运行互动实验",
+      "preference": "candidate",
+      "verification": "js-only",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "cameron",
+      "name": "Cameron's World",
+      "url": "https://www.cameronsworld.net/",
+      "region": "物与痕迹",
+      "lens": "意外发现",
+      "reason": "把消失的个人网页重组为互联网考古景观",
+      "entry": "漫游 GeoCities 拼贴",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "webmuseum",
+      "name": "Web Design Museum",
+      "url": "https://www.webdesignmuseum.org/",
+      "region": "创造与形式",
+      "lens": "时间叠合",
+      "reason": "旧网页的设计和技术限制成为历史材料",
+      "entry": "进入一个旧网页展览",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "radio",
+      "name": "Radio Garden",
+      "url": "https://www.radio.garden/",
+      "region": "声音与感知",
+      "lens": "视角交换",
+      "reason": "把地理距离变成可收听的当下",
+      "entry": "选择远处电台",
+      "preference": "candidate",
+      "verification": "js-only",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "livecams",
+      "name": "Explore livecams",
+      "url": "https://explore.org/livecams",
+      "region": "参与与观察",
+      "lens": "视角交换",
+      "reason": "不必经过剪辑就能观看另一种生命的时间",
+      "entry": "打开一个动物直播",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "inaturalist",
+      "name": "iNaturalist",
+      "url": "https://www.inaturalist.org/pages/what+is+it",
+      "region": "参与与观察",
+      "lens": "共同观察",
+      "reason": "日常遇见的生物可以进入共同的观察记录",
+      "entry": "了解观察方式",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "penguin",
+      "name": "Penguin Watch",
+      "url": "https://www.zooniverse.org/projects/penguintom79/penguin-watch",
+      "region": "参与与观察",
+      "lens": "共同观察",
+      "reason": "观察可以成为科研的一部分",
+      "entry": "查看项目是否仍可参与",
+      "preference": "candidate",
+      "verification": "js-only",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "oldbooks",
+      "name": "Old Book Illustrations",
+      "url": "https://www.oldbookillustrations.com/",
+      "region": "物与痕迹",
+      "lens": "时间叠合",
+      "reason": "从书籍插画进入过去的视觉文化",
+      "entry": "挑选一张图追溯原书",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "broken",
+      "name": "Museum of Broken Relationships",
+      "url": "https://brokenships.com/",
+      "region": "别处的日常",
+      "lens": "陌生化",
+      "reason": "寻常物件承载不同人的关系记忆",
+      "entry": "阅读一件捐赠物的故事",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "futureme",
+      "name": "FutureMe",
+      "url": "https://www.futureme.org/",
+      "region": "别处的日常",
+      "lens": "时间叠合",
+      "reason": "把今天的自己作为未来的通信对象",
+      "entry": "写一封未来信（注意隐私）",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "macaulay",
+      "name": "Macaulay Library",
+      "url": "https://www.macaulaylibrary.org/",
+      "region": "声音与感知",
+      "lens": "共同观察",
+      "reason": "通过他人记录进入动物的感知世界",
+      "entry": "寻找一种鸟的声音",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "weather",
+      "name": "earth.nullschool.net",
+      "url": "https://earth.nullschool.net/",
+      "region": "自然与尺度",
+      "lens": "尺度转换",
+      "reason": "不可见的风和海流成为可观看的动态结构",
+      "entry": "切换风与洋流视图",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "patatap",
+      "name": "Patatap",
+      "url": "https://www.patatap.com/",
+      "region": "创造与形式",
+      "lens": "规则转换",
+      "reason": "触碰同时改变声音与形状",
+      "entry": "按键演奏（有闪烁图像）",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "incredibox",
+      "name": "Incredibox",
+      "url": "https://www.incredibox.com/",
+      "region": "创造与形式",
+      "lens": "规则转换",
+      "reason": "以组合角色的方式做音乐并分享",
+      "entry": "体验网页 demo",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "urban",
+      "name": "Urban Archive",
+      "url": "https://urbanarchive.org/city/ny",
+      "region": "别处的日常",
+      "lens": "时间叠合",
+      "reason": "城市中的普通街道可以打开历史图像",
+      "entry": "选择一个历史地点",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "letters",
+      "name": "Letters of Note",
+      "url": "https://news.lettersofnote.com/",
+      "region": "别处的日常",
+      "lens": "视角交换",
+      "reason": "通过真实书信进入他人的表达时刻",
+      "entry": "读一封信",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "useless",
+      "name": "The Useless Web",
+      "url": "https://theuselessweb.com/",
+      "region": "创造与形式",
+      "lens": "意外发现",
+      "reason": "无目的浏览成为偶然相遇；需挑出具体对象而非直接复制随机流",
+      "entry": "随机打开网页",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "pudding",
+      "name": "The Pudding",
+      "url": "https://pudding.cool/about/",
+      "region": "创造与形式",
+      "lens": "跨界关联",
+      "reason": "以数据与视觉叙事研究文化问题；应从中挑选一篇具体作品",
+      "entry": "进入一篇视觉文章",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    },
+    {
+      "id": "zooniverse",
+      "name": "Zooniverse / Dear Monsieur Sampaio",
+      "url": "https://www.zooniverse.org/projects",
+      "region": "参与与观察",
+      "lens": "共同观察",
+      "reason": "借助档案转录重建历史人物的知识关系；项目列表中可见",
+      "entry": "在列表查找项目并核对可参与性",
+      "preference": "candidate",
+      "verification": "source",
+      "reviewed": "2026-12-14",
+      "imageStatus": "not-reviewed"
+    }
+  ],
+  "negative": [
+    {
+      "id": "N01",
+      "example": "十个必看的艺术网站",
+      "failure": "泛列表",
+      "rule": "不提供一件可进入的对象",
+      "synthetic": true
+    },
+    {
+      "id": "N02",
+      "example": "建筑师都应该了解的AI工具",
+      "failure": "工具推销",
+      "rule": "把好奇心变为效率任务",
+      "synthetic": true
+    },
+    {
+      "id": "N03",
+      "example": "你喜欢建筑，所以给你推荐建筑",
+      "failure": "相似性循环",
+      "rule": "没有新关系",
+      "synthetic": true
+    },
+    {
+      "id": "N04",
+      "example": "虚构的灰尘博物馆，配AI照片冒充现场",
+      "failure": "伪造事实",
+      "rule": "硬拒绝",
+      "synthetic": true
+    },
+    {
+      "id": "N05",
+      "example": "搜索摘要直接翻译成卡片",
+      "failure": "未编辑",
+      "rule": "没有独立观察",
+      "synthetic": true
+    },
+    {
+      "id": "N06",
+      "example": "宇宙如此浩瀚，请珍惜每一天",
+      "failure": "空泛感悟",
+      "rule": "与对象的具体性无关",
+      "synthetic": true
+    },
+    {
+      "id": "N07",
+      "example": "一件有趣的项目，但链接只到广告首页",
+      "failure": "不可进入",
+      "rule": "硬拒绝直达入口缺失",
+      "synthetic": true
+    },
+    {
+      "id": "N08",
+      "example": "看起来很像WindowSwap的随机照片，实际来自无关图库",
+      "failure": "错配图像",
+      "rule": "硬拒绝",
+      "synthetic": true
+    },
+    {
+      "id": "N09",
+      "example": "虚构朋友留言与点赞数制造社区感",
+      "failure": "虚假社交",
+      "rule": "硬拒绝",
+      "synthetic": true
+    },
+    {
+      "id": "N10",
+      "example": "再讲一次已展示的作品，只换标题和网址",
+      "failure": "语义重复",
+      "rule": "硬拒绝",
+      "synthetic": true
+    }
+  ],
+  "threads": [
+    {
+      "id": "recorded-unrecorded",
+      "question": "什么被留下，什么没有被留下？",
+      "path": [
+        "books",
+        "missing",
+        "dear-data"
+      ],
+      "logic": "意外记录 → 缺失记录 → 主动记录与交换"
+    },
+    {
+      "id": "ordinary-elsewhere",
+      "question": "日常什么时候成为风景？",
+      "path": [
+        "window",
+        "dust",
+        "broken",
+        "urban"
+      ],
+      "logic": "陌生人的日常 → 日常物件 → 私人记忆 → 城市时间"
+    },
+    {
+      "id": "invisible-forms",
+      "question": "看不见的东西如何变得可感知？",
+      "path": [
+        "cities",
+        "weather",
+        "waves",
+        "patatap"
+      ],
+      "logic": "声音 → 流动 → 图案 → 感官联动"
+    },
+    {
+      "id": "seeing-together",
+      "question": "观看如何成为共同创造？",
+      "path": [
+        "macaulay",
+        "penguin",
+        "inaturalist",
+        "loopy"
+      ],
+      "logic": "记录 → 共同观察 → 共同知识 → 交换模型"
+    }
+  ]
+}

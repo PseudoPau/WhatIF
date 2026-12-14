@@ -4,7 +4,7 @@ const requested=process.env.WHATIF_LIVE==='1';
 const enabled=requested&&!!key&&/^[A-Za-z0-9._:\/-]{1,100}$/.test(model)&&!model.toLowerCase().includes('cloud');
 if(requested&&!enabled)throw Error('Live mode requested: supply WHATIF_BRAVE_KEY and local WHATIF_OLLAMA_MODEL. No silent sample fallback.');
 const html=await readFile(new URL('index.html',import.meta.url)),L=makeLive(GROUPS);
-const curation=await readFile(new URL('SKILL.md',import.meta.url),'utf8');
+const curation=(await readFile(new URL('SKILL.md',import.meta.url),'utf8'))+'\n'+(await readFile(new URL('editorial/CALIBRATION.md',import.meta.url),'utf8'));
 let busy=false,used=0;const cap=20;
 function send(res,n,x){res.writeHead(n,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(x))}
 async function search(q){const u=new URL('https://api.search.brave.com/res/v1/web/search');u.searchParams.set('q',q);u.searchParams.set('count','12');const r=await fetch(u,{headers:{Accept:'application/json','X-Subscription-Token':key},signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('search HTTP '+r.status);return (await r.json()).web?.results||[]}
