@@ -1,8 +1,0 @@
-# ADR-002 / Architecture serves the loop
-2026-12-14 · Accepted as current implementation choice, not benchmarked global optimum.
-
-Decision: keep a dependency-free JS domain core, persisted local state and event log, generated static HTML/SVG UI and optional localhost Node HTTP adapter. Reuse a framework only when measured needs justify it. Do not combine multiple Harness, memory frameworks, or orchestration stacks. The core selects actions, records evidence and budgets, governs interest deltas, and accepts explicit user feedback; provider adapters supply data/proposals, not authority. Preserve ports for external model, retrieval, scheduler/storage and social transport. No vector database, graph database, A2A transport, cloud runtime, or real multi-user service until needed. Existing P0 stays intact.
-
-Delivered closure slice (not formal MVP acceptance): [run instructions](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/prototype/v02/README.md), [single HTML](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/prototype/v02/index.html), [evidence and retrospective](https://github.com/PseudoPau/WhatIF/blob/c4f7352091a364fd1678fe1cab8ca8a77d355bd6/evals/runs/2026-12-14-closure-slice.md).
-
-The user can sow seeds, tune the field, watch the frog's state-driven actions, inspect sourced evidence and a conceptual artifact, change its parameters, choose a branch and observe the next journey and persistent interests. 16 grouped domain and 8 mock-DOM checks passed; true browser smoke, real network/model, comparative discovery quality and human value remain unverified. Open-source evaluation plan remains in force. M3/M4 not complete.
