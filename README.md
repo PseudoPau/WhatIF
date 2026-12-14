@@ -42,3 +42,7 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 ### Archipelago study 02 / 手绘长卷
 
 [可拖动构图样稿](https://github.com/PseudoPau/WhatIF/blob/78d6bf9c70aa74dbc15c4f7524890651ea2cb3a3/prototype/v04/studies/archipelago-study.html) · [更新的 UI brief](docs/2026-12-14-v04-archipelago-ui-brief.md). Independent visual/interaction study; pannable world, uneven islands, hand-drawn cat and icons. No real model, journey, or persistence in this study; browser and visual acceptance pending.
+
+### Differentiation gate (proposed)
+
+[Competitive desk review and overdesign gate](docs/2026-12-14-v04-differentiation-gate.md) — Moonchi/Nomi/Dots/Crate overlap; candidate discovery-to-action loop; cheapest discriminating experiment and stop criteria. No implementation or market validation yet.
