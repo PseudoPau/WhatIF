@@ -33,4 +33,8 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 
 ## v0.4 / Living Interest Map — current experience specification
 
-**[产品体验规格 v0.4](docs/2026-12-14-v04-product-experience-spec.md)** · Current product and interaction design baseline: a single lightweight scene, a living interest map (past exploration / current weights / future suggestions), state-driven frog journeys, swipeable discoveries, and a bounded AI pipeline. Supersedes the v0.3 three-screen main flow; ADR-002 and prior evaluation/safety contracts remain in effect. Design agreed in direction; implementation, real-browser and real-model evaluation pending. v0.3 remains runnable as historical baseline.
+**[产品体验规格 v0.4](docs/2026-12-14-v04-product-experience-spec.md)** · Current product and interaction design baseline: a single lightweight scene, a living interest map (past exploration / current weights / future suggestions), state-driven cat journeys through abstract islands, swipeable discoveries, and a bounded AI pipeline. Supersedes the v0.3 three-screen main flow; ADR-002 and prior evaluation/safety contracts remain in effect. Design agreed in direction; implementation, real-browser and real-model evaluation pending. v0.3 remains runnable as historical baseline.
+
+### v0.4 / Archipelago UI
+
+[群岛前台制作任务书](docs/2026-12-14-v04-archipelago-ui-brief.md) — current visual and interaction contract: island area = accumulated exploration, glow = current user interest, floating islands = future suggestions; minimal labels, a cat, one scene, draggable seed and swipeable postcards. Supersedes frog/radial-map visual direction for v0.4 only; earlier prototypes unchanged. Implementation and validation pending.
