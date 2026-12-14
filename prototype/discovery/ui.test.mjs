@@ -1,0 +1,13 @@
+import {readFile} from 'node:fs/promises';const html=await readFile(new URL('index.html',import.meta.url),'utf8'),script=html.match(/<script>([\s\S]*)<\/script>/)[1];const run=async()=>{
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);class N{constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.style={};this.listeners={};this.hidden=false;this.open=false;this.textContent="";this.classList={add(){},remove(){}}}append(...a){this.children.push(...a)}replaceChildren(...a){this.children=a}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,f){this.listeners[k]=f}showModal(){this.open=true}close(){this.open=false}closest(){return null}setPointerCapture(){}}
+let saved="",nodes;const localStorage={getItem:()=>saved,setItem:(_,v)=>{saved=v}};
+function boot(){nodes=Object.fromEntries(ids.map(id=>[id,new N("div")]));const document={getElementById:id=>nodes[id],createElement:t=>new N(t),addEventListener(){}};new Function("document","localStorage","location","fetch",script)(document,localStorage,{protocol:"file:"},()=>{throw Error("unexpected fetch")});return nodes}
+async function flush(){for(let i=0;i<40;i++)await Promise.resolve()}function find(n,p){if(p(n))return n;for(const x of n.children||[]){if(typeof x==="object"){const y=find(x,p);if(y)return y}}return null}const check=(n,v)=>{if(!v)throw Error(n);checks.push(n)},checks=[];
+let n=boot();await flush();let s=JSON.parse(saved);check("initial card renders",s.records.length===1&&!!find(n.stage,x=>x.tagName==="h2"&&x.textContent.includes("世界")));
+find(n.stage,x=>x.tagName==="a").onclick();n.keep.onclick();check("open intent and keep separate",JSON.parse(saved).records[0].opened===1&&JSON.parse(saved).records[0].choice==="keep");
+n.detail.onclick();const t=find(n.sheetBody,x=>x.tagName==="textarea");t.value="喜欢不同的感知";find(n.sheetBody,x=>x.tagName==="button"&&x.textContent==="保存").onclick();check("detail feedback stored",JSON.parse(saved).records[0].reason.includes("感知"));
+n.next.onclick();await flush();check("next is a new card, not another vote",JSON.parse(saved).records.length===2&&JSON.parse(saved).records[1].choice===null);
+n.pass.onclick();n.undo.onclick();check("undo clears dislike",JSON.parse(saved).records[1].choice===null);
+n.library.onclick();check("saved archive available",!!find(n.sheetBody,x=>x.tagName==="strong"&&x.textContent.includes("世界")));n.close.onclick();n=boot();await flush();check("reload retains current and prior decisions",JSON.parse(saved).records.length===2&&!!find(n.stage,x=>x.tagName==="h2"));
+for(let i=0;i<7;i++){n.next.onclick();await flush()}check("finite catalog ends without invented cards",JSON.parse(saved).records.length===8&&JSON.parse(saved).current===null);return checks;
+};console.log(await run());
