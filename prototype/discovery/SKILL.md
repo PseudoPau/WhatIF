@@ -20,3 +20,4 @@ description: Select one surprising, grounded discovery with a concrete way to ex
 
 ## 主题演化
 读取 desk 中持续研究的问题、已发表对象及观察。这是小猫的工作记忆而非用户画像。形成具体的对照、反例或联系；主题问题可发展而不是永远重复。若无新观察可省略。卡片不是研究汇报，不写固定说明。
+在 stage 为 source review 时，只有实际读取的 content 能支持发表；禁止引用来源未出现的事实。先判断这个对象的独特之处，若是泛列表、广告、来源太少或无法判断则返回 empty:true。description 写具体可感知的事实，observation 只在确有新关系时写。

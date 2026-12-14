@@ -1,0 +1,14 @@
+function makeDeepSeek({key,model="deepseek-flash",fetcher,signal=()=>undefined}){
+ if(!key||typeof fetcher!=="function")throw Error("DeepSeek key and fetch required");
+ const base="https://api.deepseek.com";
+ const isPublic=u=>typeof u==="string"&&/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?::443)?(?:\/[^\s]*)?$/i.test(u)&&!/^https:\/\/(?:localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.)/i.test(u);
+ const clean=(v,n)=>typeof v==="string"?v.replace(/<[^>]*>/g,"").trim().slice(0,n):"";
+ const metrics={model:0,search:0,fetch:0,inputTokens:0,outputTokens:0};
+ async function post(path,body,kind){metrics[kind]++;const r=await fetcher(base+path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify(body),signal:signal(kind==="model"?90000:30000)});if(!r.ok)throw Error("DeepSeek "+kind+" HTTP "+r.status);return r.json()}
+ function imageFrom(content,url,title){for(const m of String(content||"").matchAll(/!\[([^\]\n]{3,160})\]\((https:\/\/[^\s)]+)(?:\s+"[^"]*")?\)/g)){if(!isPublic(m[2])||/logo|icon|avatar|banner|advert|tracking|favicon|sprite|placeholder|badge|button/i.test(m[1]+" "+m[2]))continue;return{original:m[2],credit:"页面图片 · "+title+" · "+m[1].slice(0,80),rights:"preview"}}return null}
+ async function search(q){const query=clean(q,128);if(!query)throw Error("empty query");const j=await post("/v1/tools/search",{query,count:12,need_content:true},"search");if(!Array.isArray(j.results))throw Error("Invalid search response");return j.results.filter(x=>isPublic(x.url)&&clean(x.title,140)).map(x=>{const content=clean(x.content,6000);return{title:clean(x.title,140),url:x.url,description:clean(x.summary||x.snippet||content,700),content,thumbnail:imageFrom(content,x.url,x.title),sourceKind:content?"retrieved-page":"search-summary"}})}
+ async function read(url){if(!isPublic(url))throw Error("Invalid public source URL");const j=await post("/v1/tools/fetch",{url},"fetch");const content=clean(j.content,10000);if(content.length<80)return null;return{url,title:clean(j.title,140),content,thumbnail:imageFrom(content,url,j.title)}}
+ async function json(data,prompt){const j=await post("/chat/completions",{model,thinking:{type:"disabled"},stream:false,messages:[{role:"system",content:prompt+"\nReturn one valid JSON object only."},{role:"user",content:JSON.stringify(data)}],max_tokens:1400,temperature:.4,response_format:{type:"json_object"}},"model");metrics.inputTokens+=Number(j.usage?.prompt_tokens)||0;metrics.outputTokens+=Number(j.usage?.completion_tokens)||0;const c=j.choices?.[0];if(!c||c.finish_reason!=="stop"||!String(c.message?.content||"").trim())throw Error("DeepSeek incomplete JSON output");const obj=JSON.parse(c.message.content);if(!obj||typeof obj!=="object"||Array.isArray(obj))throw Error("Expected JSON object");return obj}
+ return{search,read,json,metrics:()=>({...metrics})}
+}
+export {makeDeepSeek};
