@@ -23,3 +23,7 @@ The historical P0 implementation remains unchanged. Current development gates: [
 ## v0.2 closed-loop slice
 
 [Run and verify the newer prototype](v02/README.md). P0 above is preserved. [Evidence and limitations](../evals/runs/2026-12-14-closure-slice.md).
+
+## v0.4 integrated runtime
+
+[Run instructions](v04/README.md) · [Evidence](../evals/runs/2026-12-14-v04-integration.md). Supersedes old experience for testing; older versions remain. Actual real-model and real-browser acceptance pending.
