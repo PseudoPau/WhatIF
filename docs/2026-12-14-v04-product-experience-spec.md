@@ -79,3 +79,7 @@ D / 体验：同样的卡片比较静态信息流与小猫+地图，判断生命
 
 ## 实现进度 / v0.4 验证切片
 [运行说明](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/prototype/v04/README.md) · [整合验证记录](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/evals/runs/2026-12-14-v04-integration.md)。手绘猫群岛、轻量问候/对话、来信、手账、左右评价及尝试结果回写已接同一 backend；默认离线快照，真实模型与公开检索 adapter 可显式启用但未实测。当前固定主题与公共查询目录，暂不实现完整开放世界及后台。现阶段先验证端到端真实浏览器及 AI 产出、独立价值，冻结新增功能。
+
+
+### v0.4.1 / Experience acceptance revision
+[运行与复盘](https://github.com/PseudoPau/WhatIF/blob/8280aa25e0de2274d142b21c6d699d17f7ed630c/prototype/v04/README.md)：用户试用发现即时归来、假对话、地图到访和来信绑定、卡片层次不清。新版按本地服务时钟进行两站有界探索，停驻/比较/策展/归途后才发信；到访与产出分离。无模型仅记录文字，真实对话可独立开启。卡面和详情分离，地图不强制跟随，支持定位猫。11 项节奏/服务替身测试及 20 项 UI 组合模拟通过；真实浏览器、HTTP 与模型待实测。默认 15s/阶段是暂定体验参数，不是开放式长期自主生命。此修订取代先前“关闭网页即停止”描述；本地 Node 服务必须持续运行。
