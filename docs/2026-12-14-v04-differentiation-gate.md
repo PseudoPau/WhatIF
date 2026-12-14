@@ -22,3 +22,7 @@ Stop/continue: if B no better than A across repeated rounds, simplify into a pro
 
 ## Implementation checkpoint / 2026-12-14
 用户同意先完成整合版验证，不再扩张。[运行说明](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/prototype/v04/README.md) · [整合验证记录](https://github.com/PseudoPau/WhatIF/blob/57cf74c5102499a1203c6d5c3d48bc6bea5ac34c/evals/runs/2026-12-14-v04-integration.md)。已接通同一后端状态、反馈理由、实际尝试、继续方向、两个实验 arm。按独立状态文件运行 A/B，不能把 fixture 结果当真实 AI 证据。组合逻辑已测，实际 HTTP、浏览器、模型/检索和用户比较尚未执行；下一步是实测而非添加功能。
+
+
+## Decision update: Discovery first
+See [ADR-003](decisions/ADR-003-discovery-first.md). Four positively received cards in ordinary ChatGPT are a qualitative signal of discovery value, not proof of a dedicated interface, long-term retention, or differentiated engine. Freeze travel-first development; next test discovery itself and incremental value of any standalone surface.

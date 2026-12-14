@@ -55,3 +55,8 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 
 ### v0.4.1 / Experience acceptance revision
 [运行与复盘](https://github.com/PseudoPau/WhatIF/blob/8280aa25e0de2274d142b21c6d699d17f7ed630c/prototype/v04/README.md)：用户试用发现即时归来、假对话、地图到访和来信绑定、卡片层次不清。新版按本地服务时钟进行两站有界探索，停驻/比较/策展/归途后才发信；到访与产出分离。无模型仅记录文字，真实对话可独立开启。卡面和详情分离，地图不强制跟随，支持定位猫。11 项节奏/服务替身测试及 20 项 UI 组合模拟通过；真实浏览器、HTTP 与模型待实测。默认 15s/阶段是暂定体验参数，不是开放式长期自主生命。此修订取代先前“关闭网页即停止”描述；本地 Node 服务必须持续运行。
+
+
+## Current direction — Discovery first
+
+[ADR-003 / Discovery first](docs/decisions/ADR-003-discovery-first.md) records the user-approved narrowing after a four-card qualitative experiment in ordinary ChatGPT. One real, worthwhile discovery at a time; open → discover → experience → judge → continue. Curation and lightweight feedback/history are primary. Cat, archipelago and travel remain preserved experimental assets, not prerequisites. Freeze expansion of journey/persona/social systems. No evidence yet that a standalone app beats ordinary AI; compare before rebuilding. This decision supersedes travel-first prioritization, not historical test records.
