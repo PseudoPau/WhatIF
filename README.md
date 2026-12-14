@@ -38,3 +38,7 @@ M1+M2 constitute the intended minimum product; M3 is a separate validation slice
 ### v0.4 / Archipelago UI
 
 [群岛前台制作任务书](docs/2026-12-14-v04-archipelago-ui-brief.md) — current visual and interaction contract: island area = accumulated exploration, glow = current user interest, floating islands = future suggestions; minimal labels, a cat, one scene, draggable seed and swipeable postcards. Supersedes frog/radial-map visual direction for v0.4 only; earlier prototypes unchanged. Implementation and validation pending.
+
+### Archipelago study 02 / 手绘长卷
+
+[可拖动构图样稿](https://github.com/PseudoPau/WhatIF/blob/78d6bf9c70aa74dbc15c4f7524890651ea2cb3a3/prototype/v04/studies/archipelago-study.html) · [更新的 UI brief](docs/2026-12-14-v04-archipelago-ui-brief.md). Independent visual/interaction study; pannable world, uneven islands, hand-drawn cat and icons. No real model, journey, or persistence in this study; browser and visual acceptance pending.
