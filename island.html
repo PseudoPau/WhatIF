@@ -83,20 +83,27 @@
 <script>
 const $=id=>document.getElementById(id);
 const cards=[
-['日常','Dear Data','你说，最近每天都过得差不多。我想起两位设计师，她们每周选一件小事，画下来，寄给对方。你猜，如果把今天听见的声音也画下来，明天还会有同样的图案吗？','https://www.dear-data.com/theproject','看两个人的通信',550,650,[['我想试试把声音画下来。',1],['我更想看看另一个人怎么过一天。',2]]],
-['声音','一天的纹样','我给你画了一张声音明信片。绿色的线是风，橙色的点是人声，蓝色的两笔是脚步。你可以把我画的几笔擦掉，也可以从最外面接着画。','gift.html','打开声音明信片',925,404,[['我想听同一个地方的两种声音。',3],['我更喜欢风的线条，想看看水怎么画。',4]]],
-['空间','WindowSwap','我去找了别人家窗外的风景。你可以看一会儿，等画面里发生第一件小事。我很好奇，住在那里的人还会注意到它吗？','https://www.window-swap.com/','打开一扇窗',655,250,[['换一扇窗，也想听听那里的声音。',3],['我想把自己窗外的日常寄给人看。',0]]],
+null,
+['日常','一天的纹样','我给你画了一张声音明信片。绿色的线是风，橙色的点是人声，蓝色的两笔是脚步。你可以把我画的几笔擦掉，也可以从最外面接着画。','gift.html','打开声音明信片',550,650,[['我想听同一个地方的两种声音。',3],['我更喜欢风的线条，想看看水怎么画。',4]]],
+['空间','WindowSwap','我去找了别人家窗外的风景。你可以看一会儿，等画面里发生第一件小事。我很好奇，住在那里的人还会注意到它吗？','https://www.window-swap.com/','打开一扇窗',655,250,[['换一扇窗，也想听听那里的声音。',3],['我想把窗外的声音画下来。',1]]],
 ['声音','Cities and Memory','这次你可以听两遍同一个地方。先听现场录音，再听有人拿它重新创作的版本。第二遍里，你还能认出最初的声音吗？','https://citiesandmemory.com/sound-map/','听声音地图',925,404,[['我也想用听到的声音做点东西。',1],['我想看看声音发生的地方。',2]]],
 ['自然','波紋集 · Hamonshū','我找来一本画水波的图案集。同样是波浪，有的画成密密的平行线，有的只留下弧线。你画的风也可以有很多种样子。','https://publicdomainreview.org/collection/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903','翻阅图案集',1305,570,[['我想给不同的声音设计符号。',1],['我想看真实风景里的水。',2]]],
 ['历史','The Art of Google Books','翻书时留下的指尖、折页和扫描的错位，把做书的过程也留在了书里。','https://theartofgooglebooks.tumblr.com/','翻看扫描档案',1615,235,[['想再看一本画册。',4],['谁在画面之外？',2]]]
 ];
-const shared=/^#gift-[0-5]$/.test(location.hash),key='whatif-log3'+(shared?location.hash:'');
-const locations={home:0,life:0,ridge:2,sound:1,nature:4,history:5};
-const names=['日常','声音','空间','声音','自然','历史'];
+const shared=/^#gift-[1-5]$/.test(location.hash),key='whatif-log3'+(shared?location.hash:'');
+const locations={home:3,life:1,ridge:2,sound:3,nature:4,history:5};
+const names=['','日常','空间','声音','自然','历史'];
 function loadBook(){
  try{
  let data=JSON.parse(localStorage.getItem(key));
- if(Array.isArray(data)&&data.every(e=>e&&Number.isInteger(e.id)&&cards[e.id]))return data;
+ if(Array.isArray(data)){
+ let keep=[],idx=new Map();
+ data.forEach((e,i)=>{if(!e||!Number.isInteger(e.id)||!cards[e.id])return;
+ const parent=idx.get(e.parent);idx.set(i,keep.length);
+ keep.push({...e,parent:parent??-1,why:e.parent>=0&&parent===undefined?'早前的来信':e.why})});
+ if(keep.length!==data.length)localStorage.setItem(key,JSON.stringify(keep));
+ return keep;
+ }
  let old=JSON.parse(localStorage.getItem('whatif-v2'+(shared?location.hash:'')));
  if(Array.isArray(old))return old.filter(id=>Number.isInteger(id)&&cards[id]).map(id=>({id,why:'早前的来信'}))
  }catch{}
@@ -117,7 +124,7 @@ function redraw(){
  p.setAttribute('d','M365 356 Q'+((365+x)/2)+' '+(Math.min(356,y)-125)+' '+x+' '+y);
  p.setAttribute('opacity',id===trip?.id?1:.24);p.setAttribute('id','line'+id);$('tracks').append(p)
  }
- document.querySelectorAll('[data-stop]').forEach(n=>{const k=n.dataset.stop;n.classList.toggle('current',k===String(trip?.id)||k==='1'&&trip?.id===3);const count=book.filter(e=>k==='1'?[1,3].includes(e.id):String(e.id)===k).length;n.querySelector('text').textContent=n.dataset.label+(count?' · '+count:'')})
+ document.querySelectorAll('[data-stop]').forEach(n=>{const k=n.dataset.stop;n.classList.toggle('current',k===String(trip?.id));const count=book.filter(e=>String(e.id)===k).length;n.querySelector('text').textContent=n.dataset.label+(count?' · '+count:'')})
  $('place').textContent=book.length+' 封信';
 }
 function panel(top,title,body,actions,letter=false){
@@ -130,7 +137,7 @@ function panel(top,title,body,actions,letter=false){
  $('log').querySelectorAll('button').forEach(b=>b.disabled=phase==='away'||phase==='arrived');
  $('restart').disabled=phase==='away'||phase==='arrived'
 }
-function choose(){let options=[0,1,2,3,4,5].filter(id=>!book.some(e=>e.id===id));if(!options.length)options=[0,1,2,3,4,5].filter(id=>id!==trip?.id);return options[Math.floor(Math.random()*options.length)]}
+function choose(){let options=[1,2,3,4,5].filter(id=>!book.some(e=>e.id===id));if(!options.length)options=[1,2,3,4,5].filter(id=>id!==trip?.id);return options[Math.floor(Math.random()*options.length)]}
 function depart(id,why,parent=-1){
  if(phase==='away')return;if(phase==='arrived'&&!trip.first){openLetter();return}
  stop();active=-1;trip={id,why,parent};
@@ -151,7 +158,7 @@ function read(i){
  active=i;trip=book[i];phase='read';$('cat').setAttribute('aria-label','小猫 · 自己选下一站');move(365,356);redraw();
  const {id,why,parent}=trip,[place,title,note,url,label,x,y,choices]=cards[id];
  let a=document.createElement('a');a.className='go';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';
- let intro=['两位设计师每周挑一件日常小事，画成明信片寄给彼此。你猜，如果把今天听到的声音画下来，明天还会一样吗？','我画了几笔风声、人声和脚步。你可以接着画，也可以把它们擦掉，从自己的此刻开始。','我找到一扇陌生人家的窗。看一会儿，等画面里发生第一件小事。住在那里的人还会注意到它吗？','在这张地图上，同一处地点可以听两次。先听现场录音，再听有人用它创作的版本。你还能认出原来的声音吗？','翻开这本水波图案集。同样是波浪，有的只留下弧线，有的画成密密的平行线。','翻一翻数字化的书页，找找被镜头一起收进去的指尖和翻页的痕迹。'][id];
+ let intro=[null,'我画了几笔风声、人声和脚步。你可以接着画，也可以把它们擦掉，从自己的此刻开始。','我找到一扇陌生人家的窗。看一会儿，等画面里发生第一件小事。住在那里的人还会注意到它吗？','在这张地图上，同一处地点可以听两次。先听现场录音，再听有人用它创作的版本。你还能认出原来的声音吗？','翻开这本水波图案集。同样是波浪，有的只留下弧线，有的画成密密的平行线。','翻一翻数字化的书页，找找被镜头一起收进去的指尖和翻页的痕迹。'][id];
  panel('第 '+(i+1)+' 封信　/　'+place+'岛',title,intro,[a],true);
  let context=document.createElement('p');context.className='why';context.textContent=why;
  if(Number.isInteger(parent)&&parent>=0&&parent<i)context.prepend(button('↖ 第 '+(parent+1)+' 封',()=>read(parent)));
@@ -166,13 +173,14 @@ for(const n of document.querySelectorAll('.island:not(.frontier)')){
  let id=locations[k];n.dataset.stop=k==='home'?'cat':String(id);n.dataset.label=k==='home'?'小猫的家':name+'岛';
  
  let label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('text-anchor','middle');label.setAttribute('y',({home:103,ridge:42,nature:80,sound:80,life:54,history:65})[k]);n.append(label);
- interactive(n,k==='home'?catAction:()=>depart(k==='sound'&&book.some(e=>e.id===1)&&trip?.id!==3?3:id,'你在地图上选了'+name+'岛。',active))
+ interactive(n,k==='home'?catAction:()=>depart(id,'你在地图上选了'+name+'岛。',active))
 }
 $('send').onclick=async()=>{let url=location.href.split('#')[0].split('?')[0]+'#gift-'+trip.id;try{await navigator.clipboard.writeText(url);$('notice').textContent='链接已复制，可以发给朋友了。'}catch{$('link').hidden=false;$('link').value=url;$('link').select()}};
-function begin(){stop();phase='home';active=-1;trip={id:0,first:true,why:'你曾说过 “最近每天都过得差不多。” 小猫从日常岛带回了两位设计师的通信。'};redraw();arrive()}
+function begin(){stop();phase='home';active=-1;trip={id:3,first:true,why:'小猫从声音岛带回了一张可以听的地图。'};redraw();arrive()}
 $('restart').onclick=()=>{if(book.length&&!confirm('清空这本旅行手账，重新开始？'))return;book=[];save();if(shared)location.href='island.html';else begin()};
 const target=new URLSearchParams(location.search).get('to');
 let pending;try{pending=JSON.parse(localStorage.getItem(key+'-pending'))}catch{}
+if(pending?.id===0){pending=null;try{localStorage.removeItem(key+'-pending')}catch{}}
 if(!target&&pending&&Number.isInteger(pending.id)&&cards[pending.id]){trip=pending;redraw();arrive()}
 else if(shared){if(!book.length){book.push({id:Number(location.hash.slice(-1)),why:'朋友转赠给你的礼物'});save()}read(0)}
 else if(target){history.replaceState(null,'',location.pathname);depart(Object.hasOwn(locations,target)?locations[target]:choose(),'从群岛长卷出发。')}
