@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mori 的岛 · What If</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#262f2b;font:16px/1.65 system-ui}main{max-width:990px;margin:auto;padding:16px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #83897d;padding-bottom:12px}header b{margin-right:auto;font:italic 25px Georgia}button,a,select,textarea{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #a6aa9d;padding:7px 13px;text-decoration:none;border-radius:0}button:hover,a:hover,.primary{background:#263730;color:#fffef2}button:disabled{opacity:.45}h1,h2,p{margin:9px 0}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(25px,4vw,37px)}small,footer{color:#5c675c;font:14px/1.65 monospace}footer{margin-top:14px;border-top:1px solid #bbbfb5;padding-top:9px}svg{width:100%;display:block;shape-rendering:crispEdges}svg text{shape-rendering:auto;font:15px monospace}svg [data-k]{cursor:pointer}svg [data-k]:hover,svg [data-k]:focus{filter:drop-shadow(3px 4px #82563466)}#you{transition:transform .5s steps(9);pointer-events:none}.waves{animation:sway 5s steps(7) infinite alternate}.bob{animation:bob 2.5s steps(3) infinite alternate}@keyframes sway{to{transform:translateX(9px)}}@keyframes bob{to{translate:0 -4px}}
+article{margin:14px 0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:25px;align-items:start}.shelf{display:grid;gap:8px;margin-top:12px}.shelf button{text-align:left;padding:12px}nav{margin:15px 0}section{background:#fffef7;padding:18px;border:1px solid #bdbeaf;box-shadow:4px 4px #dadace}textarea{width:100%;cursor:text;background:white;resize:vertical}#log{max-height:42vh;overflow:auto}#log p{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #a8b9a6;padding-left:12px;margin:14px 0}#status{overflow-wrap:anywhere}#note{color:#a13c21}details{margin:12px 0}summary{cursor:pointer}input{accent-color:#aa5136}select{max-width:100%}button:focus-visible{outline:3px solid #b85838}@media(max-width:660px){.grid{grid-template-columns:1fr;gap:12px}body{font-size:15px}main{padding:10px}header b{font-size:20px}button,a{padding:6px 9px}header,nav{gap:6px}svg text{font-size:21px}section{padding:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header><b>What If.　/　Mori</b><button data-k="map">全岛</button><button data-k="saved">随身本</button><button data-k="talk" class="primary">找 Mori</button></header><article></article><footer>独立访客体验　·　Mori 和岛上的私藏均为虚构。外部资料单独标注，试听为合成示意。<span id="note"></span></footer></main>
+<script>
+const $=q=>document.querySelector(q),pg=$('article'),ink='#28352f',paper='#fffdf1',rust='#b45538',green='#69826b',sand='#ddc9a0',sea='#cbded7'
+const rooms=['修理铺','档案室','Mori 的家','南码头'],descs=['门没锁。蓝布下面的琴还没修好，其他东西都可以碰。','退休录音师林先生留下了五箱东西。架子按收件顺序排，别信盒盖上的年份。','桌上那些票根我还在整理。喝茶的话，杯子在窗边。','清早适合听鸟。风大的时候，你会先听见岸上的铁件。']
+const things=[
+['缺口音叉','我学徒时掉过一次，老师让我把磕出来的缺口留着。每回有人递给我一把旧琴，我都先问一句，哪些地方不能动？','fork','https://collection.sciencemuseumgroup.org.uk/objects/co5933/tuning-fork-a-tuning-fork','科学博物馆群 · 音叉'],
+['一对没调准的簧片','左边那片刚换过。我总想把两片调得一模一样，可琴主说，他认这把琴靠的就是那点颤音。','beat'],
+['弯成圈的铜管','原来要横穿整间屋子。看过探索馆的回声管，我把它盘在架子下面，省得客人跨过去。','echo','https://www.exploratorium.edu/exhibits/echo-tube','探索馆 · 回声管'],
+['旧琴键的背面','拆开才看到背后全是铅笔字。前一位修琴师给每个键写了绰号，我最喜欢「星期二」。','keys'],
+['没寄出的维修单','琴主想去掉踏板声。他女儿偷偷打来电话，说隔壁房间听到这一声，就知道爸爸下班回家了。我还没下刀。','bill'],
+['磁带 17 · 地点不详','纸盒上写着「站台」，可我听见了潮水。林先生总把磁带装错盒子。我在试着只凭声音，给它找个地点。','tape'],
+['同一条街的两次录音','一条是街上的原声，另一条是有人听完之后做的作品。我总先听改编，再猜原来的地方。','streets','https://citiesandmemory.com/sound-map/','Cities and Memory · 声音地图'],
+['唱片目录卡','给老电影找参考时，我会去美国国会图书馆的点唱机里翻录音。找到曲子以后，常常忘了原本来找什么。','disc','https://www.loc.gov/collections/national-jukebox/about-this-collection/','美国国会图书馆 · National Jukebox'],
+['一段被剪掉的呼吸','导演嫌这段对白拖，我剪掉了说话前的吸气。重看时，一个犹豫的人突然显得很有把握。最后我把气口接了回去。','breath'],
+['林先生的索引','他的标签不写曲名，写的是「楼上传来」「隔着墙」「离麦克风太近」。我打算沿用这套办法，但还没想好怎么找东西。','index'],
+['四张旧车票','以前巡演，我总在车票背面记一句话。最后那张记的是「今天没人让我再来一首」，我当时居然很高兴。','ticket'],
+['少了一只耳朵的茶杯','杯把断了以后，我用两只手捧着喝。练琴的时候，我现在会真的停下来喝完一杯茶。','tea'],
+['没谱的练习曲','以前每天早上练音阶。现在我只弹昨晚记得住的几个音。你来试试，把最后那个音留给明天。','keys'],
+['窗边的望远镜','认鸟这事我不在行，朋友教我先在野外录音档案里听叫声，再去找鸟。到现在我还是常认错。','bird','https://www.birds.cornell.edu/landtrust/macaulay-library/','康奈尔鸟类学实验室 · 野生动物录音档案'],
+['周四的便笺','上午收修琴尾款，下午去帮邻居搬书柜。晚上留给自己。上周四也这样写，结果整晚在找滚进地板缝的螺丝。','note'],
+['修好的自行车','有一阵我嫌花鼓太响，拆开抹了油。现在经过朋友家门口，狗都懒得出来接我了。','wheel'],
+['系船的铁环','涨潮时绳子绷紧，铁环就安静了。我给一部没有海的电影录过这声音，导演把它放在了电梯里。','ring'],
+['码头尽头的风铃','三个旧扳手挂在一起。邻居嫌半夜吵，我们约好天黑就把它们摘下来。','chime'],
+['防波堤的草图','从修理铺走到这里，两边都能听见渡船。我想知道在哪个位置，岸上反射回来的声音会和船笛重合。','echo'],
+['一封给林先生的信','我问他第十七卷究竟录在哪里。他只回了一句，「你把盒底翻过来了吗？」我翻了，上面有一小块发白的胶带。','letter']
+]
+const lore='你是虚构的 Mori，38 岁，住在岛上，受过古典训练，靠修琴、电影声音和偶尔的工作坊生活。你收旧车票、修自行车、学认鸟。最近整理退休录音师林先生留下的五箱录音，17号磁带地点未知。你对修旧如新有保留，喜欢听别人怎样用物品，常同时开几个项目，讨厌无穷的参数调整。用中文第一人称和来访的陌生人自然对话，简短具体，不用舞台动作。可以不同意，可以说不知道。只知道给出的岛上资料和聊天，不编造访客经历，不声称已做现实操作。'
+const btn=(k,t,cl='')=>'<button class="'+cl+'" data-k="'+k+'">'+t+'</button>',nav=(...a)=>'<nav>'+a.map(x=>btn(...x)).join('')+'</nav>'
+const rect=(x,y,w,h,f=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>',at=(x,y,s,z=1)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+s+'</g>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+function pix(s,z=4){return at(0,0,s.split('/').map((r,y)=>[...r].map((c,x)=>c==='.'?'':rect(x,y,1,1,({x:ink,w:paper,r:rust,g:green,p:sand,y:'#dfab4a',b:'#779eab'})[c])).join('')).join(''),z)}
+const owner=pix('..rrrr../.rrrrrr./rrrrrrrr/.xppppx./.xxpxxx./..pppp../.ggwwgg./pggyyggp/.ggyygg./..x..x../.xx..xx.',4)
+const tree=pix('...x.../..xgg../..xgg../.xgggg./..xgg../.xgggg./xgggggg/...x...',4)
+const boat=pix('....x..../...wx..../..wwx..../.wwwxrr../wwwwxrrr./....x..../xxxxxxxxx/.rrrrrrr./..xxxxx..',5)
+function house(color){return pix('..........xx.../..........px.../...xxxxxxxxxx../..xrrrrrrrrrrx./.xrrrrrrrrrrrrx/xxxxxxxxxxxxxxx/.xwwwwwwwwwwwx./.xwbbbwxxxwbbx./.xwbbbwxyxwbbx./.xwwwwwxyxwwwx./.xxxxxxxxxxxxx.'.replaceAll('r',color),6)}
+function spot(k,x,y,obj,t,w=106){return '<g data-k="'+k+'" role="button" tabindex="0" aria-label="'+t+'">'+at(x,y,rect(-w/2,-80,w,110,'transparent')+obj+rect(-w/2,0,w,31,ink)+'<text text-anchor="middle" fill="'+paper+'" y="22">'+t+'</text>')+'</g>'}
+function svg(body,h=432){return '<svg viewBox="0 0 640 '+h+'">'+body+'</svg>'}
+const path='M22 157H59V82H144V46H247V24H395V52H519V91H567V143H605V267H559V310H467V351H351V377H227V338H126V299H69V259H22Z'
+function mapArt(){return svg(rect(0,0,640,432,sea)+'<g class="waves">'+rep(205,i=>rect(i*137%640,i*37%432,7+i%16,2,i%3?'#a1bfb5':paper))+'</g><path d="'+path+'" fill="#83a59a" transform="translate(0 10)"/><path d="'+path+'" fill="#dee0ca" stroke="'+ink+'" stroke-width="2"/>'+rep(260,i=>rect(80+i*79%474,98+i*61%189,3,3,i%3?'#b0bd9f':paper))+
+ '<path d="M289 370V287H198V161H325V118H462V269H289" stroke="#f8f3de" stroke-width="18" fill="none"/>'+
+ rep(10,i=>rect(260,334+i*8,57,7,'#ae8c66'))+[[71,122],[97,94],[523,126],[530,207],[378,53],[341,61],[210,285],[117,242],[147,223],[56,184]].map(([x,y])=>at(x,y,tree)).join('')+
+ spot('r0',194,139,at(-45,-70,house('r')),rooms[0])+spot('r1',449,128,at(-45,-70,house('g')),rooms[1])+spot('r2',464,275,at(-45,-70,house('y')),rooms[2],119)+spot('r3',289,362,at(44,-6,'<g class="bob">'+boat+'</g>'),rooms[3])+spot('talk',309,222,at(-18,-54,owner,1.14),'Mori',83)+
+ '<g id="you" style="transform:translate('+pos[0]+'px,'+pos[1]+'px)">'+pix('.xxx./xxxxx/.ppp./.bbb./bbbbb/.x.x.',4)+'</g>')}
+const sprites=['.x...x./.x...x./.x...x./.x...x./.xxxxx./...x.../...x.../...x...','..x..x./..x..x./..x..x./..y..y./..y..y./..x..x.','xxxxxx./xyyyyx./xxxxxx./.....x./xxxxxx./xyyyyx./xxxxxx.','xxxxxxxxx/xwxwxwxwx/xwxwxwxwx/xwwwwwwwx/xxxxxxxxx','xxxxxxxx/xwwwwwwx/xwxxxxwx/xwwwwwwx/xwxxxwwx/xwwwwrrx/xxxxxxxx','xxxxxxxxx/xgggggggx/xwxwwwxwx/xgggggggx/xxwwwwwxx/xxxxxxxxx','..xxxx../.xggggx./xggxxggx/xgxrrxgx/xgxrrxgx/xggxxggx/.xggggx./..xxxx..','..xxx.../.xwwwx../xwwwrrx./xwwwrrx./xwwwwwx./.xwwwx../..xxx...','xxxxxxx/xwwwwwxx/xwwwww.x/xwwwwwxx/xwwwwwx/.xxxxx.','..xxx.../.xwwwx../xwwwwwx./xwwxwwx./xwwwwwx./.xwwwx../..xxx...']
+sprites.push('..xxxxx../..xpppx../..xxxxx../....x..../..xxxxx../..xwwxx../..xxxxx..','..xx..xx./..xx..xx./.gggggggg/.ggg..ggg/xxxx..xxx/xbbx..xbx/xxxx..xxx','..x..xx.../...x.x..x../.xxxxxxx../x.x.xx.x.x/x.x..x.x.x/.x....xxx.','xxxxxxxxx/xxwwwwwxx/xwxwwwxwx/xwwxxxwwx/xwwwwwwwx/xxxxxxxxx','xxxyyxxxx/xwwyywwwx/xgggggggx/xwwwwwwwx/xxxyyxxxx','xxxxxxxxx/xwwwwwwwx/xwgwwwggx/xwwgggwwx/xwwwwwwwx/xxxxxxxxx','xxxxxxx./xyxxxyx./.x.x.x../.r.g.y../.r.g.y../...g.y../...g....')
+const icons=[0,1,2,3,4,5,15,6,10,4,14,8,3,11,4,12,9,16,15,13]
+function shelf(r){return svg(rect(0,0,640,340,['#e8e6d9','#ddd9c6','#e9decb','#cbded7'][r])+(r===3?rep(85,i=>rect(i*73%640,i*23%340,14,2,'#f2f5ed')):rep(24,i=>rect(i*28,0,1,340,'#d1cbb9')))+rect(8,139,624,10,'#99765a')+rect(8,305,624,10,'#99765a')+rep(5,j=>{let i=r*5+j;return spot('i'+i,j<3?112+208*j:209+221*(j-3),j<3?104:270,at(-34,-72,pix(sprites[icons[i]],8)),String(i+1).padStart(2,'0'),116)})+at(513,211,owner,1.65),340)}
+let data={stars:[],chat:[],seen:[]},pos=[277,315],scene='',stack=[],subject=-1,walking,ac,engine,busy=false,info='',draft='',playing=[]
+const key='whatif.mori.visit.1'
+try{data=JSON.parse(localStorage.getItem(key))||data;draft=data.draft||''}catch{}
+function save(){data.draft=draft;try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#note').textContent='本次浏览器未能保存记录。'}}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function sound(f,d=.6,t=0,vol=.14){try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.frequency.value=f;o.connect(g).connect(ac.destination);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(vol,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.start(a);o.stop(a+d+.01);playing.push(o);o.onended=()=>playing=playing.filter(n=>n!==o)}catch{$('#note').textContent='浏览器暂时无法发声。'}}
+function silence(){playing.forEach(o=>{try{o.stop()}catch{}});playing=[]}
+function listen(i){
+ silence()
+ if(i===1){sound(440,4);sound(440+Number($('#diff').value),4);return}
+ if([2,18].includes(i)){sound(315,.12);for(let j=1;j<=4;j++)sound(315,.12,j*Number($('#diff').value)/1000,.15*.62**j);return}
+ if(i===15){for(let j=0;j<16;j++)sound(950,.04,.04*j+.006*j*j,.06);return}
+ let tones=({0:[440],5:[174,233,0,174,349,0,220],16:[118,0,0,391,0,121],17:[784,988,659,0,988]})[i]||[]
+ tones.forEach((f,j)=>{if(f)sound(f,1.1,j*.31)})
+}
+function item(i){
+ let [name,story,type,href,link]=things[i],opts=''
+ if(i===1)opts='<label>两片相差 <output>3</output> Hz　<input id="diff" type="range" min="0" max="9" value="3"></label>'
+ if([2,18].includes(i))opts='<label>回声间隔 <output>300</output> ms　<input id="diff" type="range" min="80" max="700" value="300"></label>'
+ if([0,1,2,5,15,16,17,18].includes(i))opts+=nav(['sound',i===5?'听 Mori 的猜想':'▶ 试听'],['stop','停止'])
+ if(type==='keys')opts='<div class="line">'+rep(7,j=>btn('tone'+j,['C','D','E','F','G','A','B'][j]))+'</div>'
+ if(href)opts+='<nav><a href="'+href+'" target="_blank" rel="noopener">'+link+' ↗</a></nav>'
+ return '<div class="grid">'+svg(rect(0,0,640,402,'#e1e5d8')+rect(90,321,460,8,'#b3b6a5')+at(320-sprites[icons[i]].split('/')[0].length*16,309-sprites[icons[i]].split('/').length*32,pix(sprites[icons[i]],32)),402)+'<section><small>'+rooms[Math.floor(i/5)]+'　/　'+String(i+1).padStart(2,'0')+' · 私藏</small><h2>'+name+'</h2><p>'+story+'</p>'+opts+nav(['talk','拿去问 Mori','primary'],['star',data.stars.includes(i)?'从随身本移除':'记进随身本'],['back','放回'])+'</section></div>'
+}
+function go(k){if(k===scene)return;stack.push({scene,scroll:scrollY,subject});show(k)}
+function back(){let last=stack.pop();subject=last?.subject??-1;show(last?.scene||'map');scrollTo(0,last?.scroll||0)}
+function show(k){
+ clearTimeout(walking);silence();scene=k
+ let r=Number(k.slice(1)),h=k==='map'?'':nav(['back','‹ 返回'])
+ if(k==='map')h='<small>01　/　独自拜访</small><h1>Mori 的岛</h1><div class="grid"><div>'+mapArt()+'</div><div><h2>船靠岸了。</h2><p>穿蓝衣服的是你。点地面走走，屋门都开着。</p><p>Mori 今天戴了顶红帽子，正在院子里歇脚。他靠修乐器和给电影做声音生活。</p>'+nav(['talk','去打招呼','primary'])+'<div class="shelf">'+rep(4,i=>btn('r'+i,rooms[i]+'　'+data.seen.filter(j=>Math.floor(j/5)===i).length+' / 5　↗'))+'</div></div></div>'
+ if(k[0]==='r')h+='<div class="grid"><div>'+shelf(r)+'</div><div><h2>'+rooms[r]+'</h2><p>'+descs[r]+'</p><div class="shelf">'+rep(5,j=>{let i=5*r+j;return btn('i'+i,String(i+1).padStart(2,'0')+'　'+things[i][0]+(data.stars.includes(i)?'　★':data.seen.includes(i)?'　·':''))})+'</div>'+nav(['talk','找 Mori'],['map','离开'])+'</div></div>'
+ if(k[0]==='i'){if(!data.seen.includes(r)){data.seen.push(r);save()}h+=item(r)}
+ if(k==='saved')h+='<h2>随身本</h2><small>看过 '+data.seen.length+' / 20　·　只保存在这台设备上</small><div class="shelf">'+(data.stars.map(i=>btn('i'+i,rooms[Math.floor(i/5)]+'　/　'+things[i][0])).join('')||'翻看物品时，点「记进随身本」可以把它留在这里。')+'</div>'+nav(['back','合上'],['map','去逛逛'])
+ if(k==='talk'){
+ h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><details '+(engine?'':'open')+'><summary>岛上自由对话</summary><p>可选本地模型 Qwen。需要 WebGPU，首次从外部下载约 1–2 GB，模型在浏览器内运行。对话不会提交给模型服务。回答为角色即兴创作，可能有误。</p>'+btn('load','加载本地模型')+'</details><small id="status" role="status"></small></div><div><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['copy','复制到对话中聊'],['clear','清空谈话'])+'<small>不下载也可以聊。写好后点复制，把角色资料、选中的物品、近期对话和问题粘贴回原对话即可。不会自动发送。</small><div id="transfer"></div></div></div>'
+ }
+ pg.innerHTML=h;scrollTo(0,0)
+ if($('#diff'))$('#diff').oninput=e=>$('output').textContent=e.target.value
+ if(k==='talk'){
+ $('#topic').onchange=e=>{subject=Number(e.target.value);context()}
+ $('textarea').value=draft;$('textarea').oninput=e=>{draft=e.target.value;save()}
+ context();log()
+ }
+}
+function context(){$('#context').textContent=things[subject]?.[1]||''}
+function log(){
+ if(scene!=='talk')return
+ $('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
+ $('#log').scrollTop=$('#log').scrollHeight
+ $('#status').textContent=info||(engine?'本地模型就绪':'本地模型尚未加载')
+ $('[data-k="send"]').disabled=!engine||busy
+ $('[data-k="load"]').disabled=!!engine||busy
+ $('[data-k="clear"]').disabled=busy
+}
+function system(){return lore+'\n私藏目录 '+things.map((t,i)=>rooms[Math.floor(i/5)]+'·'+t[0]).join('，')+'\n当前物品 '+(subject<0?'无':things[subject].slice(0,2).join('。'))+'。每次回话以一至三句话为宜。'}
+async function loadModel(){
+ if(engine||busy)return
+ busy=true;info='检查 WebGPU…';log()
+ try{
+ if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('gpu')
+ const mlc=await import('https://esm.run/@mlc-ai/web-llm@0.2.79').catch(()=>import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm'))
+ const list=mlc.prebuiltAppConfig.model_list.map(x=>x.model_id)
+ let id=['Qwen2.5-1.5B-Instruct-q4f32_1-MLC','Qwen2.5-1.5B-Instruct-q4f16_1-MLC','Qwen2.5-0.5B-Instruct-q4f32_1-MLC'].find(x=>list.includes(x))
+ if(!id)throw Error('model')
+ engine=await mlc.CreateMLCEngine(id,{initProgressCallback:p=>{info=p.text;log()}})
+ info='就绪 · '+id
+ }catch(e){info=e.message==='gpu'?'此设备未启用 WebGPU。请使用复制方式。':'模型加载失败。请检查网络与显存，或使用复制方式。'}
+ finally{busy=false;log()}
+}
+function message(){return {role:'user',content:(subject<0?'':'【'+things[subject][0]+'】')+draft.trim()}}
+async function send(){
+ if(!engine||busy||!draft.trim())return
+ let m=message(),orig=draft
+ busy=true;info='Mori 正在回答…';log()
+ try{
+ let out=await engine.chat.completions.create({messages:[{role:'system',content:system()},...data.chat.slice(-4),m],max_tokens:220,temperature:.7})
+ let answer=out.choices[0].message.content.trim()
+ if(!answer)throw Error()
+ data.chat.push(m,{role:'assistant',content:answer});if(orig===draft){draft='';if(scene==='talk')$('textarea').value=''}save();info=''
+ }catch{info='没有收到回答，问题已保留。可缩短内容或复制到原对话。'}
+ finally{busy=false;log()}
+}
+async function copy(){
+ if(!draft.trim()){info='请先写下想问的话。';return log()}
+ let text='请扮演以下角色直接和我交谈。'+system()+'\n'+data.chat.slice(-4).map(m=>m.role+' '+m.content).join('\n')+'\n访客说：'+message().content
+ try{await navigator.clipboard.writeText(text);info='已复制。回到原对话粘贴即可。';log()}catch{if(scene!=='talk')return;$('#transfer').innerHTML='<textarea readonly rows="5"></textarea>';let el=$('#transfer textarea');el.value=text;el.select();info='请手动复制选中的内容。';log()}
+}
+function act(k){
+ if(k==='map'){stack=[];subject=-1;return show('map')}
+ if(k==='back')return back()
+ if(k==='talk'){let item=scene.startsWith('i')?Number(scene.slice(1)):-1;if(scene!=='talk'){go('talk');subject=item;$('#topic').value=item;context()}return}
+ if(k==='star'){let i=Number(scene.slice(1));data.stars=data.stars.includes(i)?data.stars.filter(x=>x!==i):[...data.stars,i];save();$('[data-k="star"]').textContent=data.stars.includes(i)?'从随身本移除':'记进随身本';return}
+ if(k==='sound')return listen(Number(scene.slice(1)))
+ if(k==='stop')return silence()
+ if(k.startsWith('tone'))return sound([262,294,330,349,392,440,494][+k[4]])
+ if(k==='load')return loadModel()
+ if(k==='send')return send()
+ if(k==='copy')return copy()
+ if(k==='clear'){if(!busy&&confirm('清空此浏览器中的谈话和草稿？')){data.chat=[];draft='';save();show('talk')}return}
+ go(k)
+}
+document.onclick=e=>{
+ const k=e.target.closest('[data-k]')?.dataset.k
+ if(scene==='map'&&e.target.closest('article svg')){
+ clearTimeout(walking)
+ let b=$('article svg').getBoundingClientRect()
+ pos=({r0:[186,180],r1:[421,172],r2:[397,287],r3:[295,328],talk:[272,231]})[k]||[Math.max(104,Math.min(510,(e.clientX-b.left)*640/b.width-10)),Math.max(92,Math.min(284,(e.clientY-b.top)*432/b.height-12))]
+ $('#you').style.transform='translate('+pos[0]+'px,'+pos[1]+'px)'
+ if(k)walking=setTimeout(()=>act(k),510);return}
+ if(k)act(k)
+}
+document.onkeydown=e=>{if(e.key==='Escape'&&scene!=='map')back();if(e.key==='Enter'&&e.target.matches('g[data-k]'))act(e.target.dataset.k);if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&scene==='talk')send()}
+show('map')
+</script></html>
