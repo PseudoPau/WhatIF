@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What If · Mori 的岛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#292b28;font:15px/1.55 system-ui}main{max-width:800px;margin:auto}header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:8px 12px;border-bottom:1px solid #ccc}header b{flex:1;font:14px monospace}button,input,textarea{font:inherit;color:inherit;border:1px solid #aaa99d;background:transparent;padding:7px 11px;cursor:pointer}header button{border:0;padding:6px}button:hover{background:#e0e1d8}button:focus-visible{outline:2px solid #b64f31}nav button:first-child,.dark{background:#292b28;color:white}section{padding:14px 4%}h2{font:600 23px/1.4 serif;margin:4px 0}p{margin:5px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#60655e}svg{display:block;width:100%;shape-rendering:crispEdges}svg text{font:16px monospace;shape-rendering:auto}svg [data-k]{cursor:pointer}svg [data-k]:hover,svg [data-k]:focus{filter:drop-shadow(3px 4px #a3988177)}.walk{transition:transform .48s steps(8);pointer-events:none}.float{animation:bob 1.6s steps(4) infinite alternate}@keyframes bob{to{translate:0 -5px}}article{animation:arrive .26s}@keyframes arrive{from{opacity:.3;transform:translateY(5px)}}.letter{margin:16px 4%;border:1.5px solid #343530;box-shadow:5px 5px #d1d1c7;background:#fffef9;padding:20px}.roll{touch-action:none;cursor:crosshair;background:#efeee5}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}#dial{width:76px;touch-action:none;cursor:grab}textarea,input{width:100%;background:white;cursor:text}nav{margin-top:10px}#info{font:13px monospace;margin:7px 0}footer{padding:5px 4%;font-size:12px;color:#67695f}a{color:inherit} @media(max-width:480px){body{font-size:14px}header{gap:3px}header b{font-size:12px}button{padding:6px 8px}svg text{font-size:20px}section{padding:10px 3%}h2{font-size:20px}.tools{gap:6px}#dial{width:62px}.letter{margin:12px 3%;padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header></header><article></article><footer>虚构岛主 · 预设对话与回赠 · 音乐实时合成 · 本机保存</footer></main>
+<script>
+const $=s=>document.querySelector(s),page=$('article'),key='whatif.mori.1',base='2344057660432025',shared=location.hash.match(/^#t([0-8]{16})$/),range=n=>Array.from({length:n},(_,i)=>i)
+let d={},stack=[],here='',pos=[267,218],timer,walk,ac,step=0,playing=false,mode=false,muted=false,volatile=false
+try{if(!shared)d=JSON.parse(localStorage.getItem(key))||{}}catch{volatile=true}
+let strip=[...(shared?.[1]||d.strip||base)].map(Number),history=[],draft=d.draft||'',demo='',preview=false
+const save=()=>{d.strip=strip.join('');try{if(!shared)localStorage.setItem(key,JSON.stringify(d))}catch{volatile=true}if(volatile)$('footer').textContent='无法保存到浏览器，请复制作品链接留存。'}
+const btn=(k,t)=>'<button data-k="'+k+'">'+t+'</button>',nav=(...items)=>'<nav>'+items.map(v=>btn(...v)).join('')+'</nav>'
+const ink='#282a26',white='#fffef7',red='#ac5137',sage='#abb9a1'
+const rect=(x,y,w,h,f=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>'
+const at=(x,y,body,z=1)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+body+'</g>'
+const txt=(x,y,t,f=ink)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" text-anchor="middle">'+t+'</text>'
+function pix(rows,x,y,size){return at(x,y,rows.split('/').map((row,j)=>[...row].map((c,i)=>c==='.'?'':rect(i,j,1,1,({X:ink,w:white,r:red,g:'#74866e',y:'#d8ad63',p:'#e4c6a5'})[c])).join('')).join(''),size)}
+const cat=pix('X....X.../XX..XX..X/XXXXXX..X/XwXXwX.XX/XXXXXXXX./.XXXXXX../.X..X....',0,0,5)
+const mori=pix('..rrr.../.rrrrr../rrrrrrr./.XppppX./.XwXXwX./..pppp../.ggwwgg./pggrrggp/..XXXX../..X..X../.XX..XX.',0,0,5)
+const tree=pix('...g.../..ggg../.ggggg./..ggg../.ggggg./ggggggg/...X.../',0,0,5)
+const env='<path fill="#fffef8" stroke="#292a28" stroke-width="2" d="M0 0h84v56H0Z M0 0l42 32L84 0M0 56l31-32m53 32L53 24"/>'+rect(65,6,12,13,red)
+const house=pix('...XXXXXX.../..XrrrrrrX../.XrrrrrrrrX./XXXXXXXXXXXX/.XwwwwwwwwX./.XwggwwXXwX./.XwggwwXywX./.XwwwwwXXwX./.XXXXXXXXXX.',0,0,8)
+function hit(k,x,y,body,label,w=110,dy=68){return '<g data-k="'+k+'" tabindex="0" role="button" aria-label="'+label+'">'+at(x,y,rect(-w/2,-10,w,dy+24,'transparent')+body+rect(-w/2,dy-18,w,27,ink)+txt(0,dy+2,label,white))+'</g>'}
+function scene(body,h=312){return '<svg viewBox="0 0 600 '+h+'">'+rect(0,0,600,h,'#e8ede8')+range(70).map(i=>rect((i*73)%600,(i*137)%h,6+i%17,2,'#c1cec5')).join('')+body+'</svg>'}
+function coast(path){return '<path d="'+path+'" transform="translate(0 6)" fill="#a5aa9f"/><path d="'+path+'" fill="#dedfd3" stroke="#72796f" stroke-width="2"/>'+range(105).map(i=>rect(60+i*67%470,50+i*31%190,3,3,'#bdc1b4')).join('')}
+function island(){
+ return scene(coast('M20 96H60V48H140V22H376V38H505V65H568V216H524V254H360V279H150V251H75V217H20Z')+
+ '<path d="M257 286V195H313V110H150M313 119H456" fill="none" stroke="#f8f7ed" stroke-width="19"/>'+at(64,135,tree)+at(82,159,tree,.8)+at(524,119,tree)+at(351,46,tree,.8)+at(211,57,tree)+rect(232,264,51,48,'#b79b77')+
+ hit('room',146,48,at(-48,-17,house),'乐器室',112,80)+hit('mori',301,60,at(-20,-2,mori),'找 Mori',100,78)+
+ hit('work',450,60,at(-42,7,pix('...X....X./..XX.XXXX./.XX..X..X./XXXXXX..X./yyyyyyyyyy/.X......X./.X......X.',0,0,8)),'工作台',116,90)+
+ hit('story',418,192,at(-25,0,cat),'拜访回放',138,60)+
+ '<g class="walk" id="me" style="transform:translate('+pos[0]+'px,'+pos[1]+'px)">'+pix('.rrr./rrrrr/.pXp./.www./wwwww/.X.X.',-13,-30,5)+txt(0,-36,'你')+'</g>')}
+function homeScene(){return scene(coast('M0 50H54V20H273V52H335V170H293V224H216V268H64V242H0Z M415 30H530V14H600V169H538V198H445V159H382V74H415Z')+
+ '<path d="M196 94Q320 2 456 90" stroke="#888" stroke-width="2" stroke-dasharray="6 6" fill="none"/>'+at(40,48,house)+at(174,65,cat,1.45)+at(13,160,tree)+
+ hit('island',497,44,at(-18,0,mori)+at(38,11,tree),'去 Mori 的岛',145,85)+
+ hit('letter',288,136,'<g class="float">'+at(-57,0,env,1.36)+'</g>',d.open?'再读来信':'拆信',115,107)+
+ hit('book',112,167,rect(-26,-5,55,43,ink)+rect(-20,-3,47,38,white)+rect(-15,1,39,30,sage)+rect(9,0,4,35),'手帐',87,66),288)}
+const notes=[0,261.63,293.66,329.63,392,440,523.25,587.33,659.25]
+function tone(n){if(!n||muted)return
+ try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume()
+ for(let [ratio,vol,len] of [[1,.18,1.35],[2,.055,.55],[3.01,.018,.23]]){
+ let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=notes[n]*ratio;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.006);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(ac.destination);o.start();o.stop(t+len+.02)}
+ }catch{$('footer').textContent='此浏览器无法发声，仍可编辑和保存纸带。'}}
+function skyline(seq,idx=-1,editable=false){
+ return '<svg class="'+(editable?'roll':'')+'" viewBox="0 0 576 216" aria-label="十六格纸带，高度决定音高">'+rect(0,0,576,216,'#e9e8dc')+range(9).map(i=>rect(0,17+22*i,576,1,'#cfcec1')).join('')+
+ [...seq].map((v,i)=>{let x=i*36,n=+v,y=193-n*22;return rect(x,0,1,216,'#dbd9cd')+(idx===i?rect(x,0,36,216,'#e2b86d'):'')+(n?rect(x+2,y,32,194-y,i===idx?red:ink)+rect(x+13,y+5,10,10,white)+range(Math.max(0,n-1)).map(j=>rect(x+7,y+26+j*22,5,6,'#797a70')+rect(x+22,y+26+j*22,5,6,'#797a70')).join(''):'')+rect(x+14,202,8,6,'#b4b29e')}).join('')+'</svg>'}
+function stop(){clearTimeout(timer);playing=false}
+function tick(seq){let i=step++%16;tone(+seq[i]);$('#score').innerHTML=skyline(seq,i,here==='box');if($('#knob'))$('#knob').setAttribute('transform','rotate('+step*45+' 40 40)')}
+function play(seq){if(playing){stop();$('#play').textContent='▶ 继续';return}
+ if($('#play').textContent!=='▶ 继续')step=0;playing=true;$('#play').textContent='暂停';function next(){tick(seq);if(step<16)timer=setTimeout(next,d.slow?430:270);else{stop();$('#play').textContent='▶ 播放'}}next()}
+const story=[
+ ['Mori 的工作台','小猫','这卷纸上都是孔。你怎么知道它会唱什么？','Mori','从左往右读。孔打得越高，音就越高。你听这排楼梯。','1234567887654321'],
+ ['窗边','小猫','Wei 常常画空间。我把窗外的屋顶描在纸上，沿着轮廓打孔，能听见这条街吗？','Mori','试试。先把屋顶的高度分成八档，每一格只打一个孔。','2344457664432225'],
+ ['第一张试样','小猫','一整排楼都连在一起，怎么听不出中间有条小巷？','Mori','把小巷那两格留空。听，走到那里就会停一下。','2344057660432025'],
+ ['回家之前','Mori','这台八音纸带盒送给 Wei。记得把空纸带也带上。','小猫','我还想给 Wei 装个手柄。走得快一点，整条街也跟着快一点。',base]]
+const places={home:'家',island:'Mori 的岛',letter:'来信',box:'城市音乐盒',book:'手帐',share:'转赠',mori:'Mori',work:'工作台',room:'乐器室',reply:'回赠',answer:'Mori 的回信',settings:'设置'}
+function go(s){if(here===s)return;stack.push({scene:here,demo,step,mode:$('.tools')?null:$('#score')?.innerHTML});render(s)}
+function back(){let prev=stack.pop();render(prev?.scene||'home');if(!prev)return;step=prev.step;if(prev.mode&&$('#score')){let changed=here==='answer'?prev.demo!==d.sent.score:demo!==prev.demo;demo=prev.demo;$('#score').innerHTML=prev.mode;if(changed){let toggle=$('[data-k="fill"],[data-k="compare"],[data-k="variation"]');if(toggle)toggle.textContent='听原版'}}if($('#knob'))$('#knob').setAttribute('transform','rotate('+step*45+' 40 40)')}
+function render(s){
+ clearTimeout(walk);stop();here=s;step=0;let h='',label=places[s]||'拜访回放',storyN=s.startsWith('s')&&s!=='share'&&s!=='settings'?Number(s.slice(1)):-1
+ $('header').innerHTML=(s==='home'?'':btn('back','‹ 返回'))+'<b>'+label+'　/　01</b>'+(s==='home'?'':btn('home','回家'))+(s==='settings'?'':btn('settings','设置'))
+ const close=btn('back','关闭 ×'),listen='<button class="dark" id="play" data-k="play">▶ 播放</button>'
+ if(s==='home')h=homeScene()+'<section><h2>小猫从 Mori 家带回了一台音乐盒。</h2><p>信封里有一张纸带，画着岛上的街道。</p>'+nav(['letter','拆信'],['island','自己去岛上逛逛'],['story','看小猫的拜访记录'])+'</section>'
+ if(s==='island')h=island()+'<section><h2>Mori 的岛</h2><p>点地面走走，点房子试奏。Mori 在屋外修琴。</p>'+nav(['room','乐器室'],['mori','和 Mori 聊聊'],['work','工作台'],['story','拜访回放'])+'</section>'
+ if(s==='letter'){d.open=true;save();h='<div class="letter"><small>从 Mori 的岛寄来　/　小猫</small><h2>Wei，</h2><p>我坐在 Mori 窗边，把对面那排屋顶画在了他的纸带上。最高的那一声，是街角的钟楼。</p><p>我留了几张空纸带。你也画一条街给我们听听？</p><div>'+skyline(base)+'</div>'+nav(['box','打开音乐盒'],['story','它们是怎么做的？'])+'</div>'}
+ if(storyN>=0){
+ let [place,a,b,c,e,f]=story[storyN];demo=f
+ h='<section><small>旅行手帐　/　'+(storyN+1)+' / 4　'+place+'</small><svg viewBox="0 0 560 100">'+rect(0,0,560,100,'#e6e7db')+at(62,40,cat)+at(449,21,mori)+rect(164,66,235,12,ink)+at(191,16,env,.77)+range(8).map(i=>rect(286+11*i,20+i*4,8,43-i*4,red)).join('')+'</svg><p><b>'+a+'</b>　'+b+'</p><p><b>'+c+'</b>　'+e+'</p><div id="score">'+skyline(f)+'</div><nav>'+listen+btn('advance',storyN===3?'打开礼物':'继续 →')+(storyN===2?btn('compare','听留空前'):'')+'</nav></section>'
+ }
+ if(s==='mori')h='<section><svg viewBox="0 0 560 140">'+rect(0,0,560,140,'#e1e4d6')+at(80,15,mori,2)+txt(354,65,'MORI　/　音乐家')+txt(354,92,'收藏机械乐器与手打纸带')+'</svg><h2>我喜欢把琴拆开听。</h2><p>小时候，我把家里的音乐盒拆了。装回去时少了一根音齿，每逢那颗音符，曲子里就多了一个空拍。后来，我干脆开始收集有缺口的曲子。</p>'+nav(['room','听听他的收藏'],['story','小猫来时聊了什么？'],['reply','送他一段音乐'])+'</section>'
+ if(s==='room'||s==='work'){
+ demo=s==='room'?'1260560080603200':'1234567887654321'
+ h='<section><small>MORI　/　'+label+'</small><h2>'+(s==='room'?'缺了一颗音的摇篮曲':'八根音齿，一卷纸带')+'</h2><p>'+(s==='room'?'Mori 收藏的第一卷纸带。把空拍补齐，听听你喜欢哪一版。':'按音齿试奏。短的音齿发出更高的声音，纸上的每个孔对应一根音齿。')+'</p><div id="score">'+skyline(demo)+'</div>'+(s==='work'?'<div style="display:flex;gap:3px">'+range(8).map(i=>'<button data-k="key'+(i+1)+'" style="flex:1;background:#e1decd;height:'+(80-i*5)+'px">'+(i+1)+'</button>').join('')+'</div>':'')+'<nav>'+listen+(s==='room'?btn('fill','补齐空拍'):'')+btn('box','画一卷纸带')+btn('back','离开')+'</nav></section>'
+ }
+ if(s==='box'){
+ h='<section><p>拖动画出屋顶。楼越高，音越高。底部空白处可以擦掉一格。</p><div id="score">'+skyline(strip,-1,true)+'</div><div class="tools">'+listen+'<svg id="dial" viewBox="0 0 80 80" role="button" tabindex="0" aria-label="转动手柄"><circle cx="40" cy="40" r="37" fill="#d9d9ca" stroke="#393a35"/><g id="knob">'+rect(36,12,8,31,ink)+rect(31,6,18,16,red)+'</g><circle cx="40" cy="40" r="6" fill="#88877c"/></svg><small>拖动手柄<br>逐格演奏</small>'+btn('blank','空纸带')+btn('undo','撤销')+btn('base','原作')+'</div><div id="info" aria-live="polite">'+(shared?'分享副本，修改仅本次有效':'草稿自动保留在本机')+'</div>'+nav(['reply','回赠 Mori'],['keep','存入手帐'],['share','分享纸带'])+'</section>'
+ }
+ if(s==='book')h='<section><h2>去 Mori 家的那天</h2>'+nav(['story','拜访记录'],['letter','小猫的信'],['box','继续画'])+'<p>我的纸带</p>'+(d.sheets||[]).map((t,i)=>btn('take'+i,'第 '+(i+1)+' 卷')).join(' ')+(d.sheets?.length?'':'还没有保存的版本。')+(d.sent?nav(['answer','回赠与回信']):'')+nav(['back','合上手帐'])+'</section>'
+ if(s==='reply')h='<section><h2>给 Mori 的纸带</h2><div id="score">'+skyline(strip)+'</div><nav>'+listen+'</nav><textarea rows="2" maxlength="400" placeholder="可以留一句话"></textarea><small>岛内模拟回赠。纸带和留言只保存在你的设备上。</small>'+nav(['send','交给小猫'],['back','暂时不送'])+'</section>'
+ if(s==='answer'){
+ let t=d.sent.score;demo=t;let gaps=[...t].filter(x=>x==='0').length
+ h='<section><small>手帐　/　上次的回赠</small><p id="memo"></p><h2>Mori 的回信</h2><p>'+(gaps===16?'你送来了一整卷安静。给它留一声钟响，好吗？':gaps?'我数了数，里面有 '+gaps+' 个空拍。如果把有声音的部分倒过来，空拍原地不动，你还能认出这条街吗？':'这条街挤得满满的。我每隔四栋拆掉一栋，给它开几条巷子。听听看？')+'</p><div id="score">'+skyline(t)+'</div><nav>'+listen+btn('variation','听 Mori 的改编')+btn('adopt','用当前版本再画')+btn('home','回家')+'</nav></section>'
+ }
+ if(s==='share')h='<section><h2>把纸带送给朋友</h2><p>对方可以播放和改写这卷纸带。链接不含你的留言或手帐。</p>'+skyline(strip)+'<input readonly aria-label="作品链接">'+nav(['copy','复制链接'],['back','关闭'])+'</section>'
+ if(s==='settings')h='<section><h2>播放设置</h2><p>改变自动演奏速度，手柄仍由你控制。选择后立即保存。</p>'+nav(['speed',d.slow?'慢速，切换到正常':'正常，切换到慢速'],['back','关闭设置'])+'</section>'
+ page.innerHTML=h
+ if(s==='box')wire()
+ if(s==='reply'){$('textarea').value=draft;$('textarea').oninput=e=>{draft=d.draft=e.target.value;save()}}
+ if(s==='answer')$('#memo').textContent=d.sent.text?'我的留言　'+d.sent.text:''
+ if(s==='share')$('input').value=location.href.split('#')[0]+'#t'+strip.join('')
+ if(shared)$('footer').textContent='分享副本 · 本次修改仅在当前页面有效'
+}
+function change(seq){history.push(strip.slice());strip=[...seq].map(Number);save()}
+function wire(){
+ let drawing=false,last=-1,prior=0,rotating=false,angle=0,acc=0
+ let pad=$('#score'),dial=$('#dial')
+ function paint(e){if(!drawing)return
+ let b=pad.getBoundingClientRect(),x=Math.max(0,Math.min(15,Math.floor(16*(e.clientX-b.left)/b.width))),n=Math.max(0,Math.min(8,Math.round((203-216*(e.clientY-b.top)/b.height)/22)))
+ if(x===last&&n===prior)return
+ if(last>=0&&last!==x)for(let j=Math.min(x,last)+1;j<Math.max(x,last);j++)strip[j]=Math.round(prior+(n-prior)*(j-last)/(x-last))
+ strip[x]=n;last=x;prior=n;tone(n);pad.innerHTML=skyline(strip,x,true);save()}
+ pad.onpointerdown=e=>{stop();$('#play').textContent='▶ 播放';pad.setPointerCapture(e.pointerId);drawing=true;last=-1;history.push(strip.slice());paint(e)}
+ pad.onpointermove=paint;pad.onpointerup=pad.onpointercancel=()=>{drawing=false}
+ function theta(e){let b=dial.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)}
+ dial.onpointerdown=e=>{stop();$('#play').textContent='▶ 播放';dial.setPointerCapture(e.pointerId);rotating=true;angle=theta(e);acc=0;tick(strip)}
+ dial.onpointermove=e=>{if(!rotating)return;let a=theta(e);acc+=Math.abs(Math.atan2(Math.sin(a-angle),Math.cos(a-angle)));angle=a;while(acc>=Math.PI/4){acc-=Math.PI/4;tick(strip)}}
+ dial.onpointerup=dial.onpointercancel=()=>rotating=false;dial.onkeydown=e=>{if(e.key==='Enter')tick(strip)}
+}
+function keep(){d.sheets=[strip.join(''),...(d.sheets||[]).filter(t=>t!==strip.join(''))];save()}
+function act(k,el){
+ if(k==='home'){stack=[];return render('home')}
+ if(k==='back')return back()
+ if(k==='story')return go('s0')
+ if(k==='advance')return here==='s3'?go('box'):go('s'+(+here[1]+1))
+ if(k==='play')return play(here==='box'||here==='reply'?strip:demo)
+ if(k.startsWith('key'))return tone(+k.slice(3))
+ if(k==='speed'){d.slow=!d.slow;save();return render(here)}
+ if(k==='blank'||k==='base'||k==='undo'){if(k==='undo'){if(history.length)strip=history.pop();save()}else change(k==='blank'?'0'.repeat(16):base);return render('box')}
+ if(k==='keep'){keep();return go('book')}
+ if(k.startsWith('take')){change(d.sheets[+k.slice(4)]);return go('box')}
+ if(k==='send'){keep();d.sent={score:strip.join(''),text:draft};draft=d.draft='';save();return render('answer')}
+ if(k==='adopt'){change(demo);return go('box')}
+ if(k==='copy'){let x=$('input');x.select();el.textContent='已选中，请复制';navigator.clipboard?.writeText(x.value).then(()=>el.textContent='已复制').catch(()=>{});return}
+ if(['fill','variation','compare'].includes(k)){
+ stop();let orig=k==='fill'?'1260560080603200':k==='compare'?story[2][5]:d.sent.score
+ if(demo!==orig){demo=orig;el.textContent=k==='fill'?'补齐空拍':k==='compare'?'听留空前':'听 Mori 的改编'}
+ else{let ns=[...orig].filter(x=>x!=='0');demo=k==='fill'?'1264567887653241':k==='compare'?story[1][5]:!ns.length?'0000000800000000':orig.includes('0')?[...orig].map(x=>x==='0'?x:ns.pop()).join(''):[...orig].map((x,i)=>i%4===3?'0':x).join('');el.textContent='听原版'}
+ $('#play').textContent='▶ 播放';return play(demo)}
+ go(k)
+}
+document.onclick=e=>{
+ let b=e.target.closest('[data-k]'),k=b?.dataset.k
+ if(here==='island'&&e.target.closest('article svg')){
+ clearTimeout(walk);let r=$('article svg').getBoundingClientRect()
+ pos=({room:[158,190],mori:[268,175],work:[473,189],story:[323,225]})[k]||[Math.min(514,Math.max(72,(e.clientX-r.left)*600/r.width)),Math.min(246,Math.max(69,(e.clientY-r.top)*312/r.height))]
+ $('#me').style.transform='translate('+pos[0]+'px,'+pos[1]+'px)';if(k)walk=setTimeout(()=>act(k,b),500);return}
+ if(k)act(k,b)}
+document.onkeydown=e=>{if(e.key==='Escape'&&here!=='home')back();if(e.key==='Enter'&&e.target.matches('g[data-k]'))act(e.target.dataset.k)}
+document.onvisibilitychange=()=>{if(document.hidden){stop();if($('#play'))$('#play').textContent='▶ 播放'}}
+render(shared?'box':'home')
+</script></html>
