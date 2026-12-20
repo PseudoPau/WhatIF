@@ -142,13 +142,13 @@ function depart(id,why,parent=-1){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)arrive();else anim=requestAnimationFrame(tick)
 }
 function arrive(){
- stop();move(...home);phase='arrived';$('cat').setAttribute('aria-label','小猫 · 拆开来信');
+ stop();move(365,356);phase='arrived';$('cat').setAttribute('aria-label','小猫 · 拆开来信');
  panel('小猫回来了　/　'+names[trip.id]+'岛','有一封信给你',trip.why,[button('拆开来信',openLetter)])
 }
 function openLetter(){if(phase!=='arrived')return;book.push(trip);save();read(book.length-1)}
 function read(i){
  if(phase==='away')return;
- active=i;trip=book[i];phase='read';$('cat').setAttribute('aria-label','小猫 · 自己选下一站');move(...home);redraw();
+ active=i;trip=book[i];phase='read';$('cat').setAttribute('aria-label','小猫 · 自己选下一站');move(365,356);redraw();
  const {id,why,parent}=trip,[place,title,note,url,label,x,y,choices]=cards[id];
  let a=document.createElement('a');a.className='go';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';
  let intro=['两位设计师每周挑一件日常小事，画成明信片寄给彼此。你猜，如果把今天听到的声音画下来，明天还会一样吗？','我画了几笔风声、人声和脚步。你可以接着画，也可以把它们擦掉，从自己的此刻开始。','我找到一扇陌生人家的窗。看一会儿，等画面里发生第一件小事。住在那里的人还会注意到它吗？','在这张地图上，同一处地点可以听两次。先听现场录音，再听有人用它创作的版本。你还能认出原来的声音吗？','翻开这本水波图案集。同样是波浪，有的只留下弧线，有的画成密密的平行线。','翻一翻数字化的书页，找找被镜头一起收进去的指尖和翻页的痕迹。'][id];
