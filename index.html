@@ -1,69 +1,59 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="What If — Benevolent Knowledge · 一项以馈赠为核心的人机交互实验。" name="description"/><title>What If. — Design notes</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="What If — Benevolent Knowledge · 一项关于 AI 主动分享的产品设计实验。" name="description"/><title>What If. — Design notes</title><style>
 :root{--paper:#f8f8f4;--ink:#262624;--muted:#6d6d66;--rule:#c8c8bf;--faint:#ecece5;--serif:"Noto Serif CJK SC","Songti SC",Georgia,serif;--sans:"Noto Sans CJK SC","PingFang SC",system-ui,sans-serif;--mono:ui-monospace, SFMono-Regular,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.85 var(--sans);font-weight:400}a{color:inherit;text-decoration:none;border-bottom:1px solid #aaa;padding-bottom:2px}a:hover{border-color:var(--ink)}a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}img,svg{max-width:100%;display:block}p,h1,h2,h3,figure{margin:0}h1,h2,h3{font-weight:600}p{color:#484842}.wrap{max-width:1170px;margin:auto;padding:0 46px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:27px 0;border-bottom:1px solid var(--rule)}.wordmark{font:italic 28px/1 Georgia,serif;letter-spacing:-1.5px;border:0}nav{display:flex;gap:26px;align-items:center;font-size:12px}nav a{border:0}.hero{display:grid;grid-template-columns: .84fr 1.16fr;align-items:center;gap:35px;padding:64px 0 70px}.kicker,.overline,.serial,.smallcaps{font:11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.hero h1{font:italic clamp(70px,9vw,132px)/.94 Georgia,serif;letter-spacing:-.09em;margin:23px 0 24px}.hero h2{font:600 clamp(24px,2.7vw,35px)/1.6 var(--serif);letter-spacing:-.035em;margin:0 0 17px}.hero p{max-width:355px;font-size:15px;line-height:1.9}.hero-links{display:flex;gap:25px;flex-wrap:wrap;margin-top:29px;font-size:13px}.hero-art{position:relative}.hero-art svg{width:100%;border:1px solid #d6d6cf}.caption{font-size:11px;line-height:1.55;color:var(--muted);margin-top:9px}.hero-art .caption{display:flex;justify-content:space-between;gap:12px}.section{border-top:1px solid var(--rule);padding:58px 0 64px;scroll-margin-top:20px}.head{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-bottom:30px}.head h2{font:600 clamp(25px,3vw,37px)/1.5 var(--serif);letter-spacing:-.035em;max-width:760px}.head .overline{padding-top:9px}.lead{max-width:770px;line-height:1.9;margin:0 0 30px 204px}.storygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}.frameart{border:1px solid #d1d1c9}.frameart svg{width:100%}.frame figcaption{display:grid;grid-template-columns:26px 1fr;gap:9px;margin-top:12px}.frame .serial{padding-top:4px}.frame h3{font:600 17px/1.5 var(--serif);margin-bottom:4px}.frame p{font-size:12px;line-height:1.75}.storynote{margin:20px 0 0;font-size:11px;color:var(--muted)}.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}.research-grid h3,.design-text h3{font:600 22px/1.55 var(--serif);margin-bottom:12px}.research-grid p{margin-top:10px}.quote{margin:23px 0 10px;font:600 21px/1.65 var(--serif);border-left:2px solid var(--ink);padding:0 0 0 19px}.evidence{font-size:12px;color:var(--muted)}.case-links{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-top:1px solid var(--rule);margin-top:22px}.case-links a{padding:12px 0 10px;font-size:13px;line-height:1.6;border-bottom:1px solid var(--rule)}.case-links span{display:block;color:var(--muted);font-size:10px;font-family:var(--mono)}.contrast{margin-top:23px;border-top:1px solid var(--rule)}.contrast div{display:grid;grid-template-columns:95px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:13px}.contrast b{font-weight:600}.contrast p{margin:0;font-size:13px}.design-layout{display:grid;grid-template-columns:1.07fr .93fr;gap:45px;align-items:start}.design-text .item{padding:18px 0;border-top:1px solid var(--rule)}.design-text .item:first-child{padding-top:0;border:0}.design-text .item h3{font-size:19px;margin-bottom:6px}.design-text .item p{font-size:13px}.schematic{background:#efefe9;padding:20px;border:1px solid var(--rule)}.schematic svg{width:100%}.scheme-note{font-size:11px;color:var(--muted);margin-top:10px}.engine{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;align-items:stretch}.step{border-top:2px solid var(--ink);padding:11px 0 0;position:relative}.step:not(:last-child):after{content:'→';position:absolute;right:0;top:7px;color:var(--muted)}.step h3{font-size:16px;margin:3px 0 7px}.step p{font-size:12px;line-height:1.65}.footloop{font-size:12px;color:var(--muted);margin-top:17px;border-bottom:1px dashed var(--rule);padding-bottom:10px}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.phase{border-top:2px solid #8c8c85;padding:12px 0 0}.phase.current{border-color:#222}.phase h3{font:600 19px/1.6 var(--serif);margin:8px 0 12px}.phase p{font-size:12px;line-height:1.8}.phase .mini{margin-bottom:11px;height:105px;overflow:hidden;background:#efefe9;border:1px solid #d1d1c9;display:flex;align-items:center}.mini svg{width:100%}.phase .decision{color:#222;margin-top:12px;border-top:1px solid var(--rule);padding-top:9px}.review{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center;margin-top:37px;background:#eeeee8;padding:22px}.review figure img{width:100%;max-height:360px;object-fit:contain;object-position:center;border:1px solid #ccc;background:#d8d8d1}.review h3{font:600 21px/1.6 var(--serif);margin:8px 0 10px}.review p{font-size:13px;margin:8px 0}.status{display:grid;grid-template-columns:1fr 1fr;gap:34px}.status h3{font:600 20px/1.5 var(--serif);margin:7px 0 14px}.status .line{border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:24px 1fr;gap:9px;font-size:13px}.status .line span:first-child{font-family:var(--mono);color:var(--muted)}.closing{font:600 clamp(24px,3vw,38px)/1.6 var(--serif);letter-spacing:-.035em;margin:32px 0 0;max-width:850px}.archive{display:flex;gap:14px 24px;flex-wrap:wrap;font-size:12px;margin-top:24px}footer{border-top:1px solid var(--rule);padding:28px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--muted);font-size:11px}.smallcat svg{width:40px;height:32px}@media(max-width:850px){.wrap{padding:0 24px}.hero{grid-template-columns:1fr;gap:27px;padding:40px 0}.hero h1{font-size:90px}.hero p{max-width:580px}.head{grid-template-columns:1fr;gap:8px}.lead{margin-left:0}.storygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,1fr);row-gap:28px}.design-layout{grid-template-columns:1fr;gap:25px}.engine{grid-template-columns:repeat(2,1fr)}.review{gap:20px}}@media(max-width:550px){.wrap{padding:0 20px}.masthead{padding:20px 0;gap:15px;align-items:baseline}nav{gap:12px;font-size:11px}nav a:nth-child(2){display:none}.hero h1{font-size:75px}.hero h2{font-size:25px}.hero{padding:34px 0 40px}.section{padding:36px 0 40px}.storygrid{grid-template-columns:1fr;gap:25px}.frame p{font-size:13px}.frame h3{font-size:18px}.research-grid,.status,.review{grid-template-columns:1fr;gap:22px}.review{padding:16px}.review figure img{max-height:340px}.timeline{gap:24px 14px}.phase h3{font-size:17px}.phase .mini{height:86px}.closing{font-size:24px}footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .agent-intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:28px}.agent-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.agent-flow article{border-top:1px solid var(--ink);padding:14px 0 10px}.agent-flow h3,.design-principles h3,.rationale-bottom h3,.reflection h3{font:600 19px/1.55 var(--serif);margin:8px 0}.agent-flow p,.design-principles p{font-size:13px}.agent-loop{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 8px;border-bottom:1px solid var(--rule);font-size:13px;margin-top:12px}.agent-loop span{color:var(--muted)}.design-principles{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;border-top:1px solid var(--rule);padding-top:15px}.rationale-bottom{max-width:760px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--rule)}.reflection{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:start}.reflection-main{font-size:17px;line-height:1.95}.reflection-aside{border-left:1px solid var(--rule);padding-left:25px}.reflection-aside h3{margin-top:0}.reflection-aside p{font-size:13px}.prototype-note{margin-top:30px;border-top:1px solid var(--rule);padding-top:15px;max-width:850px}.prototype-note p{font-size:13px;margin:8px 0 12px}.prototype-note a{font-size:12px}.hero h2{line-height:1.45}@media(max-width:850px){.agent-flow{grid-template-columns:repeat(2,1fr)}.agent-intro,.reflection{gap:22px}}@media(max-width:550px){.agent-intro,.reflection,.design-principles{grid-template-columns:1fr;gap:14px}.agent-flow{gap:14px}.agent-loop{justify-content:flex-start;gap:8px;font-size:11px}.reflection-aside{border-left:0;border-top:1px solid var(--rule);padding:15px 0 0}.reflection-main{font-size:15px}.masthead nav{gap:9px}.masthead nav a:nth-child(2){display:none}.agent-flow h3{font-size:17px}}</style><style>
 a.try{background:#344737;color:white;display:inline-block;padding:12px 19px;border-radius:2px;text-decoration:none}a.try:hover{background:#516953}.hero-links{align-items:center}.hero p{max-width:405px}.agent-flow p{font-size:14px;line-height:1.9}.section{scroll-margin-top:12px}.hero-art a{display:block;border:none}.masthead{flex-wrap:wrap}footer{margin-bottom:25px}@media(max-width:600px){.agent-flow{grid-template-columns:1fr}.masthead nav{display:flex;flex-wrap:wrap;gap:12px}.hero-links{gap:15px}}
-</style><style>.copy{margin-left:204px;max-width:745px}.copy p{font-size:16px;line-height:2;margin:0 0 16px}.copy h3{font:600 22px/1.55 var(--serif);margin:48px 0 16px}.copy h3:first-child{margin-top:0}.copy a{text-decoration:underline;text-decoration-color:#a2a599;text-underline-offset:5px}table{width:100%;border-collapse:collapse;text-align:left;margin:24px 0;font:14px/1.8 var(--sans)}td,th{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{border-top:1px solid}td:first-child{min-width:5.5em}.loops{padding:15px 20px;background:#eaece3;line-height:2.4;font-size:14px}.loops b{margin-right:18px}#story{padding-top:30px}.results>div{padding:23px 0;border-top:1px solid var(--rule);font-size:14px}.results b{font:italic 25px Georgia}.results p{margin:8px 0;font-size:15px}@media(max-width:900px){.copy{margin:0}td,th{font-size:13px}.masthead nav{display:flex;gap:12px;flex-wrap:wrap}.copy p{font-size:15px}.loops{padding:12px;font-size:13px}}</style></head><body><div class="wrap"><header class="masthead"><a class="wordmark" href="#top">What If.</a><nav aria-label="章节"><a href="#agent">机会</a><a href="#design">设计</a><a href="#iterations">实验</a><a href="#deliverables">成果</a><a href="https://github.com/PseudoPau/WhatIF">GitHub ↗</a></nav></header>
+</style><style>.copy{margin-left:204px;max-width:745px}.copy p{font-size:16px;line-height:2;margin:0 0 16px}.copy h3{font:600 22px/1.55 var(--serif);margin:48px 0 16px}.copy h3:first-child{margin-top:0}.copy a{text-decoration:underline;text-decoration-color:#a2a599;text-underline-offset:5px}table{width:100%;border-collapse:collapse;text-align:left;margin:24px 0;font:14px/1.8 var(--sans)}td,th{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{border-top:1px solid}td:first-child{min-width:5.5em}.loops{padding:15px 20px;background:#eaece3;line-height:2.4;font-size:14px}.loops b{margin-right:18px}#story{padding-top:30px}.results>div{padding:23px 0;border-top:1px solid var(--rule);font-size:14px}.results b{font:italic 25px Georgia}.results p{margin:8px 0;font-size:15px}@media(max-width:900px){.copy{margin:0}td,th{font-size:13px}.masthead nav{display:flex;gap:12px;flex-wrap:wrap}.copy p{font-size:15px}.loops{padding:12px;font-size:13px}}</style><style>.copy blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:2px solid #778579;font:500 19px/1.9 var(--serif)}.copy .stage{color:var(--muted);font-size:14px}.copy .stage+h3{margin-top:22px}.copy td:first-child{white-space:nowrap}.hero p{max-width:28em}.hero-art .caption{line-height:1.7}html{scroll-padding-top:24px}</style></head><body><div class="wrap"><header class="masthead"><a class="wordmark" href="#top">What If.</a><nav aria-label="章节"><a href="#agent">出发点</a><a href="#design">设计</a><a href="#iterations">实验</a><a href="#deliverables">资料</a><a href="https://github.com/PseudoPau/WhatIF">GitHub ↗</a></nav></header>
 <main id="top"><section class="hero"><div><div class="kicker">01 / Proposition　·　Benevolent Knowledge</div><h1>What If.</h1><h2>AI 也应该主动分享。</h2>
-<p>和 AI 聊天时，我们常会提到一些感兴趣、却没空深究的问题。过几天，AI 能不能带着自己的发现回来，让我们亲手试一试？</p>
-<p>在 What If 里，小猫知道你喜欢画空间。它去拜访音乐家 Mori，发现纸带上的孔可以决定音高，就把窗外的屋顶画成了乐谱。现在，它把这台音乐盒带回了家。</p>
-<div class="hero-links"><a class="try" href="mori.html">全屏体验 ↗</a><a href="#deliverables">下载与运行 ↓</a></div></div>
-<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="mori.html" title="Mori 的岛与城市音乐盒" style="width:100%;height:clamp(590px,46vw,680px);display:block;border:1px solid #ccc" allow="clipboard-write"></iframe><figcaption class="caption">交互原型 · 角色与对话为虚构，乐谱由你创作。</figcaption></figure></section>
-<section id="agent" class="section"><header class="head"><span class="overline">02 / Opportunity</span><h2>AI 可以在没有明确任务的时候做些什么？</h2></header>
-<div class="copy"><p>为了获得更好的回答，我常常向 AI 介绍自己的经历、工作、兴趣和思考。其中相当一部分信息与当前任务没有直接关系，很少有机会被进一步探索。</p>
-<p>例如，我在讨论一款建模工具时，可能会提到自己对植物生长规律的兴趣。这条信息对于解决当前的设计问题或许并不重要，却可能成为另一次探索的起点。</p>
-<p>当 AI 具备持续记忆、信息检索、工具调用与内容生成的能力之后，它已经有条件利用这些线索，自主开展一部分探索与创造。</p>
-<h3>为什么选择馈赠？</h3>
-<table><tr><th>交互方式</th><th>谁决定做什么</th><th>人获得什么</th></tr>
-<tr><td>问答</td><td>人提出问题</td><td>回答</td></tr>
-<tr><td>任务委托</td><td>人定义目标，AI 制定执行方案</td><td>任务成果</td></tr>
-<tr><td>内容推荐</td><td>系统根据用户偏好选择内容</td><td>感兴趣的信息</td></tr>
-<tr><td>馈赠</td><td>AI 根据对人的理解，主动选择或创造值得分享的事物</td><td>事先未曾指定的发现、思想或作品</td></tr></table>
-<p>这些方式可以共存于同一个 AI 产品中。馈赠所提供的设计机会，在于将一部分发现需求、选择方向和创造内容的主动权交给 AI，同时保留人对结果的理解、判断和处置权。</p>
-<p>这就需要回答三个问题。AI 如何决定什么事情值得做？如何判断什么成果值得分享？人的回应又如何影响下一次行动？</p></div></section>
-<section id="design" class="section"><header class="head"><span class="overline">03 / Product Design</span><h2>如何设计一次馈赠？</h2></header>
-<div class="copy"><h3>3.1　从一次分享开始</h3>
-<p>生活中，我们偶尔会因为看到一件有趣的东西而想起某个朋友。我们知道他对什么感兴趣，了解他最近在做什么，于是决定把这件东西分享给他。</p>
-<p>有时候，收到的人只是觉得有趣。有时候，他会提出一个我们没有想到的观点。一次简单的分享由此发展成一段交流，甚至一次共同创作。</p>
-<p>我想把这段日常经验引入人机交互，从 AI 如何行动、人如何参与，以及成果如何积累与传递三个方面展开设计。</p>
-<h3>3.2　AI 如何主动行动</h3><p>AI 可以从用户授权的历史交流、明确表达的兴趣、尚未解决的问题以及探索过程中的新发现出发，自行选择行动方向。它能够带回四类成果。</p>
-<table><tr><th>类型</th><th>内容</th><th>示例</th></tr>
-<tr><td>发现</td><td>值得认识的外部事物</td><td>一件作品、一份档案、一项研究</td></tr>
-<tr><td>理解</td><td>对已有材料的解释与关联</td><td>两种创作方法之间的联系</td></tr>
-<tr><td>判断</td><td>基于资料形成的观点</td><td>对某个既有观点的补充或质疑</td></tr>
-<tr><td>创造</td><td>可以独立使用或体验的成果</td><td>一件作品、一个工具、一项交互实验</td></tr></table>
-<p>自主行动需要明确的边界。用户可以调整探索方向、范围、频率和权限。AI 则需要对成果进行筛选，判断其真实性、相关性、新颖性与体验价值。当没有足够好的成果时，AI 可以暂时保持沉默。</p>
-<h3>3.3　人如何参与</h3>
-<p>人的参与程度由自己决定。用户可以直接欣赏一次分享，也可以表达自己的理解、提出质疑、修改作品，或邀请 AI 沿着新的方向继续探索。</p>
-<p>不同类型的回应具有不同的意义。喜欢一件作品，可能意味着对某个领域感兴趣。对作品提出不同的解释，则可能改变下一次研究的问题。二者需要被分别理解和处理。</p>
-<h3>3.4　成果如何积累与流动</h3>
-<p>每一次交流都可能产生具有独立价值的成果。它们可以被保存、回访、组合和重新创作，也可以成为下一次探索的材料。</p>
-<p>我希望这些成果能够拥有独立于私人对话的存在形式。收到作品的朋友可以直接体验，在此基础上形成自己的理解，甚至继续创作。私人交流中的信息则由原来的参与者决定是否公开。</p>
-<div class="loops"><div><b>馈赠</b>兴趣与经历 → AI 探索与创造 → 筛选 → 分享</div><div><b>交流</b>体验与判断 → 回应 → 改变下一次探索</div><div><b>传播</b>留下成果 → 自愿转赠 → 他人体验与再创造</div></div>
-<h3>3.5　为什么是小猫、旅行与礼物？</h3>
-<p>每座岛都有主人。你可以自己去拜访，听岛主介绍收藏。小猫也会独自出门，结合它对你的了解，把别人的经验变成一份你能亲手尝试的礼物。</p>
-<p>《旅行青蛙》提供了一个有趣的参照。玩家与青蛙各自生活，在相聚和分别之间建立联系。旅行中的未知、归来时的期待以及收到纪念品的喜悦，构成了这段关系的主要体验。</p>
-<p>在家里拆信，可以直接画一条街，听它变成音乐。翻开手帐，可以回看小猫和 Mori 怎样试做纸带。你也能把自己的版本送回岛上，再接着改编 Mori 的回礼。</p>
-<table><tr><th>设计元素</th><th>产品机制</th><th>体验目标</th></tr>
-<tr><td>小猫</td><td>持续存在的行动者</td><td>熟悉与理解</td></tr><tr><td>旅行</td><td>异步探索与创造</td><td>未知与期待</td></tr><tr><td>礼物</td><td>经过选择的交流成果</td><td>发现与启发</td></tr><tr><td>明信片</td><td>成果的表达与传递</td><td>自然的交流</td></tr><tr><td>群岛</td><td>拜访岛主、了解收藏与交换作品</td><td>探索与积累</td></tr></table></div>
-</section>
-<section class="section" id="iterations"><header class="head"><span class="overline">04 / Experiment</span><h2>哪些设计值得继续投入？</h2></header>
-<div class="copy"><h3>4.1　主动行动本身能否产生体验价值？</h3>
-<p>早期原型通过持续运行的状态、兴趣种子、旅行与归来，模拟一个具有独立行动能力的 AI。</p><p>在体验过程中我发现，当旅行带回的内容缺乏吸引力时，出发、等待与归来反而增加了获取内容的成本。即使旅行过程足够丰富，也很难让人持续期待下一次重逢。</p>
-<p>因此，我将设计优先级放在了每一次分享的实际价值上。旅行机制仍然保留，但用户无需通过额外操作或等待才能获得已经产生的成果。</p>
-<h3>4.2　什么样的发现值得分享？</h3>
-<p>我使用通用 AI 连续做了四次内容发现实验。以下四个案例让我愿意继续探索。</p>
-<table><tr><th>作品</th><th>吸引我的原因</th></tr>
-<tr><td><a href="https://citiesandmemory.com/sound-map/">Cities and Memory ↗</a></td><td>同一个地点可以拥有两种不同的听觉现实。</td></tr>
-<tr><td><a href="https://www.window-swap.com/">WindowSwap ↗</a></td><td>陌生人窗外的日常生活成为另一处可以观看的风景。</td></tr>
-<tr><td><a href="https://museumofeverydaylife.org/">Museum of Everyday Life ↗</a></td><td>灰尘等普通事物也可以成为研究与展览的对象。</td></tr>
-<tr><td><a href="https://theartofgooglebooks.tumblr.com/">The Art of Google Books ↗</a></td><td>数字化扫描中的错误保留了人的工作痕迹。</td></tr></table>
-<p>这些作品来自不同领域，却具有一个共同特点。它们提供了一种重新认识熟悉事物的方法。</p><p>基于这些观察，我建立了第一批策展参考与内容评价规则，从具体性、新意、关联、体验和表达五个维度筛选候选内容，并将这些判断整理成可复用的 Skill。</p><p>这四次个人体验提供了制定评价规则的起点。规则能否稳定地改善不同用户获得的内容质量，仍然需要进一步验证。</p>
-<h3>4.3　如何让人的回应真正影响 AI？</h3>
-<p>以声音地图为例。一个人想知道音乐人怎样改编环境录音，另一个人想看录音地点的街景。两人都点了喜欢，接下来想看的东西却完全不同。</p>
-<p>因此，在 Discovery 原型中，我尝试同时保留作品、研究问题、AI 的观察与人的回应，使后续探索能够沿着具体的认识与分歧展开。</p><p>首屏原型用明确选择来决定下一步，自由回信只在本机保存。这里要验证的是，亲手比较之后，人能否更清楚地说出自己的判断。AI 能否从自由回信中理解这份判断，还需要另行验证。</p></div></section>
+<p>我们常把自己的生活讲给 AI 听。如果有一天，它也会因为在别处遇见了什么，忽然想起你呢？</p>
+<p>What If 是一项关于 AI 主动分享的产品设计实验。我把这个 Personal Agent 设计成一只小猫，想看看它能否从自己的见闻里，给你带回一个你从没想过要问的问题。</p>
+<p><strong>一条街，听起来是什么样的？</strong><br>先拆开小猫从 Mori 的岛上带回的信，试着把一排屋顶变成一段旋律。</p>
+<div class="hero-links"><a class="try" href="mori.html">打开城市音乐盒 ↗</a><a href="#design">读两次分享的故事 ↓</a></div></div>
+<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="mori.html" title="Mori 的岛与城市音乐盒" style="width:100%;height:clamp(590px,46vw,680px);display:block;border:1px solid #ccc" allow="clipboard-write"></iframe><figcaption class="caption">交互原型 · 从第二次分享开始。旅行和对白已预设，纸带可以亲手改写、播放和回赠。</figcaption></figure></section>
+
+<section id="agent" class="section"><header class="head"><span class="overline">02 / Benevolent Knowledge</span><h2>知识可以被更慷慨地分享。</h2></header>
+<div class="copy">
+<p>朋友从旅行中带回一件小东西，说「看到它的时候，我就想到你了」。有时我甚至不知道那东西叫什么，却愿意坐下来，听他讲讲在哪里遇见了它。</p>
+<p>我希望 AI 也有这样的慷慨。在我还没有问题要问的时候，它愿意先拿出一点自己的见闻，给我一个认识陌生事物的机会。</p>
+<p>推荐系统也能帮人发现陌生内容。我想单独弄清楚的是，同样一件东西，如果由一个熟悉我的伙伴带回来，又能说清为什么想到了我，我会不会更愿意花时间了解它？</p>
+</div></section>
+<section id="design" class="section"><header class="head"><span class="overline">03 / Product Design</span><h2>两次分享之间，小猫记住了什么？</h2></header>
+<div class="copy">
+<p class="stage">设计情境　/　以下用同一个人的两次相遇，说明完整体验。</p>
+<h3>第一次见面，它先讲自己的故事</h3>
+<p>刚认识你的小猫，对你的喜好一无所知。它摊开一张旧明信片，指着上面的一排小窗户。</p>
+<blockquote>「坐船离开的时候，岸上的灯一盏一盏地亮了。我一直数到第七扇窗，船就拐弯了。」</blockquote>
+<p>你也许会说，「我也喜欢从船上看城市。每次去一个新地方，我都会把屋顶连成一条线，画在本子上。」</p>
+<p>这是我为冷启动做的选择。小猫先拿出一件值得看的东西，让人有话可接。你可以聊自己的经历，也可以只看完这张明信片。即使你没有回应，第一次分享依然完整，小猫也没有依据替你写下任何偏好。</p>
+<h3>过了几天，它在另一座岛上想起你</h3>
+<p>你没有交代小猫去找什么。它出门旅行，在 Mori 的工作台上看见一卷打满小孔的纸带。Mori 一直留着它，因为只要挪动一个孔，同一段旋律就会变个样。</p>
+<p>小猫试着把纸带举到窗前。高高低低的孔，恰好和窗外的屋顶排在一起。它想起你画在本子上的那条线。</p>
+<blockquote>「我把 Mori 窗外的房子画在纸带上了。听见中间停了一下吗？那里有条小巷。」</blockquote>
+<p>这一次，包裹里还有一台音乐盒和一卷空纸带。你可以把自己住的街道画进去，听一听，再把曲子寄回去。也可以亲自上岛，去看看 Mori 是怎么做出这些声音的。</p>
+<h3>为什么要让人翻回那次对话？</h3>
+<p>在完整设计里，翻过第二张明信片，就能回到你提起屋顶的那一刻。你可以看见小猫记住了哪句话，也可以告诉它，「我其实喜欢的是坐船时看城市慢慢退远。」下一次，它就有机会换个方向去找。</p>
+<h3>哪些判断交给 AI？</h3>
+<p>旅行让小猫遇见你没提过的东西，Mori 的收藏给了它具体的选择。AI 需要从过去的交流中找到可能的关联，决定这次发现是否值得打扰你，以及用什么方式分享。找不到合适的理由，小猫也可以空手回来。</p>
+<p>在这个例子里，最重要的判断是把你画屋顶的习惯和纸带的发声原理联系起来。于是小猫带回一卷可以改写的纸带，让你自己听见那条线。</p>
+</div></section>
+<section class="section" id="iterations"><header class="head"><span class="overline">04 / Experiment</span><h2>拆开礼物之后，你还想知道什么？</h2></header>
+<div class="copy">
+<h3>原型做到了哪一步</h3>
+<p>我先做了第二次分享的后半段。你可以<a href="mori.html">拆信、回看小猫拜访 Mori 的经过</a>，也能在音乐盒上改写纸带、试听和回赠。这里有一个刻意留下的空白。原型已经替小猫写好了「为什么想到你」，因此还无法证明 AI 能独立做出这个判断。</p>
+<p>下一步要接通初次对话、跨会话记忆和自主分享。验收时，换一段初次对话，保持岛上的收藏不变，观察小猫是否会改变选择、给出能追溯到原话的理由，或决定这次不送礼物。</p>
+<h3>怎样判断分享有没有带来新的兴趣？</h3>
+<p>我会用相同的音乐盒内容，对照普通信息流和小猫送礼两种呈现方式，分开观察三件事。</p>
+<table><thead><tr><th>阶段</th><th>要观察的行为</th></tr></thead><tbody>
+<tr><td>愿意打开</td><td>有多少人愿意点开，听完第一段旋律？</td></tr>
+<tr><td>产生好奇</td><td>听到停顿后，会不会主动挪动纸带上的孔，试着弄清声音为什么改变？</td></tr>
+<tr><td>继续探索</td><td>隔几天后，有没有人带着自己画的街道回来，或继续了解机械乐器？</td></tr>
+</tbody></table>
+<p>如果小猫只提高了打开率，我能说的就只有包装吸引了注意。即使有人登岛，也要弄清他想继续了解纸带，还是单纯想逛一逛。这些问题仍待验证。</p>
+<h3>What Else?　如果这个假设成立</h3>
+<p>往小了做，一次主动分享可以发生在日常对话里。往大了做，小猫还可以去拜访其他收藏家，让不同人的知识和故事，沿着一次次旅行传递下去。</p>
+</div></section>
 <section class="section" id="deliverables"><header class="head"><span class="overline">05 / Deliverables</span><h2>下载与运行</h2></header>
 <div class="copy results">
 <div><b>Curation Skill</b><p>给定候选资料，筛选一件值得分享的发现。文件内含输入约束和 JSON 输出规则，需配合提供候选资料的工具使用。</p><a download="SKILL.md" href="SKILL.md">下载 SKILL.md ↓</a>　<a href="https://github.com/PseudoPau/WhatIF/blob/prototype/life-loop/prototype/discovery/editorial/EVAL.md">内容评价 ↗</a></div>
