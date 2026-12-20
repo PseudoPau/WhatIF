@@ -4,7 +4,6 @@
 - Museum of Everyday Life / Dust: 陌生化；被忽略的灰尘成为展览对象
 - The Art of Google Books: 意外发现；数字化的意外成为人类痕迹
 - The Library of Missing Datasets: 反转；把未被收集的数据实体化；与 Google Books 的意外保存形成对照
-- Dear Data: 视角交换；将自己的生活画成数据明信片，交换成为关系
 - David Rumsey Georeferencer: 时间叠合；过去的空间与今天的地图重新对齐
 - Hamonshū: 规则转换；将波浪反复观察、组织成图案
 - The Deep Sea: 尺度转换；滚动距离成为水深

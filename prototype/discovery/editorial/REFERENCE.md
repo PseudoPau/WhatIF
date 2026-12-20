@@ -1,13 +1,12 @@
-# 编辑参考库 / 30个正向候选与10个反例
+# 编辑参考库 / 29个正向候选与10个反例
 
-4个 accepted，26个 candidate。source 为来源文本可读，js-only 为待真实打开验证。不是内容池。
+4个 accepted，25个 candidate。source 为来源文本可读，js-only 为待真实打开验证。不是内容池。
 
 - [Cities and Memory](https://citiesandmemory.com/sound-map/) · 声音与感知 / 视角交换 · accepted · source：同一地点的录音与再创作相互对照；听同一地点的两个版本。
 - [WindowSwap](https://www.window-swap.com/) · 别处的日常 / 视角交换 · accepted · js-only：把别人的日常当作风景；随机打开一扇窗。
 - [Museum of Everyday Life / Dust](https://www.vermontpublic.org/vpr-news/2015-06-16/from-cosmic-to-comic-dust-exhibit-at-the-museum-of-everyday-life-in-glover) · 物与痕迹 / 陌生化 · accepted · source：被忽略的灰尘成为展览对象；读展览报道。
 - [The Art of Google Books](https://theartofgooglebooks.tumblr.com/) · 物与痕迹 / 意外发现 · accepted · source：数字化的意外成为人类痕迹；翻看扫描档案。
 - [The Library of Missing Datasets](https://www.mimionuoha.com/) · 物与痕迹 / 反转 · candidate · source：把未被收集的数据实体化；与 Google Books 的意外保存形成对照；查阅艺术家作品。
-- [Dear Data](https://www.dear-data.com/theproject) · 别处的日常 / 视角交换 · candidate · source：将自己的生活画成数据明信片，交换成为关系；阅读明信片项目。
 - [David Rumsey Georeferencer](https://www.davidrumsey.com/view/georeferencer) · 创造与形式 / 时间叠合 · candidate · source：过去的空间与今天的地图重新对齐；叠看历史地图。
 - [Hamonshū](https://library.si.edu/digital-library/book/hamonshuyv1mori) · 自然与尺度 / 规则转换 · candidate · source：将波浪反复观察、组织成图案；翻阅1903年公版图集。
 - [The Deep Sea](https://neal.fun/deep-sea/) · 自然与尺度 / 尺度转换 · candidate · source：滚动距离成为水深；向下潜行。
