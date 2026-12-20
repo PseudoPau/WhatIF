@@ -72,8 +72,8 @@ function item(i){
  if(href)opts+='<nav><a href="'+href+'" target="_blank" rel="noopener">'+link+' ↗</a></nav>'
  return '<div class="grid">'+svg(rect(0,0,640,402,'#e1e5d8')+rect(90,321,460,8,'#b3b6a5')+at(320-sprites[icons[i]].split('/')[0].length*16,309-sprites[icons[i]].split('/').length*32,pix(sprites[icons[i]],32)),402)+'<section><small>'+rooms[Math.floor(i/5)]+'　/　'+String(i+1).padStart(2,'0')+' · 私藏</small><h2>'+name+'</h2><p>'+story+'</p>'+opts+nav(['talk','拿去问 Mori','primary'],['star',data.stars.includes(i)?'从随身本移除':'记进随身本'],['back','放回'])+'</section></div>'
 }
-function go(k){if(k===scene)return;stack.push({scene,scroll:scrollY,subject});show(k)}
-function back(){let last=stack.pop();subject=last?.subject??-1;show(last?.scene||'map');scrollTo(0,last?.scroll||0)}
+function go(k){if(k===scene)return;stack.push({scene,scroll:scrollY,subject,story,choice});show(k)}
+function back(){let last=stack.pop();subject=last?.subject??-1;story=last?.story??-1;choice=last?.choice??-1;show(last?.scene||'map');scrollTo(0,last?.scroll||0)}
 function show(k){
  clearTimeout(walking);silence();scene=k
  let r=Number(k.slice(1)),h=k==='map'?'':nav(['back','‹ 返回'])
@@ -82,43 +82,93 @@ function show(k){
  if(k[0]==='i'){if(!data.seen.includes(r)){data.seen.push(r);save()}h+=item(r)}
  if(k==='saved')h+='<h2>随身本</h2><small>看过 '+data.seen.length+' / 20　·　只保存在这台设备上</small><div class="shelf">'+(data.stars.map(i=>btn('i'+i,rooms[Math.floor(i/5)]+'　/　'+things[i][0])).join('')||'翻看物品时，点「记进随身本」可以把它留在这里。')+'</div>'+nav(['back','合上'],['map','去逛逛'])
  if(k==='talk'){
- h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><small id="status" role="status"></small></div><div><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['clear','清空谈话'])+'<small>发送后，当前藏品、问题与最近四轮对话会交给 DeepSeek 生成回答。历史保存在此浏览器。请勿输入隐私信息。</small></div></div>'
+ h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><small id="status" role="status"></small></div><div><div id="free"><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['clear','清空谈话'])+'<small>发送后，当前藏品、问题与最近四轮对话会交给 DeepSeek 生成回答。历史保存在此浏览器。请勿输入隐私信息。</small></div><div id="guide"></div><button id="retry" data-k="retry" hidden>重连自由对话</button></div></div>'
  }
  pg.innerHTML=h;scrollTo(0,0)
  if($('#diff'))$('#diff').oninput=e=>$('output').textContent=e.target.value
  if(k==='talk'){
- $('#topic').onchange=e=>{subject=Number(e.target.value);context()}
+ $('#topic').onchange=e=>{choice=story=-1;subject=Number(e.target.value);context()}
  $('textarea').value=draft;$('textarea').oninput=e=>{draft=e.target.value;save()}
- context();log()
+ context();log();check()
  }
 }
-function context(){$('#context').textContent=things[subject]?.[1]||''}
+const cloud=true
+let live=false,checking=false,story=-1,choice=-1
+const stories=[
+ ['缺口会影响音准吗？','会有影响，所以我不拿它给客人定音。抽屉里那对簧片倒是故意没调齐。',1],
+ ['你最后调准了吗？','我给他听了两遍。他一听见那个微微发颤的音就笑了。我收起了锉刀。',4],
+ ['管子盘起来，回声还有吗？','有。把间隔调短，听听从哪一刻开始，两声听着像一声。去码头也能试。',18],
+ ['为什么叫星期二？','我问过，师傅说那是他每周休息的日子。这个键偶尔也想休息。',12],
+ ['换成你，会把踏板声修掉吗？','我会把松动的部位修好，先让父女俩在隔壁听一遍。有些声音在房间外才听得明白。',8],
+ ['盒子上写着站台，你却听到了海？','耳机里先是两下铁器磕碰，接着才有一阵低响。你愿意陪我到南码头听听吗？',16],
+ ['为什么先听改编？','先听原声，我总会忙着挑哪里改了。反过来听，才会注意到自己脑子里的那条街是什么样。',5],
+ ['你找唱片会先看年份吗？','我先找演奏的人。有一次翻了半天，只为听一个人换气。',8],
+ ['剪掉一次呼吸，有那么大区别？','试着把“我愿意”说两遍。第二遍先吸一口气，等两秒。你觉得他在等什么？',4],
+ ['你会怎么找那卷磁带？','按林先生的办法，我应该先问声音离人多远。可我现在连录音机放在哪儿都不确定。',5],
+ ['你还想巡演吗？','我想念夜车，也想念大家分着吃一包饼干。演出本身倒是很少想起。',12],
+ ['你现在还练琴吗？','会。水烧开以前弹几分钟，泡好茶就停。',12],
+ ['为什么只弹还记得的音？','谱子一摆出来，我就只顾着弹对了。偶尔忘一半，我才会自己补后半句。',3],
+ ['最近认出了什么鸟？','上次我认定是一只鸟，结果朋友骑车经过，那声音就跟着走了。',15],
+ ['找到那颗螺丝了吗？','周六才找到，卡在车胎的纹路里。我把它装进了一个空唱片套。',15],
+ ['轮子修好后还想改回来吗？','昨天我路过那家门口，特意按了铃。狗跑出来了，看来不用改。',16],
+ ['这像磁带里的声音吗？','节奏很像。可铁环隔几秒响一次，磁带上却只响了两下。林先生后来给我寄过一封信。',19],
+ ['夜里真的都摘下来？','每天三只，按大小挂在门后。早上装回去，邻居就知道我起床了。',14],
+ ['哪里听得最清楚？','我画了三个位置，等渡船经过时逐个试。离水最近的那个点，反倒只能听见风。',2],
+ ['胶带下面有字吗？','还没揭。我怕连纸一起撕下来。也许可以先找斜一点的光照一照。要不要再听一次第十七卷？',5]]
+function guide(){
+ if(scene!=='talk')return
+ const i=subject<0?5:subject,t=stories[i]
+ $('#guide').innerHTML='<small>岛上闲聊 · 预写对白</small>'+(story===i?
+ '<p>你　'+t[0]+'</p><p><b>Mori</b>　'+t[1]+'</p>'+nav(['follow','去看「'+things[t[2]][0]+'」','primary'],['again','换个话题']):
+ nav(['ask',t[0]],['pick','最近在忙什么？'],['visit','看看这件东西']))+
+ (choice<0?'':'<p>我在整理林先生的磁带。盒盖上的字和录音总对不上。你觉得该信哪个？</p>'+nav(['trust','先信标签'],['hear','先信耳朵'])+(choice===0?'':'<p>'+(choice===1?'那就从站台查起。我以前巡演攒了几张车票，背面还有日期。':'那就去南码头比一比。我把那里几种声音都记下来了。')+'</p>'+nav(['trail',choice===1?'去翻车票':'去听铁环','primary'])))
+ $('#free').hidden=!live&&!draft; $('[data-k="send"]').disabled=!live||busy
+ $('#retry').hidden=!cloud||live||checking
+}
+async function check(){
+ if(!cloud||live||checking)return
+ checking=true;info='正在连接 Mori，下面的对白可以先玩。';log()
+ try{const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(4500)});live=r.ok&&(await r.json()).ready===true}catch{live=false}
+ checking=false;info=live?'':'自由对话暂未连接，可以继续逛岛和闲聊。';log()
+}
+
+function context(){guide();$('#context').textContent=things[subject]?.[1]||''}
 function log(){
  if(scene!=='talk')return
- $('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
+ guide();$('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
  $('#log').scrollTop=$('#log').scrollHeight
  $('#status').textContent=info||''
- $('[data-k="send"]').disabled=busy
+ $('[data-k="send"]').disabled=!live||busy
  $('[data-k="clear"]').disabled=busy
 }
 function message(){return {role:'user',content:(subject<0?'':'【'+things[subject][0]+'】')+draft.trim()}}
 async function send(){
- if(busy||!draft.trim())return
+ if(!live||busy||!draft.trim())return
  let m=message(),orig=draft
  busy=true;info='Mori 正在回答…';log()
  try{
  const result=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,history:data.chat.slice(-8).map(t=>t.content.slice(0,650)),question:orig.trim()}),signal:AbortSignal.timeout(35000)})
- if(!result.ok){info=({429:'今天的额度已用完或发言太快，请稍后再试。',503:'岛上的聊天服务暂时未开通。',502:'暂时没有收到 Mori 的回答，请稍后重试。'})[result.status]||'发送失败，草稿已保留。';return}
+ if(!result.ok){live=false;info=({429:'今天的额度已用完或发言太快，请稍后再试。',503:'岛上的聊天服务暂时未开通。',502:'暂时没有收到 Mori 的回答，请稍后重试。'})[result.status]||'发送失败，草稿已保留。';return}
  const {answer}=await result.json()
  if(typeof answer!=='string'||!answer.trim())throw Error()
  data.chat.push(m,{role:'assistant',content:answer});if(orig===draft){draft='';if(scene==='talk')$('textarea').value=''}save();info=''
- }catch{info='连接中断，问题已保留。请稍后再试。'}
+ }catch{live=false;info='连接中断，问题已保留。请稍后再试。'}
  finally{busy=false;log()}
 }
 function act(k){
+ if(k==='retry')return check()
+ const id=subject<0?5:subject
+ if(k==='ask'){story=id;choice=-1;return guide()}
+ if(k==='again'){story=choice=-1;return guide()}
+ if(['pick','trust','hear'].includes(k)){story=-1;choice=['pick','trust','hear'].indexOf(k);return guide()}
+ if(['visit','follow','trail'].includes(k)){
+ const destination=k==='visit'?id:k==='trail'?(choice===1?10:16):stories[id][2]
+ if(stack.at(-1)?.scene==='i'+destination)return back()
+ return go('i'+destination)}
+
  if(k==='map'){stack=[];subject=-1;return show('map')}
  if(k==='back')return back()
- if(k==='talk'){let item=scene.startsWith('i')?Number(scene.slice(1)):-1;if(scene!=='talk'){go('talk');subject=item;$('#topic').value=item;context()}return}
+ if(k==='talk'){let item=scene.startsWith('i')?Number(scene.slice(1)):-1;if(scene!=='talk'){choice=story=-1;go('talk');subject=item;$('#topic').value=item;context()}return}
  if(k==='star'){let i=Number(scene.slice(1));data.stars=data.stars.includes(i)?data.stars.filter(x=>x!==i):[...data.stars,i];save();$('[data-k="star"]').textContent=data.stars.includes(i)?'从随身本移除':'记进随身本';return}
  if(k==='sound')return listen(Number(scene.slice(1)))
  if(k==='stop')return silence()
