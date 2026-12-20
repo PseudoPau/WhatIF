@@ -79,10 +79,10 @@ function show(k){
  let r=Number(k.slice(1)),h=k==='map'?'':nav(['back','‹ 返回'])
  if(k==='map')h='<small>01　/　独自拜访</small><h1>Mori 的岛</h1><div class="grid"><div>'+mapArt()+'</div><div><h2>船靠岸了。</h2><p>穿蓝衣服的是你。点地面走走，屋门都开着。</p><p>Mori 今天戴了顶红帽子，正在院子里歇脚。他靠修乐器和给电影做声音生活。</p>'+nav(['talk','去打招呼','primary'])+'<div class="shelf">'+rep(4,i=>btn('r'+i,rooms[i]+'　'+data.seen.filter(j=>Math.floor(j/5)===i).length+' / 5　↗'))+'</div></div></div>'
  if(k[0]==='r')h+='<div class="grid"><div>'+shelf(r)+'</div><div><h2>'+rooms[r]+'</h2><p>'+descs[r]+'</p><div class="shelf">'+rep(5,j=>{let i=5*r+j;return btn('i'+i,String(i+1).padStart(2,'0')+'　'+things[i][0]+(data.stars.includes(i)?'　★':data.seen.includes(i)?'　·':''))})+'</div>'+nav(['talk','找 Mori'],['map','离开'])+'</div></div>'
- if(k[0]==='i'){if(!data.seen.includes(r)){data.seen.push(r);save()}h+=item(r)}
+ if(k[0]==='i'){data.seen=data.seen.filter(n=>n!==r);data.seen.push(r);save()h+=item(r)}
  if(k==='saved')h+='<h2>随身本</h2><small>看过 '+data.seen.length+' / 20　·　只保存在这台设备上</small><div class="shelf">'+(data.stars.map(i=>btn('i'+i,rooms[Math.floor(i/5)]+'　/　'+things[i][0])).join('')||'翻看物品时，点「记进随身本」可以把它留在这里。')+'</div>'+nav(['back','合上'],['map','去逛逛'])
  if(k==='talk'){
- h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><small id="status" role="status"></small></div><div><div id="free"><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['clear','清空谈话'])+'<small>发送后，当前藏品、问题与最近四轮对话会交给 DeepSeek 生成回答。历史保存在此浏览器。请勿输入隐私信息。</small></div><div id="guide"></div><button id="retry" data-k="retry" hidden>重连自由对话</button></div></div>'
+ h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p id="greet"></p><details><summary>换件东西聊</summary><label><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label></details><small id="context"></small></section><small id="status" role="status"></small></div><div><div id="free"><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['clear','清空谈话'])+'<small>发送后，当前藏品、问题与最近四轮对话会交给 DeepSeek 生成回答。历史保存在此浏览器。请勿输入隐私信息。</small></div><div id="guide"></div><button id="retry" data-k="retry" hidden>重连自由对话</button></div></div>'
  }
  pg.innerHTML=h;scrollTo(0,0)
  if($('#diff'))$('#diff').oninput=e=>$('output').textContent=e.target.value
@@ -118,11 +118,25 @@ const stories=[
 function guide(){
  if(scene!=='talk')return
  const i=subject<0?5:subject,t=stories[i]
- $('#guide').innerHTML='<small>岛上闲聊 · 预写对白</small>'+(story===i?
- '<p>你　'+t[0]+'</p><p><b>Mori</b>　'+t[1]+'</p>'+nav(['follow','去看「'+things[t[2]][0]+'」','primary'],['again','换个话题']):
- nav(['ask',t[0]],['pick','最近在忙什么？'],['visit','看看这件东西']))+
- (choice<0?'':'<p>我在整理林先生的磁带。盒盖上的字和录音总对不上。你觉得该信哪个？</p>'+nav(['trust','先信标签'],['hear','先信耳朵'])+(choice===0?'':'<p>'+(choice===1?'那就从站台查起。我以前巡演攒了几张车票，背面还有日期。':'那就去南码头比一比。我把那里几种声音都记下来了。')+'</p>'+nav(['trail',choice===1?'去翻车票':'去听铁环','primary'])))
- $('#free').hidden=!live&&!draft; $('[data-k="send"]').disabled=!live||busy
+ const greets=['这把音叉我一直没舍得扔。你看见那个缺口了吗？','两片一起响的时候，仔细听，有个音在忽大忽小。','先别对着管口喊。轻轻敲一下就够了。','你把琴键翻过来了？我当时也忍不住挨个看了一遍。','这张单子搁了三天。换成你，会动这架琴吗？','你也发现了？盒子上写的是站台，可我听着总像在海边。','同一条街有两个版本。你先听了哪一个？','这张卡我夹在书里好久。差点又拿来当书签。','你试着说一声“我愿意”。这回先停一拍，再说。','林先生管这叫索引。我找一卷带子，得先猜他当时站在哪儿。','这四张票的背面都有字。最右边那张，你翻过来看看。','当心，没把手的那一侧最烫。','我早上弹到一半，忘了下一句。要不你来接？','窗外那棵树上刚才有动静，我连望远镜盖都没来得及摘。','如果你见到一颗小螺丝，先别扔。说不定又是我的。','这车现在骑过去，连巷口那条狗都听不见了。','先别说话，等绳子松一点……听见那两下了吗？','你来得正好，太阳一下山我就得把它摘了。','草图上三个点，我只试过靠水的那个。','我以为他会直接告诉我地名。结果他让我翻盒底。']
+ const last=data.trail===1?10:data.trail===2?16:-1
+ const found=last>=0&&data.seen.includes(last)
+ const recalled=found?(last===10?'你翻过票根了。仔细想想，那是我的行程，怎么能证明林先生也去过？':'你听过铁环了。磁带上只有两下，码头上却一直在响。'):''
+ $('#greet').textContent=subject>=0?(last===subject&&found?recalled:greets[i]):recalled||(last>=0?'刚才说到第十七卷。要接着查吗？':data.seen.length?'回来啦。刚才那件东西，哪里让你停下来多看了一眼？':'进来坐。茶还烫。我刚整理完一箱磁带，发现标签贴错了。')
+ const recent=data.seen.at(-1)
+ let h='<small>岛上闲聊 · 预写对白</small>'
+ if(choice>=0){
+ h+='<p>林先生的第十七卷磁带，盒子上写着站台，我却听见了海。你想从哪儿查？</p>'+nav(['trust','先看车票'],['hear','先去听声音'])
+ if(choice)h+='<p>'+(choice===1?'我巡演时留了几张票根。背面记了地名，兴许有用。':'码头的铁环撞在一起，也是这么两下。去听听？')+'</p>'+nav(['trail',choice===1?'去翻车票':'去听铁环','primary'])
+ h+=nav(['again','聊点别的'])
+ }else if(story===i)h+='<p>你　'+t[0]+'</p><p><b>Mori</b>　'+t[1]+'</p>'+nav(['follow','去看「'+things[t[2]][0]+'」','primary'],['again','换个话题'])
+ else if(subject<0){
+ if(last>=0)h+=found?nav(['letter','林先生怎么说？去看信']):nav(['resume','接着去看「'+things[last][0]+'」'])
+ if(recent!=null)h+=nav(['recent','聊聊「'+things[recent][0]+'」'])
+ h+=nav(['pick','那箱磁带怎么了？'],['life','你以前常出门巡演吗？'],['repair','今天修什么？'])
+ }else h+=nav(['ask',t[0]],['visit','再看看「'+things[i][0]+'」'],['again','聊点别的'])
+ $('#guide').innerHTML=h
+ if($('#free')){$('#free').hidden=!live&&!draft; $('[data-k="send"]').disabled=!live||busy}
  $('#retry').hidden=!cloud||live||checking
 }
 async function check(){
@@ -132,7 +146,7 @@ async function check(){
  checking=false;info=live?'':'自由对话暂未连接，可以继续逛岛和闲聊。';log()
 }
 
-function context(){guide();$('#context').textContent=things[subject]?.[1]||''}
+function context(){guide();$('#context').textContent=subject<0?'':rooms[Math.floor(subject/5)]+' / '+things[subject][0]}
 function log(){
  if(scene!=='talk')return
  guide();$('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
@@ -159,7 +173,9 @@ function act(k){
  if(k==='retry')return check()
  const id=subject<0?5:subject
  if(k==='ask'){story=id;choice=-1;return guide()}
- if(k==='again'){story=choice=-1;return guide()}
+ if(k==='resume'||k==='letter')return go('i'+(k==='letter'?19:data.trail===1?10:16))
+ if(['recent','life','repair','again'].includes(k)){story=choice=-1;subject=k==='recent'?data.seen.at(-1):k==='life'?10:k==='repair'?4:-1;$('#topic').value=subject;return context()}
+ if(k==='trust'||k==='hear'){data.trail=k==='trust'?1:2;save()}
  if(['pick','trust','hear'].includes(k)){story=-1;choice=['pick','trust','hear'].indexOf(k);return guide()}
  if(['visit','follow','trail'].includes(k)){
  const destination=k==='visit'?id:k==='trail'?(choice===1?10:16):stories[id][2]
