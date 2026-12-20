@@ -19,6 +19,7 @@ export class Budget {
 export default {
  async fetch(req,env){
   const url=new URL(req.url)
+  if(url.pathname==='/api/status'&&req.method==='GET')return Response.json({ready:Boolean(env.DEEPSEEK_API_KEY&&env.QUOTA&&Number(env.DAILY_LIMIT)>0)},{headers:{'Cache-Control':'no-store'}})
   if(url.pathname!=='/api/chat')return fail(404)
   if(req.method!=='POST')return fail(405)
   if(req.headers.get('origin')!==url.origin)return fail(403)
