@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1380px;padding:0 4vw;background:#f6f5ed;color:#303a30;font:15px/1.8 system-ui}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav,footer{padding:18px 0;border-bottom:1px solid #b4b7a6}a{color:inherit;text-underline-offset:5px}nav a{font:italic bold 34px Georgia;letter-spacing:-2px;text-decoration:none}small,footer{font:12px/1.7 monospace;color:#626857}main{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;margin:5vh 0;align-items:center}article{background:#fffef8;box-shadow:0 9px 32px #534e3710;padding:clamp(20px,3vw,48px);border:1px solid #dedecd}h1{font:600 26px/1.5 serif}button,.go{font:inherit;font-size:14px;text-decoration:none;cursor:pointer;display:inline-block;color:inherit;padding:9px 14px;border:1px solid #b5bba9;background:none;border-radius:3px}button:hover,.go{background:#394e41;color:white}#world{width:100%;display:block;border:1px solid #b9c5b8;background:#e6ede7}#cat{transition:transform 1s ease-in-out}.tail{transform-origin:20px 16px;animation:sway 3s ease infinite alternate}@keyframes sway{to{transform:rotate(-28deg)}}#tracks path{stroke:#97593c;stroke-width:4;fill:none;stroke-dasharray:7 9;animation:walk 4s linear infinite}@keyframes walk{to{stroke-dashoffset:-96}}#log{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}#log button{font-size:13px;padding:6px 10px}#log .active{border-color:#394e41;background:#e3e7d6;color:#26382a}#response{margin-top:20px;border-top:1px dashed #c5c4b3;padding-top:16px}#response button{display:block;width:100%;text-align:left;margin:8px 0}footer{border-top:1px solid #b4b7a6;border-bottom:0}#link{width:100%}#route{margin:10px 0}#stamp{color:#964e37}#send{margin-top:14px}#notice{display:block;margin-top:8px}#place{font-size:13px}#take{margin-bottom:12px}#world .current .coast{stroke:#9b7359;stroke-width:4}
 @media(max-width:820px){main{display:flex;flex-direction:column;margin:20px 0;gap:18px}article,section{width:100%}#world{height:205px}nav{padding:12px 0}h1{font-size:22px;margin:9px 0}}@media(prefers-reduced-motion:reduce){#cat,.tail,#tracks path{animation:none;transition:none}}
-</style>
+[hidden]{display:none!important}#world [role=button]{cursor:pointer}#world [role=button]:focus-visible .coast,#world [role=button]:hover .coast{stroke:#945636;stroke-width:6}#world text{font:bold 36px serif;paint-order:stroke;stroke:#f5f4e9;stroke-width:10px;fill:#344634}#tracks,.frontier{pointer-events:none}#cat{transition:none}#log{max-height:148px;overflow:auto}#take button{background:#354e3b;color:white}#take .go{margin-right:6px}.why{color:#68725d;font-size:14px}.why button{padding:1px 6px;margin-right:6px}#route{border-top:1px solid #c4c7b7;padding-top:15px}main{align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}@media(max-width:820px){#world{height:auto}#world text{font-size:46px}#log{max-height:75px}#route{padding-top:6px;margin-bottom:3px}}</style>
 <nav><a href="./index.html">What If.</a><small>群岛来信　/　预设旅行 · 无实时 AI</small></nav>
-<main><section><svg id="world" class="world" viewBox="90 70 1380 750" xmlns="http://www.w3.org/2000/svg" aria-label="个人兴趣群岛">
+<main><section><svg id="world" class="world" viewBox="100 40 1680 785" xmlns="http://www.w3.org/2000/svg" aria-label="个人兴趣群岛">
 <defs><pattern id="paperland" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M1 3 l2 -1 M7 8 l2 -1 M11 4 l1 -1" stroke="#536a59" stroke-width=".45" opacity=".42"/><circle cx="5" cy="1" r=".45" fill="#556b5c"/></pattern><pattern id="papersea" width="19" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".6" fill="#657e76" opacity=".13"/><circle cx="13" cy="10" r=".45" fill="#7e938a" opacity=".15"/><path d="M4 15 l3 -1" stroke="#fffdf1" stroke-width=".6" opacity=".6"/></pattern><radialGradient id="attention"><stop stop-color="#e8e6ad" stop-opacity=".9"/><stop offset="1" stop-color="#e8e6ad" stop-opacity="0"/></radialGradient><linearGradient id="sea" x1="0" x2="1"><stop stop-color="#e6e9de"/><stop offset=".58" stop-color="#dce7e2"/><stop offset="1" stop-color="#edf0e7"/></linearGradient></defs>
 <rect width="2400" height="850" fill="url(#sea)"/><rect width="2400" height="850" fill="url(#papersea)"/>
 <g fill="none" stroke="#90a8a0" stroke-width="1.1" stroke-linecap="round" opacity=".48"><path d="M16 123 Q132 76 221 115 T429 109 M30 135 Q140 92 229 132 T443 124 M31 754 Q189 702 313 750 T534 748 M875 111 Q978 65 1078 116 M883 124 Q977 81 1071 130 M1128 767 Q1309 715 1456 755 T1662 747 M1765 98 Q1911 57 2033 105 T2320 96 M1774 113 Q1916 72 2033 121 T2310 112 M1745 675 Q1940 624 2069 680 T2390 654"/></g>
@@ -73,9 +73,9 @@
 
 
 </g>
-<g id="tracks"></g><g id="cat" transform="translate(365 356)"  aria-label="与小猫说话"><ellipse cx="4" cy="28" rx="39" ry="5" fill="#536553" opacity=".13"/><g class="kitty"><path class="tail" d="M21 16 Q55 30 54 7 Q52 -4 44 -3" fill="none" stroke="#4d4b3e" stroke-width="8" stroke-linecap="round"/><path d="M-22 11 Q-18 -6 9 -3 Q29 -6 34 12 Q40 29 13 28 Q-4 30 -22 24Z" fill="#5c5849" stroke="#47483c" stroke-width="1.5"/><path d="M-37 0 L-35 -30 Q-33 -33 -29 -29 L-18 -18 Q-7 -21 1 -15 L14 -28 Q17 -32 17 -26 L19 -6 Q24 13 6 19 Q-15 27 -33 15 Q-39 10 -37 0Z" fill="#5c5849" stroke="#47483c" stroke-width="1.5"/><path d="M-32 -24 L-30 -13 L-21 -18 M13 -22 L6 -15 L15 -13" fill="#bb927b" stroke="#49463b" stroke-width=".7"/><path d="M-29 0 Q-24 4 -19 0 M-7 0 Q-2 4 3 0" stroke="#f0e5cd" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-15 6 l3 2 3 -2 M-39 6 l-10 -2 M-38 11 l-10 2 M17 5 l10 -2" fill="none" stroke="#514f41" stroke-width="1.1" stroke-linecap="round"/><path d="M-18 24 q9 3 16 0 M12 27 l11 -1" stroke="#464539" fill="none" stroke-width="1.2"/></g></g></svg>
-<div class="row" id="route"><small>TRAVEL JOURNAL　/　旅行手账</small><span id="place"></span></div>
-<div id="log"></div><small>点开手账可重读或换个方向。旅程只保存在本机。</small></section>
+<g id="tracks"></g><g id="mail" transform="translate(427 245) rotate(-8)" pointer-events="none" stroke="#805f47" stroke-width="4"><rect width="100" height="65" rx="5" fill="#fffaf2"/><path d="M0 0L50 41L100 0" fill="#f0dfba"/><circle cx="50" cy="40" r="9" fill="#b96b49"/></g><g id="cat" transform="translate(365 356)"  aria-label="与小猫说话"><ellipse cx="4" cy="28" rx="39" ry="5" fill="#536553" opacity=".13"/><g class="kitty"><path class="tail" d="M21 16 Q55 30 54 7 Q52 -4 44 -3" fill="none" stroke="#4d4b3e" stroke-width="8" stroke-linecap="round"/><path d="M-22 11 Q-18 -6 9 -3 Q29 -6 34 12 Q40 29 13 28 Q-4 30 -22 24Z" fill="#5c5849" stroke="#47483c" stroke-width="1.5"/><path d="M-37 0 L-35 -30 Q-33 -33 -29 -29 L-18 -18 Q-7 -21 1 -15 L14 -28 Q17 -32 17 -26 L19 -6 Q24 13 6 19 Q-15 27 -33 15 Q-39 10 -37 0Z" fill="#5c5849" stroke="#47483c" stroke-width="1.5"/><path d="M-32 -24 L-30 -13 L-21 -18 M13 -22 L6 -15 L15 -13" fill="#bb927b" stroke="#49463b" stroke-width=".7"/><path d="M-29 0 Q-24 4 -19 0 M-7 0 Q-2 4 3 0" stroke="#f0e5cd" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-15 6 l3 2 3 -2 M-39 6 l-10 -2 M-38 11 l-10 2 M17 5 l10 -2" fill="none" stroke="#514f41" stroke-width="1.1" stroke-linecap="round"/><path d="M-18 24 q9 3 16 0 M12 27 l11 -1" stroke="#464539" fill="none" stroke-width="1.2"/></g></g></svg>
+<div class="row"><small>点岛选方向 · 点小猫让它自己选</small><a href="study.html">展开长卷 ↗</a></div><div class="row" id="route"><small>TRAVEL JOURNAL　/　旅行手账</small><span id="place"></span></div>
+<div id="log"></div><small id="logNote">拆信后，手账会留下航线和回信。点旧信可以从那里重新出发。</small></section>
 <article aria-live="polite"><div class="row"><small id="stamp"></small><small id="from"></small></div><h1 id="title"></h1><p id="note"></p><div id="take"></div>
 <div id="response"><small>给小猫回信　/　选择一句话，看看它下次带回什么</small><div id="choices"></div></div>
 <button id="send">复制这份礼物的链接</button><small id="notice">只转赠当前这份礼物，不附带你的手账和回应。</small><input id="link" readonly hidden aria-label="转赠链接"></article></main>
@@ -87,27 +87,94 @@ const cards=[
 ['声音','一天的纹样','我给你画了一张声音明信片。绿色的线是风，橙色的点是人声，蓝色的两笔是脚步。你可以把我画的几笔擦掉，也可以从最外面接着画。','gift.html','打开声音明信片',925,404,[['我想听同一个地方的两种声音。',3],['我更喜欢风的线条，想看看水怎么画。',4]]],
 ['空间','WindowSwap','我去找了别人家窗外的风景。你可以看一会儿，等画面里发生第一件小事。我很好奇，住在那里的人还会注意到它吗？','https://www.window-swap.com/','打开一扇窗',655,250,[['换一扇窗，也想听听那里的声音。',3],['我想把自己窗外的日常寄给人看。',0]]],
 ['声音','Cities and Memory','这次你可以听两遍同一个地方。先听现场录音，再听有人拿它重新创作的版本。第二遍里，你还能认出最初的声音吗？','https://citiesandmemory.com/sound-map/','听声音地图',925,404,[['我也想用听到的声音做点东西。',1],['我想看看声音发生的地方。',2]]],
-['自然','波紋集 · Hamonshū','我找来一本画水波的图案集。同样是波浪，有的画成密密的平行线，有的只留下弧线。你画的风也可以有很多种样子。','https://publicdomainreview.org/collection/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903','翻阅图案集',1305,570,[['我想给不同的声音设计符号。',1],['我想看真实风景里的水。',2]]]
+['自然','波紋集 · Hamonshū','我找来一本画水波的图案集。同样是波浪，有的画成密密的平行线，有的只留下弧线。你画的风也可以有很多种样子。','https://publicdomainreview.org/collection/hamonshu-a-japanese-book-of-wave-and-ripple-designs-1903','翻阅图案集',1305,570,[['我想给不同的声音设计符号。',1],['我想看真实风景里的水。',2]]],
+['历史','The Art of Google Books','翻书时留下的指尖、折页和扫描的错位，把做书的过程也留在了书里。','https://theartofgooglebooks.tumblr.com/','翻看扫描档案',1615,235,[['想再看一本画册。',4],['谁在画面之外？',2]]]
 ];
-const shared=/^#gift-[0-4]$/.test(location.hash),key='whatif-v2'+(shared?location.hash:'');
-let historyList=[],pos=0;
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)&&saved.every(x=>Number.isInteger(x)&&cards[x]))historyList=saved}catch{}
-function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
-function go(id){historyList.push(id);historyList=historyList.slice(-30);try{localStorage.setItem(key,JSON.stringify(historyList))}catch{}show(historyList.length-1)}
-function show(n){
-pos=n;const id=historyList[n], [place,title,note,url,label,x,y,choices]=cards[id];
-$('stamp').textContent=shared&&n===0?'朋友的转赠':'第 '+(n+1)+' 封信 · '+place;
-$('from').textContent='FROM　/　小猫';$('title').textContent=title;
-$('note').textContent=shared&&n===0?['两位设计师用一年的时间，把各自的日常画成明信片，寄给对方。','收下这张卡，你也可以把自己的一天画进去。','从另一扇窗看一个陌生人的日常。','同一个地点，两种声音。一段现场录音和用它重新创作的作品。','翻一翻这本图案集，看看水有多少种画法。'][id]:note;
-let a=document.createElement('a');a.className='go';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';$('take').replaceChildren(a);
-$('choices').replaceChildren(...choices.map(([txt,next])=>button(txt,()=>go(next))));
-$('log').replaceChildren(...historyList.map((v,i)=>{let b=button((i+1)+' · '+cards[v][1],()=>show(i));if(i===n)b.className='active';return b}));
-$('place').textContent='小猫回来了 · '+place+'岛';$('link').hidden=true;$('notice').textContent='只转赠当前这份礼物，不附带你的手账和回应。';
-let prev=[365,405];$('tracks').innerHTML=historyList.slice(0,n+1).map((v,i)=>{let [x,y]=cards[v].slice(5,7),[u,w]=prev;prev=[x,y];return '<path opacity="'+(i===n?1:.25)+'" d="M'+u+' '+w+' Q'+((u+x)/2+50)+' '+((w+y)/2-150)+' '+x+' '+y+'"/>'}).join('');
-$('cat').setAttribute('transform','translate('+x+' '+(y-20)+') scale(1.55)');
-document.querySelectorAll('.island').forEach(i=>i.classList.toggle('current',i.getAttribute('aria-label')===place));
+const shared=/^#gift-[0-5]$/.test(location.hash),key='whatif-log3'+(shared?location.hash:'');
+const locations={home:0,life:0,ridge:2,sound:1,nature:4,history:5};
+const names=['日常','声音','空间','声音','自然','历史'];
+function loadBook(){
+ try{
+ let data=JSON.parse(localStorage.getItem(key));
+ if(Array.isArray(data)&&data.every(e=>e&&Number.isInteger(e.id)&&cards[e.id]))return data;
+ let old=JSON.parse(localStorage.getItem('whatif-v2'+(shared?location.hash:'')));
+ if(Array.isArray(old))return old.filter(id=>Number.isInteger(id)&&cards[id]).map(id=>({id,why:'早前的来信'}))
+ }catch{}
+ return []
 }
-$('send').onclick=async()=>{let url=location.href.split('#')[0]+'#gift-'+historyList[pos];try{await navigator.clipboard.writeText(url);$('notice').textContent='链接已复制，可以发给朋友了。'}catch{$('link').hidden=false;$('link').value=url;$('link').select()}};
-$('restart').onclick=()=>{if(historyList.length>1&&!confirm('清空这本旅行手账，重新开始？'))return;historyList=[];go(shared?Number(location.hash.slice(-1)):0)};
-if(historyList.length)show(shared?0:historyList.length-1);else go(shared?Number(location.hash.slice(-1)):0);
+let book=loadBook(),timer,anim,phase='home',active=-1,trip;
+const paper=$('note').parentElement;
+function save(){try{localStorage.removeItem(key+'-pending');localStorage.setItem(key,JSON.stringify(book))}catch{$('logNote').textContent='当前浏览器不能保存手账。'}}
+function button(txt,fn){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;return b}
+function stop(){clearTimeout(timer);cancelAnimationFrame(anim)}
+function move(x,y){$('cat').setAttribute('transform','translate('+x+' '+y+') scale(1.7)')}
+function redraw(){
+ $('log').replaceChildren(...book.map((e,i)=>{let b=button((i+1)+' · '+cards[e.id][1],()=>read(i));if(i===active)b.className='active';return b}).reverse());
+ $('tracks').replaceChildren();
+ const visited=new Set(book.map(e=>e.id));if(trip)visited.add(trip.id)
+ for(let id of visited){
+ const [x,y]=cards[id].slice(5,7),p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d','M365 356 Q'+((365+x)/2)+' '+(Math.min(356,y)-125)+' '+x+' '+y);
+ p.setAttribute('opacity',id===trip?.id?1:.24);p.setAttribute('id','line'+id);$('tracks').append(p)
+ }
+ document.querySelectorAll('[data-stop]').forEach(n=>{const k=n.dataset.stop;n.classList.toggle('current',k===String(trip?.id)||k==='1'&&trip?.id===3);const count=book.filter(e=>k==='1'?[1,3].includes(e.id):String(e.id)===k).length;n.querySelector('text').textContent=n.dataset.label+(count?' · '+count:'')})
+ $('place').textContent=book.length+' 封信';
+}
+function panel(top,title,body,actions,letter=false){
+ $('mail').style.display=phase==='arrived'?'block':'none';
+ $('place').textContent=phase==='away'?'前往'+names[trip.id]+'岛':phase==='arrived'?'有一封新信':book.length+' 封信';
+ document.querySelectorAll('.why').forEach(n=>n.remove());$('stamp').textContent=top;$('title').textContent=title;$('note').textContent=body;
+ $('take').replaceChildren(...actions);$('choices').replaceChildren();
+ for(let id of ['response','send','notice'])$(id).hidden=!letter;
+ $('link').hidden=true;$('notice').textContent='只转赠礼物，不附带手账与回信。';
+ $('log').querySelectorAll('button').forEach(b=>b.disabled=phase==='away'||phase==='arrived');
+ $('restart').disabled=phase==='away'||phase==='arrived'
+}
+function choose(){let options=[0,1,2,3,4,5].filter(id=>!book.some(e=>e.id===id));if(!options.length)options=[0,1,2,3,4,5].filter(id=>id!==trip?.id);return options[Math.floor(Math.random()*options.length)]}
+function depart(id,why,parent=-1){
+ if(phase==='away')return;if(phase==='arrived'&&!trip.first){openLetter();return}
+ stop();active=-1;trip={id,why,parent};
+ try{localStorage.setItem(key+'-pending',JSON.stringify(trip))}catch{}phase='away';$('cat').setAttribute('aria-label','小猫 · 直接归来');redraw();
+ const path=$('line'+id),len=path.getTotalLength();
+ panel('旅行中　/　'+names[id]+'岛','小猫出门了',why,[button('直接看归来',arrive)]);
+ let start=performance.now();
+ function tick(now){if(phase!=='away')return;let t=Math.min(1,(now-start)/2900),u=t<.45?t/.45:t<.62?1:(1-t)/.38;let q=path.getPointAtLength(len*u);move(q.x,q.y);if(t<1)anim=requestAnimationFrame(tick);else arrive()}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)arrive();else anim=requestAnimationFrame(tick)
+}
+function arrive(){
+ stop();move(...home);phase='arrived';$('cat').setAttribute('aria-label','小猫 · 拆开来信');
+ panel('小猫回来了　/　'+names[trip.id]+'岛','有一封信给你',trip.why,[button('拆开来信',openLetter)])
+}
+function openLetter(){if(phase!=='arrived')return;book.push(trip);save();read(book.length-1)}
+function read(i){
+ if(phase==='away')return;
+ active=i;trip=book[i];phase='read';$('cat').setAttribute('aria-label','小猫 · 自己选下一站');move(...home);redraw();
+ const {id,why,parent}=trip,[place,title,note,url,label,x,y,choices]=cards[id];
+ let a=document.createElement('a');a.className='go';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';
+ let intro=['两位设计师每周挑一件日常小事，画成明信片寄给彼此。你猜，如果把今天听到的声音画下来，明天还会一样吗？','我画了几笔风声、人声和脚步。你可以接着画，也可以把它们擦掉，从自己的此刻开始。','我找到一扇陌生人家的窗。看一会儿，等画面里发生第一件小事。住在那里的人还会注意到它吗？','在这张地图上，同一处地点可以听两次。先听现场录音，再听有人用它创作的版本。你还能认出原来的声音吗？','翻开这本水波图案集。同样是波浪，有的只留下弧线，有的画成密密的平行线。','翻一翻数字化的书页，找找被镜头一起收进去的指尖和翻页的痕迹。'][id];
+ panel('第 '+(i+1)+' 封信　/　'+place+'岛',title,intro,[a],true);
+ let context=document.createElement('p');context.className='why';context.textContent=why;
+ if(Number.isInteger(parent)&&parent>=0&&parent<i)context.prepend(button('↖ 第 '+(parent+1)+' 封',()=>read(parent)));
+ $('note').before(context);document.querySelectorAll('.why').forEach(n=>{if(n!==context)n.remove()});
+ $('choices').replaceChildren(...choices.map(([txt,next])=>button(txt,()=>depart(next,'你的回信　“'+txt+'”',i))),button('让小猫自己选下一站',()=>depart(choose(),'小猫自己选的方向',i)));
+}
+function catAction(){if(phase==='arrived')openLetter();else if(phase==='away')arrive();else depart(choose(),'小猫自己选的方向',active)}
+function interactive(n,fn){n.setAttribute('role','button');n.setAttribute('tabindex','0');n.onclick=fn;n.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fn()}}}
+interactive($('cat'),catAction);$('cat').setAttribute('aria-label','小猫 · 出发或拆信')
+for(const n of document.querySelectorAll('.island:not(.frontier)')){
+ let k=n.dataset.id,name=n.getAttribute('aria-label');
+ let id=locations[k];n.dataset.stop=k==='home'?'cat':String(id);n.dataset.label=k==='home'?'小猫的家':name+'岛';
+ 
+ let label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('text-anchor','middle');label.setAttribute('y',({home:103,ridge:42,nature:80,sound:80,life:54,history:65})[k]);n.append(label);
+ interactive(n,k==='home'?catAction:()=>depart(k==='sound'&&book.some(e=>e.id===1)&&trip?.id!==3?3:id,'你在地图上选了'+name+'岛。',active))
+}
+$('send').onclick=async()=>{let url=location.href.split('#')[0].split('?')[0]+'#gift-'+trip.id;try{await navigator.clipboard.writeText(url);$('notice').textContent='链接已复制，可以发给朋友了。'}catch{$('link').hidden=false;$('link').value=url;$('link').select()}};
+function begin(){stop();phase='home';active=-1;trip={id:0,first:true,why:'你曾说过 “最近每天都过得差不多。” 小猫从日常岛带回了两位设计师的通信。'};redraw();arrive()}
+$('restart').onclick=()=>{if(book.length&&!confirm('清空这本旅行手账，重新开始？'))return;book=[];save();if(shared)location.href='island.html';else begin()};
+const target=new URLSearchParams(location.search).get('to');
+let pending;try{pending=JSON.parse(localStorage.getItem(key+'-pending'))}catch{}
+if(!target&&pending&&Number.isInteger(pending.id)&&cards[pending.id]){trip=pending;redraw();arrive()}
+else if(shared){if(!book.length){book.push({id:Number(location.hash.slice(-1)),why:'朋友转赠给你的礼物'});save()}read(0)}
+else if(target){history.replaceState(null,'',location.pathname);depart(Object.hasOwn(locations,target)?locations[target]:choose(),'从群岛长卷出发。')}
+else if(book.length)read(book.length-1);else begin();
 </script></html>
