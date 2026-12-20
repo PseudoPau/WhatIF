@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#262f2b;font:16px/1.65 system-ui}main{max-width:990px;margin:auto;padding:16px}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #83897d;padding-bottom:12px}header b{margin-right:auto;font:italic 25px Georgia}button,a,select,textarea{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #a6aa9d;padding:7px 13px;text-decoration:none;border-radius:0}button:hover,a:hover,.primary{background:#263730;color:#fffef2}button:disabled{opacity:.45}h1,h2,p{margin:9px 0}h1,h2{font-family:serif;line-height:1.35}h1{font-size:clamp(25px,4vw,37px)}small,footer{color:#5c675c;font:14px/1.65 monospace}footer{margin-top:14px;border-top:1px solid #bbbfb5;padding-top:9px}svg{width:100%;display:block;shape-rendering:crispEdges}svg text{shape-rendering:auto;font:15px monospace}svg [data-k]{cursor:pointer}svg [data-k]:hover,svg [data-k]:focus{filter:drop-shadow(3px 4px #82563466)}#you{transition:transform .5s steps(9);pointer-events:none}.waves{animation:sway 5s steps(7) infinite alternate}.bob{animation:bob 2.5s steps(3) infinite alternate}@keyframes sway{to{transform:translateX(9px)}}@keyframes bob{to{translate:0 -4px}}
 article{margin:14px 0}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:25px;align-items:start}.shelf{display:grid;gap:8px;margin-top:12px}.shelf button{text-align:left;padding:12px}nav{margin:15px 0}section{background:#fffef7;padding:18px;border:1px solid #bdbeaf;box-shadow:4px 4px #dadace}textarea{width:100%;cursor:text;background:white;resize:vertical}#log{max-height:42vh;overflow:auto}#log p{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #a8b9a6;padding-left:12px;margin:14px 0}#status{overflow-wrap:anywhere}#note{color:#a13c21}details{margin:12px 0}summary{cursor:pointer}input{accent-color:#aa5136}select{max-width:100%}button:focus-visible{outline:3px solid #b85838}@media(max-width:660px){.grid{grid-template-columns:1fr;gap:12px}body{font-size:15px}main{padding:10px}header b{font-size:20px}button,a{padding:6px 9px}header,nav{gap:6px}svg text{font-size:21px}section{padding:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<main><header><b>What If.　/　Mori</b><button data-k="map">全岛</button><button data-k="saved">随身本</button><button data-k="talk" class="primary">找 Mori</button></header><article></article><footer>独立访客体验　·　Mori 和岛上的私藏均为虚构。外部资料单独标注，试听为合成示意。<span id="note"></span></footer></main>
+<main><header><b>What If.　/　Mori</b><button data-k="map">全岛</button><button data-k="saved">随身本</button><button data-k="talk" class="primary">找 Mori</button></header><article></article><footer>免配置版 · 对话为预写内容　·　Mori 和岛上的私藏均为虚构。外部资料单独标注，试听为合成示意。<span id="note"></span></footer></main>
 <script>
 const $=q=>document.querySelector(q),pg=$('article'),ink='#28352f',paper='#fffdf1',rust='#b45538',green='#69826b',sand='#ddc9a0',sea='#cbded7'
 const rooms=['修理铺','档案室','Mori 的家','南码头'],descs=['门没锁。蓝布下面的琴还没修好，其他东西都可以碰。','退休录音师林先生留下了五箱东西。架子按收件顺序排，别信盒盖上的年份。','桌上那些票根我还在整理。喝茶的话，杯子在窗边。','清早适合听鸟。风大的时候，你会先听见岸上的铁件。']
@@ -29,7 +29,6 @@ const things=[
 ['防波堤的草图','从修理铺走到这里，两边都能听见渡船。我想知道在哪个位置，岸上反射回来的声音会和船笛重合。','echo'],
 ['一封给林先生的信','我问他第十七卷究竟录在哪里。他只回了一句，「你把盒底翻过来了吗？」我翻了，上面有一小块发白的胶带。','letter']
 ]
-const lore='你是虚构的 Mori，38 岁，住在岛上，受过古典训练，靠修琴、电影声音和偶尔的工作坊生活。你收旧车票、修自行车、学认鸟。最近整理退休录音师林先生留下的五箱录音，17号磁带地点未知。你对修旧如新有保留，喜欢听别人怎样用物品，常同时开几个项目，讨厌无穷的参数调整。用中文第一人称和来访的陌生人自然对话，简短具体，不用舞台动作。可以不同意，可以说不知道。只知道给出的岛上资料和聊天，不编造访客经历，不声称已做现实操作。'
 const btn=(k,t,cl='')=>'<button class="'+cl+'" data-k="'+k+'">'+t+'</button>',nav=(...a)=>'<nav>'+a.map(x=>btn(...x)).join('')+'</nav>'
 const rect=(x,y,w,h,f=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>',at=(x,y,s,z=1)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+s+'</g>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 function pix(s,z=4){return at(0,0,s.split('/').map((r,y)=>[...r].map((c,x)=>c==='.'?'':rect(x,y,1,1,({x:ink,w:paper,r:rust,g:green,p:sand,y:'#dfab4a',b:'#779eab'})[c])).join('')).join(''),z)}
@@ -49,7 +48,7 @@ const sprites=['.x...x./.x...x./.x...x./.x...x./.xxxxx./...x.../...x.../...x...'
 sprites.push('..xxxxx../..xpppx../..xxxxx../....x..../..xxxxx../..xwwxx../..xxxxx..','..xx..xx./..xx..xx./.gggggggg/.ggg..ggg/xxxx..xxx/xbbx..xbx/xxxx..xxx','..x..xx.../...x.x..x../.xxxxxxx../x.x.xx.x.x/x.x..x.x.x/.x....xxx.','xxxxxxxxx/xxwwwwwxx/xwxwwwxwx/xwwxxxwwx/xwwwwwwwx/xxxxxxxxx','xxxyyxxxx/xwwyywwwx/xgggggggx/xwwwwwwwx/xxxyyxxxx','xxxxxxxxx/xwwwwwwwx/xwgwwwggx/xwwgggwwx/xwwwwwwwx/xxxxxxxxx','xxxxxxx./xyxxxyx./.x.x.x../.r.g.y../.r.g.y../...g.y../...g....')
 const icons=[0,1,2,3,4,5,15,6,10,4,14,8,3,11,4,12,9,16,15,13]
 function shelf(r){return svg(rect(0,0,640,340,['#e8e6d9','#ddd9c6','#e9decb','#cbded7'][r])+(r===3?rep(85,i=>rect(i*73%640,i*23%340,14,2,'#f2f5ed')):rep(24,i=>rect(i*28,0,1,340,'#d1cbb9')))+rect(8,139,624,10,'#99765a')+rect(8,305,624,10,'#99765a')+rep(5,j=>{let i=r*5+j;return spot('i'+i,j<3?112+208*j:209+221*(j-3),j<3?104:270,at(-34,-72,pix(sprites[icons[i]],8)),String(i+1).padStart(2,'0'),116)})+at(513,211,owner,1.65),340)}
-let data={stars:[],chat:[],seen:[]},pos=[277,315],scene='',stack=[],subject=-1,walking,ac,engine,busy=false,info='',draft='',playing=[]
+let data={stars:[],chat:[],seen:[]},pos=[277,315],scene='',stack=[],subject=-1,walking,ac,busy=false,info='',draft='',playing=[]
 const key='whatif.mori.visit.1'
 try{data=JSON.parse(localStorage.getItem(key))||data;draft=data.draft||''}catch{}
 function save(){data.draft=draft;try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#note').textContent='本次浏览器未能保存记录。'}}
@@ -73,8 +72,8 @@ function item(i){
  if(href)opts+='<nav><a href="'+href+'" target="_blank" rel="noopener">'+link+' ↗</a></nav>'
  return '<div class="grid">'+svg(rect(0,0,640,402,'#e1e5d8')+rect(90,321,460,8,'#b3b6a5')+at(320-sprites[icons[i]].split('/')[0].length*16,309-sprites[icons[i]].split('/').length*32,pix(sprites[icons[i]],32)),402)+'<section><small>'+rooms[Math.floor(i/5)]+'　/　'+String(i+1).padStart(2,'0')+' · 私藏</small><h2>'+name+'</h2><p>'+story+'</p>'+opts+nav(['talk','拿去问 Mori','primary'],['star',data.stars.includes(i)?'从随身本移除':'记进随身本'],['back','放回'])+'</section></div>'
 }
-function go(k){if(k===scene)return;stack.push({scene,scroll:scrollY,subject});show(k)}
-function back(){let last=stack.pop();subject=last?.subject??-1;show(last?.scene||'map');scrollTo(0,last?.scroll||0)}
+function go(k){if(k===scene)return;stack.push({scene,scroll:scrollY,subject,story,choice});show(k)}
+function back(){let last=stack.pop();subject=last?.subject??-1;story=last?.story??-1;choice=last?.choice??-1;show(last?.scene||'map');scrollTo(0,last?.scroll||0)}
 function show(k){
  clearTimeout(walking);silence();scene=k
  let r=Number(k.slice(1)),h=k==='map'?'':nav(['back','‹ 返回'])
@@ -83,71 +82,74 @@ function show(k){
  if(k[0]==='i'){if(!data.seen.includes(r)){data.seen.push(r);save()}h+=item(r)}
  if(k==='saved')h+='<h2>随身本</h2><small>看过 '+data.seen.length+' / 20　·　只保存在这台设备上</small><div class="shelf">'+(data.stars.map(i=>btn('i'+i,rooms[Math.floor(i/5)]+'　/　'+things[i][0])).join('')||'翻看物品时，点「记进随身本」可以把它留在这里。')+'</div>'+nav(['back','合上'],['map','去逛逛'])
  if(k==='talk'){
- h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><details '+(engine?'':'open')+'><summary>岛上自由对话</summary><p>可选本地模型 Qwen。需要 WebGPU，首次从外部下载约 1–2 GB，模型在浏览器内运行。对话不会提交给模型服务。回答为角色即兴创作，可能有误。</p>'+btn('load','加载本地模型')+'</details><small id="status" role="status"></small></div><div><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['copy','复制到对话中聊'],['clear','清空谈话'])+'<small>不下载也可以聊。写好后点复制，把角色资料、选中的物品、近期对话和问题粘贴回原对话即可。不会自动发送。</small><div id="transfer"></div></div></div>'
+ h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><small id="status" role="status"></small></div><div><div id="guide"></div><button id="retry" data-k="retry" hidden>重连自由对话</button></div></div>'
  }
  pg.innerHTML=h;scrollTo(0,0)
  if($('#diff'))$('#diff').oninput=e=>$('output').textContent=e.target.value
  if(k==='talk'){
- $('#topic').onchange=e=>{subject=Number(e.target.value);context()}
- $('textarea').value=draft;$('textarea').oninput=e=>{draft=e.target.value;save()}
- context();log()
+ $('#topic').onchange=e=>{choice=story=-1;subject=Number(e.target.value);context()}
+
+ context();log();check()
  }
 }
-function context(){$('#context').textContent=things[subject]?.[1]||''}
-function log(){
+const cloud=false
+let live=false,checking=false,story=-1,choice=-1
+const stories=[
+ ['缺口会影响音准吗？','会有影响，所以我不拿它给客人定音。抽屉里那对簧片倒是故意没调齐。',1],
+ ['你最后调准了吗？','我给他听了两遍。他一听见那个微微发颤的音就笑了。我收起了锉刀。',4],
+ ['管子盘起来，回声还有吗？','有。把间隔调短，听听从哪一刻开始，两声听着像一声。去码头也能试。',18],
+ ['为什么叫星期二？','我问过，师傅说那是他每周休息的日子。这个键偶尔也想休息。',12],
+ ['换成你，会把踏板声修掉吗？','我会把松动的部位修好，先让父女俩在隔壁听一遍。有些声音在房间外才听得明白。',8],
+ ['盒子上写着站台，你却听到了海？','耳机里先是两下铁器磕碰，接着才有一阵低响。你愿意陪我到南码头听听吗？',16],
+ ['为什么先听改编？','先听原声，我总会忙着挑哪里改了。反过来听，才会注意到自己脑子里的那条街是什么样。',5],
+ ['你找唱片会先看年份吗？','我先找演奏的人。有一次翻了半天，只为听一个人换气。',8],
+ ['剪掉一次呼吸，有那么大区别？','试着把“我愿意”说两遍。第二遍先吸一口气，等两秒。你觉得他在等什么？',4],
+ ['你会怎么找那卷磁带？','按林先生的办法，我应该先问声音离人多远。可我现在连录音机放在哪儿都不确定。',5],
+ ['你还想巡演吗？','我想念夜车，也想念大家分着吃一包饼干。演出本身倒是很少想起。',12],
+ ['你现在还练琴吗？','会。水烧开以前弹几分钟，泡好茶就停。',12],
+ ['为什么只弹还记得的音？','谱子一摆出来，我就只顾着弹对了。偶尔忘一半，我才会自己补后半句。',3],
+ ['最近认出了什么鸟？','上次我认定是一只鸟，结果朋友骑车经过，那声音就跟着走了。',15],
+ ['找到那颗螺丝了吗？','周六才找到，卡在车胎的纹路里。我把它装进了一个空唱片套。',15],
+ ['轮子修好后还想改回来吗？','昨天我路过那家门口，特意按了铃。狗跑出来了，看来不用改。',16],
+ ['这像磁带里的声音吗？','节奏很像。可铁环隔几秒响一次，磁带上却只响了两下。林先生后来给我寄过一封信。',19],
+ ['夜里真的都摘下来？','每天三只，按大小挂在门后。早上装回去，邻居就知道我起床了。',14],
+ ['哪里听得最清楚？','我画了三个位置，等渡船经过时逐个试。离水最近的那个点，反倒只能听见风。',2],
+ ['胶带下面有字吗？','还没揭。我怕连纸一起撕下来。也许可以先找斜一点的光照一照。要不要再听一次第十七卷？',5]]
+function guide(){
  if(scene!=='talk')return
- $('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
- $('#log').scrollTop=$('#log').scrollHeight
- $('#status').textContent=info||(engine?'本地模型就绪':'本地模型尚未加载')
- $('[data-k="send"]').disabled=!engine||busy
- $('[data-k="load"]').disabled=!!engine||busy
- $('[data-k="clear"]').disabled=busy
+ const i=subject<0?5:subject,t=stories[i]
+ $('#guide').innerHTML='<small>岛上闲聊 · 预写对白</small>'+(story===i?
+ '<p>你　'+t[0]+'</p><p><b>Mori</b>　'+t[1]+'</p>'+nav(['follow','去看「'+things[t[2]][0]+'」','primary'],['again','换个话题']):
+ nav(['ask',t[0]],['pick','最近在忙什么？'],['visit','看看这件东西']))+
+ (choice<0?'':'<p>我在整理林先生的磁带。盒盖上的字和录音总对不上。你觉得该信哪个？</p>'+nav(['trust','先信标签'],['hear','先信耳朵'])+(choice===0?'':'<p>'+(choice===1?'那就从站台查起。我以前巡演攒了几张车票，背面还有日期。':'那就去南码头比一比。我把那里几种声音都记下来了。')+'</p>'+nav(['trail',choice===1?'去翻车票':'去听铁环','primary'])))
+ 
+ $('#retry').hidden=!cloud||live||checking
 }
-function system(){return lore+'\n私藏目录 '+things.map((t,i)=>rooms[Math.floor(i/5)]+'·'+t[0]).join('，')+'\n当前物品 '+(subject<0?'无':things[subject].slice(0,2).join('。'))+'。每次回话以一至三句话为宜。'}
-async function loadModel(){
- if(engine||busy)return
- busy=true;info='检查 WebGPU…';log()
- try{
- if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('gpu')
- const mlc=await import('https://esm.run/@mlc-ai/web-llm@0.2.79').catch(()=>import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm'))
- const list=mlc.prebuiltAppConfig.model_list.map(x=>x.model_id)
- let id=['Qwen2.5-1.5B-Instruct-q4f32_1-MLC','Qwen2.5-1.5B-Instruct-q4f16_1-MLC','Qwen2.5-0.5B-Instruct-q4f32_1-MLC'].find(x=>list.includes(x))
- if(!id)throw Error('model')
- engine=await mlc.CreateMLCEngine(id,{initProgressCallback:p=>{info=p.text;log()}})
- info='就绪 · '+id
- }catch(e){info=e.message==='gpu'?'此设备未启用 WebGPU。请使用复制方式。':'模型加载失败。请检查网络与显存，或使用复制方式。'}
- finally{busy=false;log()}
-}
-function message(){return {role:'user',content:(subject<0?'':'【'+things[subject][0]+'】')+draft.trim()}}
-async function send(){
- if(!engine||busy||!draft.trim())return
- let m=message(),orig=draft
- busy=true;info='Mori 正在回答…';log()
- try{
- let out=await engine.chat.completions.create({messages:[{role:'system',content:system()},...data.chat.slice(-4),m],max_tokens:220,temperature:.7})
- let answer=out.choices[0].message.content.trim()
- if(!answer)throw Error()
- data.chat.push(m,{role:'assistant',content:answer});if(orig===draft){draft='';if(scene==='talk')$('textarea').value=''}save();info=''
- }catch{info='没有收到回答，问题已保留。可缩短内容或复制到原对话。'}
- finally{busy=false;log()}
-}
-async function copy(){
- if(!draft.trim()){info='请先写下想问的话。';return log()}
- let text='请扮演以下角色直接和我交谈。'+system()+'\n'+data.chat.slice(-4).map(m=>m.role+' '+m.content).join('\n')+'\n访客说：'+message().content
- try{await navigator.clipboard.writeText(text);info='已复制。回到原对话粘贴即可。';log()}catch{if(scene!=='talk')return;$('#transfer').innerHTML='<textarea readonly rows="5"></textarea>';let el=$('#transfer textarea');el.value=text;el.select();info='请手动复制选中的内容。';log()}
-}
+function check(){}
+function context(){guide();$('#context').textContent=things[subject]?.[1]||''}
+function log(){guide()}
 function act(k){
+ if(k==='retry')return check()
+ const id=subject<0?5:subject
+ if(k==='ask'){story=id;choice=-1;return guide()}
+ if(k==='again'){story=choice=-1;return guide()}
+ if(['pick','trust','hear'].includes(k)){story=-1;choice=['pick','trust','hear'].indexOf(k);return guide()}
+ if(['visit','follow','trail'].includes(k)){
+ const destination=k==='visit'?id:k==='trail'?(choice===1?10:16):stories[id][2]
+ if(stack.at(-1)?.scene==='i'+destination)return back()
+ return go('i'+destination)}
+
  if(k==='map'){stack=[];subject=-1;return show('map')}
  if(k==='back')return back()
- if(k==='talk'){let item=scene.startsWith('i')?Number(scene.slice(1)):-1;if(scene!=='talk'){go('talk');subject=item;$('#topic').value=item;context()}return}
+ if(k==='talk'){let item=scene.startsWith('i')?Number(scene.slice(1)):-1;if(scene!=='talk'){choice=story=-1;go('talk');subject=item;$('#topic').value=item;context()}return}
  if(k==='star'){let i=Number(scene.slice(1));data.stars=data.stars.includes(i)?data.stars.filter(x=>x!==i):[...data.stars,i];save();$('[data-k="star"]').textContent=data.stars.includes(i)?'从随身本移除':'记进随身本';return}
  if(k==='sound')return listen(Number(scene.slice(1)))
  if(k==='stop')return silence()
  if(k.startsWith('tone'))return sound([262,294,330,349,392,440,494][+k[4]])
- if(k==='load')return loadModel()
- if(k==='send')return send()
- if(k==='copy')return copy()
- if(k==='clear'){if(!busy&&confirm('清空此浏览器中的谈话和草稿？')){data.chat=[];draft='';save();show('talk')}return}
+ 
+ 
+ 
+ 
  go(k)
 }
 document.onclick=e=>{
@@ -160,6 +162,6 @@ document.onclick=e=>{
  if(k)walking=setTimeout(()=>act(k),510);return}
  if(k)act(k)
 }
-document.onkeydown=e=>{if(e.key==='Escape'&&scene!=='map')back();if(e.key==='Enter'&&e.target.matches('g[data-k]'))act(e.target.dataset.k);if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&scene==='talk')send()}
+document.onkeydown=e=>{if(e.key==='Escape'&&scene!=='map')back();if(e.key==='Enter'&&e.target.matches('g[data-k]'))act(e.target.dataset.k);}
 show('map')
 </script></html>
