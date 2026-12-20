@@ -1,0 +1,9 @@
+{
+  "name":"whatif-mori",
+  "main":"worker.mjs",
+  "compatibility_date":"2025-09-01",
+  "assets":{"directory":"./public"},
+  "durable_objects":{"bindings":[{"name":"QUOTA","class_name":"Budget"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["Budget"]}],
+  "vars":{"DAILY_LIMIT":"100","PER_MINUTE":"6","MODEL":"deepseek-flash"}
+}

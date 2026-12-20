@@ -29,7 +29,6 @@ const things=[
 ['防波堤的草图','从修理铺走到这里，两边都能听见渡船。我想知道在哪个位置，岸上反射回来的声音会和船笛重合。','echo'],
 ['一封给林先生的信','我问他第十七卷究竟录在哪里。他只回了一句，「你把盒底翻过来了吗？」我翻了，上面有一小块发白的胶带。','letter']
 ]
-const lore='你是虚构的 Mori，38 岁，住在岛上，受过古典训练，靠修琴、电影声音和偶尔的工作坊生活。你收旧车票、修自行车、学认鸟。最近整理退休录音师林先生留下的五箱录音，17号磁带地点未知。你对修旧如新有保留，喜欢听别人怎样用物品，常同时开几个项目，讨厌无穷的参数调整。用中文第一人称和来访的陌生人自然对话，简短具体，不用舞台动作。可以不同意，可以说不知道。只知道给出的岛上资料和聊天，不编造访客经历，不声称已做现实操作。'
 const btn=(k,t,cl='')=>'<button class="'+cl+'" data-k="'+k+'">'+t+'</button>',nav=(...a)=>'<nav>'+a.map(x=>btn(...x)).join('')+'</nav>'
 const rect=(x,y,w,h,f=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>',at=(x,y,s,z=1)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+s+'</g>',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 function pix(s,z=4){return at(0,0,s.split('/').map((r,y)=>[...r].map((c,x)=>c==='.'?'':rect(x,y,1,1,({x:ink,w:paper,r:rust,g:green,p:sand,y:'#dfab4a',b:'#779eab'})[c])).join('')).join(''),z)}
@@ -49,8 +48,8 @@ const sprites=['.x...x./.x...x./.x...x./.x...x./.xxxxx./...x.../...x.../...x...'
 sprites.push('..xxxxx../..xpppx../..xxxxx../....x..../..xxxxx../..xwwxx../..xxxxx..','..xx..xx./..xx..xx./.gggggggg/.ggg..ggg/xxxx..xxx/xbbx..xbx/xxxx..xxx','..x..xx.../...x.x..x../.xxxxxxx../x.x.xx.x.x/x.x..x.x.x/.x....xxx.','xxxxxxxxx/xxwwwwwxx/xwxwwwxwx/xwwxxxwwx/xwwwwwwwx/xxxxxxxxx','xxxyyxxxx/xwwyywwwx/xgggggggx/xwwwwwwwx/xxxyyxxxx','xxxxxxxxx/xwwwwwwwx/xwgwwwggx/xwwgggwwx/xwwwwwwwx/xxxxxxxxx','xxxxxxx./xyxxxyx./.x.x.x../.r.g.y../.r.g.y../...g.y../...g....')
 const icons=[0,1,2,3,4,5,15,6,10,4,14,8,3,11,4,12,9,16,15,13]
 function shelf(r){return svg(rect(0,0,640,340,['#e8e6d9','#ddd9c6','#e9decb','#cbded7'][r])+(r===3?rep(85,i=>rect(i*73%640,i*23%340,14,2,'#f2f5ed')):rep(24,i=>rect(i*28,0,1,340,'#d1cbb9')))+rect(8,139,624,10,'#99765a')+rect(8,305,624,10,'#99765a')+rep(5,j=>{let i=r*5+j;return spot('i'+i,j<3?112+208*j:209+221*(j-3),j<3?104:270,at(-34,-72,pix(sprites[icons[i]],8)),String(i+1).padStart(2,'0'),116)})+at(513,211,owner,1.65),340)}
-let data={stars:[],chat:[],seen:[]},pos=[277,315],scene='',stack=[],subject=-1,walking,ac,engine,busy=false,info='',draft='',playing=[]
-const key='whatif.mori.visit.1'
+let data={stars:[],chat:[],seen:[]},pos=[277,315],scene='',stack=[],subject=-1,walking,ac,busy=false,info='',draft='',playing=[]
+const key='whatif.mori.cloud.1'
 try{data=JSON.parse(localStorage.getItem(key))||data;draft=data.draft||''}catch{}
 function save(){data.draft=draft;try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#note').textContent='本次浏览器未能保存记录。'}}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -83,7 +82,7 @@ function show(k){
  if(k[0]==='i'){if(!data.seen.includes(r)){data.seen.push(r);save()}h+=item(r)}
  if(k==='saved')h+='<h2>随身本</h2><small>看过 '+data.seen.length+' / 20　·　只保存在这台设备上</small><div class="shelf">'+(data.stars.map(i=>btn('i'+i,rooms[Math.floor(i/5)]+'　/　'+things[i][0])).join('')||'翻看物品时，点「记进随身本」可以把它留在这里。')+'</div>'+nav(['back','合上'],['map','去逛逛'])
  if(k==='talk'){
- h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><details '+(engine?'':'open')+'><summary>岛上自由对话</summary><p>可选本地模型 Qwen。需要 WebGPU，首次从外部下载约 1–2 GB，模型在浏览器内运行。对话不会提交给模型服务。回答为角色即兴创作，可能有误。</p>'+btn('load','加载本地模型')+'</details><small id="status" role="status"></small></div><div><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['copy','复制到对话中聊'],['clear','清空谈话'])+'<small>不下载也可以聊。写好后点复制，把角色资料、选中的物品、近期对话和问题粘贴回原对话即可。不会自动发送。</small><div id="transfer"></div></div></div>'
+ h+='<div class="grid"><div><section><div class="line" style="width:88px">'+svg(rect(0,0,640,640,'#e1e4d5')+at(120,50,owner,12),640)+'</div><h2>Mori　/　38 岁</h2><small>乐器修复师 · 声音艺术家</small><p>“进来坐。我刚把一箱磁带按年份排好，才发现林先生连盒子都装错了。”</p><label>带到桌上的东西<br><select id="topic"><option value="-1">随便聊聊</option>'+things.map((t,i)=>'<option value="'+i+'" '+(subject===i?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label><p id="context"></p></section><small id="status" role="status"></small></div><div><div id="log"></div><textarea rows="4" maxlength="600" placeholder="你想和 Mori 聊什么？" aria-label="给 Mori 的话"></textarea>'+nav(['send','发送','primary'],['clear','清空谈话'])+'<small>发送后，当前藏品、问题与最近四轮对话会交给 DeepSeek 生成回答。历史保存在此浏览器。请勿输入隐私信息。</small></div></div>'
  }
  pg.innerHTML=h;scrollTo(0,0)
  if($('#diff'))$('#diff').oninput=e=>$('output').textContent=e.target.value
@@ -98,43 +97,23 @@ function log(){
  if(scene!=='talk')return
  $('#log').innerHTML=data.chat.map(m=>'<small>'+(m.role==='user'?'你':'Mori')+'</small><p>'+esc(m.content)+'</p>').join('')
  $('#log').scrollTop=$('#log').scrollHeight
- $('#status').textContent=info||(engine?'本地模型就绪':'本地模型尚未加载')
- $('[data-k="send"]').disabled=!engine||busy
- $('[data-k="load"]').disabled=!!engine||busy
+ $('#status').textContent=info||''
+ $('[data-k="send"]').disabled=busy
  $('[data-k="clear"]').disabled=busy
-}
-function system(){return lore+'\n私藏目录 '+things.map((t,i)=>rooms[Math.floor(i/5)]+'·'+t[0]).join('，')+'\n当前物品 '+(subject<0?'无':things[subject].slice(0,2).join('。'))+'。每次回话以一至三句话为宜。'}
-async function loadModel(){
- if(engine||busy)return
- busy=true;info='检查 WebGPU…';log()
- try{
- if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('gpu')
- const mlc=await import('https://esm.run/@mlc-ai/web-llm@0.2.79').catch(()=>import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm'))
- const list=mlc.prebuiltAppConfig.model_list.map(x=>x.model_id)
- let id=['Qwen2.5-1.5B-Instruct-q4f32_1-MLC','Qwen2.5-1.5B-Instruct-q4f16_1-MLC','Qwen2.5-0.5B-Instruct-q4f32_1-MLC'].find(x=>list.includes(x))
- if(!id)throw Error('model')
- engine=await mlc.CreateMLCEngine(id,{initProgressCallback:p=>{info=p.text;log()}})
- info='就绪 · '+id
- }catch(e){info=e.message==='gpu'?'此设备未启用 WebGPU。请使用复制方式。':'模型加载失败。请检查网络与显存，或使用复制方式。'}
- finally{busy=false;log()}
 }
 function message(){return {role:'user',content:(subject<0?'':'【'+things[subject][0]+'】')+draft.trim()}}
 async function send(){
- if(!engine||busy||!draft.trim())return
+ if(busy||!draft.trim())return
  let m=message(),orig=draft
  busy=true;info='Mori 正在回答…';log()
  try{
- let out=await engine.chat.completions.create({messages:[{role:'system',content:system()},...data.chat.slice(-4),m],max_tokens:220,temperature:.7})
- let answer=out.choices[0].message.content.trim()
- if(!answer)throw Error()
+ const result=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,history:data.chat.slice(-8).map(t=>t.content.slice(0,650)),question:orig.trim()}),signal:AbortSignal.timeout(35000)})
+ if(!result.ok){info=({429:'今天的额度已用完或发言太快，请稍后再试。',503:'岛上的聊天服务暂时未开通。',502:'暂时没有收到 Mori 的回答，请稍后重试。'})[result.status]||'发送失败，草稿已保留。';return}
+ const {answer}=await result.json()
+ if(typeof answer!=='string'||!answer.trim())throw Error()
  data.chat.push(m,{role:'assistant',content:answer});if(orig===draft){draft='';if(scene==='talk')$('textarea').value=''}save();info=''
- }catch{info='没有收到回答，问题已保留。可缩短内容或复制到原对话。'}
+ }catch{info='连接中断，问题已保留。请稍后再试。'}
  finally{busy=false;log()}
-}
-async function copy(){
- if(!draft.trim()){info='请先写下想问的话。';return log()}
- let text='请扮演以下角色直接和我交谈。'+system()+'\n'+data.chat.slice(-4).map(m=>m.role+' '+m.content).join('\n')+'\n访客说：'+message().content
- try{await navigator.clipboard.writeText(text);info='已复制。回到原对话粘贴即可。';log()}catch{if(scene!=='talk')return;$('#transfer').innerHTML='<textarea readonly rows="5"></textarea>';let el=$('#transfer textarea');el.value=text;el.select();info='请手动复制选中的内容。';log()}
 }
 function act(k){
  if(k==='map'){stack=[];subject=-1;return show('map')}
@@ -144,10 +123,10 @@ function act(k){
  if(k==='sound')return listen(Number(scene.slice(1)))
  if(k==='stop')return silence()
  if(k.startsWith('tone'))return sound([262,294,330,349,392,440,494][+k[4]])
- if(k==='load')return loadModel()
+ 
  if(k==='send')return send()
- if(k==='copy')return copy()
- if(k==='clear'){if(!busy&&confirm('清空此浏览器中的谈话和草稿？')){data.chat=[];draft='';save();show('talk')}return}
+ 
+ if(k==='clear'){if(!busy&&confirm('清空此设备的谈话和草稿？已经发送给服务商的内容不受影响。')){data.chat=[];draft='';save();show('talk')}return}
  go(k)
 }
 document.onclick=e=>{

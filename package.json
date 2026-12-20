@@ -1,0 +1,1 @@
+{"name":"whatif-mori","private":true,"scripts":{"deploy":"wrangler deploy","test":"node test.mjs"},"devDependencies":{"wrangler":"^4.40.0"}}
