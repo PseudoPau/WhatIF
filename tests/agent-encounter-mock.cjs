@@ -1,0 +1,7 @@
+const assert=require('assert'),fs=require('fs'),els={},store={};
+const make=()=>({style:{},innerHTML:'',value:'',textContent:'',hidden:false,open:false,addEventListener(){},showModal(){this.open=true},close(){this.open=false},focus(){},querySelector(){return make()}});
+const document={querySelector:s=>els[s]??=make(),activeElement:make()},location={pathname:'/island.html',search:''},localStorage={getItem:k=>store[k],setItem:(k,v)=>store[k]=v},matchMedia=()=>({matches:true});
+let calls=0; const fetch=async (url,req)=>{calls++;const data=JSON.parse(req.body);if(calls===1)assert(data.messages[1].content.includes('建筑空间'));if(calls===2)assert(data.messages[1].content.includes('回声有多长'));if(calls===3)assert(data.messages[1].content.includes('两声间隔'));const result=[{visits:[{id:18,question:'回声有多长？'}]},{answers:[{id:18,answer:'两声间隔随观察点不同。'}]},{id:18,memoryId:77,reason:'你关心建筑空间与回声。',title:'声音地图',message:'跟我到码头试一下。',try:'改变回声间隔。'}][calls-1];return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(result)}}]})}};
+eval(fs.readFileSync('world-data.js','utf8')+'\n'+fs.readFileSync('world.js','utf8')+`
+S.gifts[0].opened=true;S.memory=[{day:1,text:'我喜欢建筑空间和回声',id:77}];api.key='MOCK_ONLY';nextDay().then(()=>{assert.equal(calls,3);assert.equal(S.gifts[1].id,18);assert.equal(S.gifts[1].mode,'模型选择与创作');assert.equal(S.trips[0].dialogue.length,3);assert.equal(S.gifts[1].quote,S.memory[0].text);assert.equal(S.gifts[1].try,'改变回声间隔。');console.log('PASS: mocked three-stage model calls and grounded gift');})
+`)
