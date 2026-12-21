@@ -1,16 +1,19 @@
 <!doctype html><html lang="zh-CN"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Bestiario · What If.</title>
-<link rel="stylesheet" href="style.css?v=6"></head><body>
+<link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="gifts.css?v=7"></head><body>
 <header><a href="../">What If.</a><div><button id="library">收藏夹</button><button id="past">历史</button></div></header>
 <main>
 <section id="machine" hidden>
-<div class="heading"><h1>Bestiario</h1><p>摇出三张卡，收到一份可以玩的礼物。</p></div>
+<div class="heading"><h1>Bestiario</h1><p>从一段经历出发，收一件可以玩的作品。</p></div>
 <div class="box"><div id="slots"></div>
 <div class="row"><button id="roll" class="hot">摇一次</button></div></div>
-<form id="compose"><button id="examples" type="button">选组合</button><input id="wish" maxlength="320" placeholder="想改什么？（可选）" aria-label="修改想法"><button id="make" class="solid">生成</button></form>
-<div id="status" role="status"></div><button hidden id="cancel">取消生成</button><button id="api">设置 API</button><button id="back">返回作品</button></section>
+<p id="status" role="status"></p><button hidden id="cancel">取消生成</button><button id="api">设置 API</button><button id="back">返回作品</button></section>
 <section hidden id="stage"><button id="home">← 回到老虎机</button><div class="frame" id="screen"></div><div class="caption"><div><small id="origin"></small><h2 id="title"></h2><p id="hint"></p></div><button id="restart" title="重新开始">重玩</button></div>
-<div class="row" id="tools"><button class="solid" id="remix">改一版</button><button id="star">收藏作品</button><button id="download">下载 HTML</button><button id="share">分享</button></div>
-<p id="letter"></p><details><summary id="materials">材料</summary><p id="idea"></p><div id="refs"></div></details><div id="notice" role="status"></div></section>
+<p id="letter"></p><details><summary id="materials">材料</summary><div id="refs"></div></details>
+<form id="reply"><label for="answer">下一份礼物，你想保留或改变什么？</label>
+<textarea maxlength="500" id="answer" placeholder="说一句你在意的地方，也可以直接离开。"></textarea>
+<div id="choices"></div><button class="solid" id="send">按回应找下一份</button><button type="button" id="remix">改一版</button><small id="price"></small></form>
+<div class="row" id="tools"><button id="star">收藏作品</button><button id="download">下载 HTML</button><button id="share">分享</button></div>
+<div id="notice" role="status"></div></section>
 </main>
 <dialog><div class="row"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
-<script src="engine.js?v=5"></script><script src="works.js?v=6"></script><script src="cards.js?v=3"></script><script src="diagrams.js"></script><script src="app.js?v=6"></script></body></html>
+<script src="engine.js?v=5"></script><script src="works.js?v=6"></script><script src="cards.js?v=3"></script><script src="diagrams.js"></script><script src="gifts.js?v=7"></script></body></html>
