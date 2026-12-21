@@ -8,29 +8,43 @@ let saved=[],current,ids=[...cases[1]],locks=[false,false,false],key='',busy=fal
 try{saved=JSON.parse(localStorage.getItem('bestiario01')||'[]')}catch{}
 function modal(title,markup){$('heading').textContent=title;$('content').innerHTML=markup;dlg.showModal();dlg.scrollTop=0}
 $('close').onclick=()=>dlg.close();dlg.onclose=()=>{$('content').replaceChildren()}
-function mode(edit){editing=edit;$('machine').hidden=!edit;$('play').classList.toggle('on',!edit);$('create').classList.toggle('on',edit);$('remix').textContent=edit?'用这件重组':'再创造';window.scrollTo(0,0);reels()}
-$('play').onclick=()=>mode(false);$('create').onclick=()=>mode(true)
+let log=[]
+try{log=JSON.parse(localStorage.getItem('best-history')||'[]')}catch{}
+function mode(edit){
+ editing=edit;$('machine').hidden=!edit;$('stage').hidden=edit
+ document.body.classList.toggle('edit',edit&&!!baseWork)
+ if(edit){history.replaceState(null,'',location.pathname+(baseWork?'#create':''));$('screen').replaceChildren();reels()}
+ window.scrollTo(0,0)
+}
+function home(){baseWork=null;locks.fill(false);$('wish').value='';mode(true)}
+$('home').onclick=home
+$('back').onclick=()=>select(current)
+$('past').onclick=()=>{
+ modal('历史 · 最近 50 份',log.map((r,i)=>'<button data-i="'+i+'"><small>'+E(r.time)+' · '+(r.g.preset?'预制':r.g.local?'本地变奏':'AI 创作')+'</small><b>'+E(r.g.title)+'</b><small>'+material(r.g.ids)+'</small>'+(r.text?E(r.text)+'<br>':'')+E(r.g.idea)+'</button>').join('')||'<p>收到礼物后，创作文字和可重玩的原型会一起保存在这里。</p>')
+ $('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();select(log[b.dataset.i].g)})
+}
+function record(g){
+ log.unshift({time:new Date().toLocaleString('zh-CN'),text:key?$('wish').value:'',g});log.length=Math.min(log.length,50)
+ try{localStorage.setItem('best-history',JSON.stringify(log))}catch{$('notice').textContent='历史仅在当前页面可用。'}
+}
 function mount(g){
  current=g;$('screen').replaceChildren()
  let f=document.createElement('iframe');f.sandbox='allow-scripts';f.title=g.title;f.srcdoc=html(g);$('screen').append(f)
- $('title').textContent=g.title;$('hint').textContent=g.hint;$('idea').textContent=g.idea;$('notice').textContent=''
+ $('title').textContent=g.title;$('hint').textContent=g.hint;$('letter').textContent=g.idea;$('idea').hidden=true;$('notice').textContent=''
  $('materials').textContent=material(g.ids);$('refs').innerHTML=g.ids.map((v,i)=>reference(v+8*i)).join('')
  $('origin').textContent=g.preset?'预制作品':g.local?'本地变奏':'DeepSeek · '+g.tokens+' tokens · '+g.seconds+' 秒'
  $('star').textContent=saved.some(a=>a.id===g.id)?'已收藏 ✓':'收藏作品'
  $('share').hidden=!g.preset
- Array.from($('list').children).forEach((b,i)=>b.classList.toggle('on',g.id==='p'+i))
  if(g.preset)history.replaceState(null,'','#play-'+g.id.slice(1));else history.replaceState(null,'',location.pathname)
 }
 function reference(i){let [title,desc,rule]=cards[i];return '<p><b>'+title+'</b>　'+desc+' '+rule+'</p><a target="_blank" rel="noopener" href="'+links[i]+'">出处 · '+decodeURIComponent(links[i].split('/').pop()).replaceAll('_',' ')+' ↗</a>'}
 function select(g){baseWork=null;ids=g.ids.slice();locks.fill(false);mount(g);mode(false)}
-function listwork(g,i){let b=document.createElement('button');b.innerHTML='<img loading="lazy" alt="" src="covers/'+i+'.webp">'+E(g.title);b.onclick=()=>select(g);$('list').append(b)}
-gallery.forEach(listwork)
 $('restart').onclick=()=>mount(current)
 $('remix').onclick=()=>{baseWork=current;ids=current.ids.slice();locks.fill(false);mode(true)}
 $('star').onclick=()=>{
  let next=saved.some(g=>g.id===current.id)?saved.filter(g=>g.id!==current.id):[current,...saved]
  try{localStorage.setItem('bestiario01',JSON.stringify(next));saved=next;$('star').textContent=saved.some(g=>g.id===current.id)?'已收藏 ✓':'收藏作品'}catch{$('notice').textContent='浏览器无法保存，请下载 HTML。'}}
-$('library').onclick=()=>{modal('本机收藏',saved.map((g,i)=>'<button data-n="'+i+'">'+E(g.title)+'<small>'+material(g.ids)+'</small></button>').join('')||'<p>还没有收藏作品。</p>');$('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();select(saved[b.dataset.n])})}
+$('library').onclick=()=>{modal('收藏夹',saved.map((g,i)=>'<button data-n="'+i+'">'+E(g.title)+'<small>'+material(g.ids)+'</small></button>').join('')||'<p>还没有收藏作品。</p>');$('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();select(saved[b.dataset.n])})}
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html(current)],{type:'text/html'}));a.download=current.title+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('share').onclick=async()=>{let url=location.origin+location.pathname+'#play-'+current.id.slice(1);try{await navigator.clipboard.writeText(url);$('notice').textContent='已复制这件作品的链接。'}catch{modal('作品链接','<input readonly value="'+E(url)+'">');$('content').firstChild.select()}}
 function stamp(c,i){
@@ -44,18 +58,21 @@ function reels(animate=false){
  $('slots').innerHTML=ids.map((v,i)=>'<div class="reel"><button class="ticket '+(animate&&!locks[i]?'spin':'')+'"><small>'+kinds[i]+' ↗</small><canvas></canvas><strong>'+cards[v+8*i][0]+'</strong></button><button aria-pressed="'+locks[i]+'" aria-label="'+kinds[i]+'锁定">'+(locks[i]?'● 已锁定':'○ 锁定')+'</button></div>').join('')
  Array.from($('slots').children).forEach((r,i)=>{stamp(r.querySelector('canvas'),ids[i]+8*i);r.firstChild.onclick=()=>pick(i);r.lastChild.onclick=()=>{locks[i]=!locks[i];reels()}})
  $('make').textContent=key?'实时生成':exact()?(baseWork?.preset&&baseWork.ids.join()===ids.join()?'本地变奏':'打开预制作品'):'配置 API'
+ $('compose').hidden=!baseWork;$('back').hidden=!baseWork;$('api').textContent=key?'DeepSeek 已连接':'设置 API'
+ if(!baseWork)$('slots').querySelectorAll('button').forEach(b=>{b.hidden=!b.classList.contains('ticket');b.onclick=()=>pick([...$('slots').children].indexOf(b.parentElement))})
  $('wish').hidden=!key;$('roll').disabled=locks.every(Boolean)
- $('status').textContent=key?'DeepSeek · 生成会消耗 API 额度':exact()?(baseWork?.preset&&baseWork.ids.join()===ids.join()?'本地变奏会改变画面朝向。自由修改需 API。':'免 API · 从十组预制作品中抽取'):'此组合没有预制作品。可连接 API，或改选预制组合。'
+ $('status').textContent=key?'DeepSeek · 生成会消耗 API 额度':exact()?(baseWork?.preset&&baseWork.ids.join()===ids.join()?'本地变奏会改变画面朝向。自由修改需 API。':'随机收到 1 份预制作品，连接 AI 可现场创作'):'此组合没有预制作品。可连接 API，或改选预制组合。'
 }
 function pick(i){
  let id=ids[i]+i*8;modal(kinds[i],reference(id)+'<hr><small>'+(locks[i]?'已锁定，解锁后可替换':'替换这张卡')+'</small>'+cards.slice(i*8,i*8+8).map(([name,,rule],j)=>'<button '+(locks[i]?'disabled':'')+'>'+name+(j===ids[i]?' ✓':'')+'<small>'+rule+'</small></button>').join(''))
- $('content').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{ids[i]=j;dlg.close();reels(true)})
+ $('content').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{ids[i]=j;dlg.close();reels(true);$('compose').hidden=false})
 }
 $('examples').onclick=()=>{let set=matching();modal('符合锁定条件的组合',set.map(g=>'<button>'+g.title+'<small>'+material(g.ids)+'</small></button>').join('')||'请先解锁一张卡。');$('content').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ids=set[i].ids.slice();dlg.close();reels(true)})}
 $('roll').onclick=()=>{
  if(key)ids=ids.map((v,i)=>locks[i]?v:(v+1+Math.floor(Math.random()*7))%8)
- else{let g=choose(matching().filter(g=>g!==exact()));if(!g){$('status').textContent='没有其他符合条件的预制组合。请解锁或连接 API。';return}ids=g.ids.slice()}
+ else{let g=choose(matching().filter(g=>g!==(baseWork?exact():log[0]?.g.preset?gallery[+log[0].g.id.slice(1)]:null)));if(!g){$('status').textContent='没有其他符合条件的预制组合。请解锁或连接 API。';return}ids=g.ids.slice()}
  reels(true)
+ if(!baseWork){$('compose').requestSubmit()}
 }
 $('api').onclick=()=>{modal('DeepSeek','<small>密钥只保留到本页关闭或刷新。仅生成时向 api.deepseek.com 发送材料、修改要求和作为参考的原作品代码。每次生成一次请求。</small><input type="password" id="token" placeholder="API Key" autocomplete="off"><button id="connect">使用此密钥</button><button id="disconnect">切换到预制模式</button>');$('connect').onclick=()=>{if(!$('token').value.trim())return;key=$('token').value.trim();$('token').value='';dlg.close();reels();$('api').textContent='API ●'};$('disconnect').onclick=()=>{key='';dlg.close();reels();$('api').textContent='API'}}
 const brief=`你是交互艺术家。把三张材料卡融合为一个有独立视觉构图的可玩作品。概念决定动态规律，场景决定空间结构，交互决定因果。至少一个操作改变持续状态，初始帧即完整，产生可辨认的变化与自然终点。避免常见粒子跟随和套用前作。仅返回 JSON {"title":"简短中文","idea":"一句解释三者的关系","hint":"一句能实际执行的中文操作","code":"纯JS"}。
@@ -84,10 +101,11 @@ $('compose').onsubmit=async e=>{
  let msg
  try{let g=key?await generate():exact()
  if(!key&&baseWork?.preset&&g.ids.join()===baseWork.ids.join())g={...g,title:g.title+' · 镜像',id:crypto.randomUUID(),preset:false,local:true,code:g.code+'\nconst flip=f=>k=>{x.save();x.translate(800,0);x.scale(-1,1);f(k);x.restore()};init=flip(init);draw=flip(draw);const interact=flip(input);input=function(k){P={...P,x:800-P.x};interact(k)}'}
- await probe(g);mount(g);baseWork=g;msg=g.preset?'已打开预制作品。':g.local?'本地镜像变奏 · 未调用模型':'已通过首帧检查。可以继续修改。';$('wish').value='';$('stage').scrollIntoView({block:'nearest'})
+ await probe(g);if(!baseWork)await new Promise(resolve=>setTimeout(resolve,440));select(g);record(g);msg=g.preset?'已打开预制作品。':g.local?'本地镜像变奏 · 未调用模型':'已通过首帧检查。可以继续修改。';$('wish').value='';$('stage').scrollIntoView({block:'nearest'})
  }catch(err){msg=err.name==='AbortError'?'已取消或超时。':err instanceof SyntaxError?'返回格式不完整，请重试。':err.message}
- finally{busy=false;$('cancel').hidden=true;document.querySelectorAll('button,input').forEach(b=>b.disabled=false);reels();$('status').textContent=msg}
+ finally{busy=false;$('cancel').hidden=true;document.querySelectorAll('button,input').forEach(b=>b.disabled=false);reels();$('status').textContent=msg;if(editing)$('compose').hidden=false}
 }
-const startCreate=location.hash==="#create"
-select(gallery[Number(location.hash.match(/^#play-(\d)$/)?.[1]??1)])
-if(startCreate){mode(true);history.replaceState(null,'','#create')}
+const initial=location.hash.match(/^#play-(\d)$/)
+if(initial)select(gallery[+initial[1]])
+else if(location.hash==='#create'){current=gallery[1];$('remix').click()}
+else home()
