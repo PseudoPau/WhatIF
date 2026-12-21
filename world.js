@@ -10,7 +10,7 @@ let S=fresh();try{const old=JSON.parse(localStorage.getItem(key));if(old)S={...S
 const isMori=location.pathname.endsWith('mori-island.html');
 if(isMori&&S.place!=='mori'){S.place='mori';S.room=null;S.visited=true}
 if(location.search.includes('home=1')&&S.place!=='home'){S.place='home';S.room=null}
-let place=S.place,room=S.room, panelType='',subject=-1,chatPerson='cat',busy=false,travel=false,dialogStack=[],lastFocus=null, audio,players=[],journalTab='memory', api={url:'https://api.deepseek.com/chat/completions',model:'deepseek-chat',key:''},status='';
+let place=S.place,room=S.room, panelType='',subject=-1,chatPerson='cat',busy=false,travel=false,dialogStack=[],lastFocus=null, audio,players=[],journalTab='calendar', api={url:'https://api.deepseek.com/chat/completions',model:'deepseek-chat',key:''},status='';
 if(S.catAway){S.catAway=false;S.trips.push({day:S.day,at:Date.now(),kind:'interrupted',note:'上次旅行因关闭页面中断。可以再出发。'})}
 function save(){S.place=place;S.room=room;try{localStorage.setItem(key,JSON.stringify(S))}catch{status='浏览器未能保存这次进度。'}}
 const timeText=(n)=>Number.isFinite(n)?new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(n):'';
@@ -62,7 +62,6 @@ function buildMap(){
  [[75,113],[101,89],[524,105],[524,210],[374,53],[339,58],[121,246],[159,285],[493,296],[58,183]].map(([x,y])=>plant(x,y)).join('');
  if(home){
   art+=spots('r0',192,147,at(0,-4,building('home'),1.12),'家',75,130);
-  art+=spots('journal',425,145,at(-32,-60,R(0,0,64,48,'#a5815c')+R(4,4,56,40,paper)+R(31,4,2,40,ink)+rep(4,i=>R(9,11+i*7,16,2,'#c1b79c'))+rep(4,i=>R(38,11+i*7,17,2,'#c1b79c'))),'手帐',86);
   art+=spots('r1',321,361,at(45,-15,boat,1.1),'码头',87);
   art+=S.catAway?spots('away',540,333,at(-22,-60,'<g class="cat">'+boat+'</g>'),S.name+' 出游中',108):spots('cat',324,238,at(-23,-52,'<g class="cat">'+cat+'</g>'),S.name.slice(0,8),108);
   art+=spots('gifts',439,263,at(-32,-49,R(0,8,64,34,'#a36047')+R(4,0,56,36,'#eee6cf')+line('M4 0L32 22L60 0',ink,2)+R(28,19,8,8,'#a25d45')),'信箱'+(S.gifts.some(g=>!g.opened)?' · 新':''));
@@ -122,7 +121,7 @@ function objectIcon(i,scale=7){
 function roomArt(){
  const home=place==='home',r=room;let art=roomFrame(r,home);
  if(home&&r===0){
-  art+=(S.catAway?'':spots('cat',288,301,at(-23,-51,cat),S.name,95))+spots('gifts',480,228,at(-29,-49,R(0,5,58,37,'#e9dcc0')+line('M0 5L29 25L58 5',ink,2)+R(25,23,8,8,rust)),'礼物',72)+spots('journal',324,169,at(-30,-52,R(0,0,60,42,ink)+R(4,4,52,34,'#f0e6cf')+R(29,4,2,34,ink)),'手帐',72)
+  art+=(S.catAway?'':spots('cat',288,301,at(-23,-51,cat),S.name,95));
  }else if(home){art+=spots('travel',322,310,at(-23,-64,boat,1.22),'去 Mori 的岛',144,150)}
  else{
   art+=positions[r].map(([x,y],j)=>{const i=r*5+j;return spots('i'+i,x,y,at(-29,-64,objectIcon(i,7)),things[i][0].slice(0,10),Math.min(185,Math.max(90,things[i][0].length*15)),140)}).join('');
@@ -135,13 +134,13 @@ function render(){
  $('#locationType').textContent=(place==='home'?'HOME':'AWAY · MORI')+' / ARCHIPELAGO';
  $('#locationName').textContent=room==null?names[place]:(place==='home'?hRooms[room]:rooms[room]);
  $('#world').innerHTML=room==null?buildMap():roomArt();
- $('#backBtn').hidden=room==null;$('#unread').textContent=S.gifts.some(g=>!g.opened)?'●':'';
+ $('#backBtn').hidden=room==null;
  $('#mode').textContent=(qaMode?'验收模式 · ':'')+(api.key?'已填写 API · 未验证时使用离线兜底':'离线原型 · 模拟对话与决策');
  let g='',a=[];
  if(place==='home'){
   if(room===1){g='渡船在这里。你可以自己出发，小猫也能独自去拜访。';a=[B('travel','乘船去 Mori 的岛','primary'),B('out','回到岛上')]}
-  else if(room===0){g='这是你和 '+S.name+' 的家。礼物、聊天和手帐都在这里。';a=[B('cat','聊聊'),B('gifts','打开礼物','primary')]}
-  else {g=S.gifts.some(a=>!a.opened)?S.name+' 带了东西回来。打开信箱看看。':S.catAway?S.name+' 正在旅行。你可以翻看手帐或自己登岛。':'点房子、信箱或码头，也可以点地面走走。';a=[B('cat','和'+S.name+'聊聊'),B('gifts','礼物'+(S.gifts.some(g=>!g.opened)?' · 新':'') ,'primary'),B('r1','去码头')];if(S.catAway)a.push(B('travelLog','查看旅行记录'));if(S.gifts[0].opened&&!S.catAway)a.push(B('nextday','继续生活'))}
+  else if(room===0){g='这里是你和 '+S.name+' 的家。';a=S.catAway?[]:[B('cat','聊聊')]}
+  else {g=S.gifts.some(a=>!a.opened)?S.name+' 带了东西回来。打开信箱看看。':S.catAway?S.name+' 正在旅行。你可以翻看手帐或自己登岛。':'点房子、信箱或码头，也可以点地面走走。';a=[B('cat','和'+S.name+'聊聊'),B('r1','去码头')];if(S.gifts[0].opened&&!S.catAway)a.push(B('nextday','继续生活'))}
  }else{
   if(room==null){g='你在 Mori 的岛上。点建筑进屋，点 Mori 打招呼。';a=[B('mori','找 Mori'),B('r3','去南码头'),B('return','乘船回家','primary')]}
   else {g=descs[room]+' 点击物品查看。';a=[B('mori','和 Mori 聊聊'),B('out','回到岛上')];if(room===3)a.push(B('return','乘船回家','primary'))}
@@ -163,14 +162,14 @@ const dlg=$('#panel'),body=$('#panelBody');
 function setPanel(type,title,html,push=true){
  if(!dlg.open){lastFocus=document.activeElement;dlg.showModal();dialogStack=[]}
  else if(push&&panelType)dialogStack.push({type:panelType,subject,person:chatPerson,scroll:dlg.scrollTop,tab:journalTab});
- stopAudio();panelType=type;$('#panelTitle').textContent=title;body.innerHTML=html;dlg.scrollTop=0;const returnBtn=body.querySelector('[data-act=dismiss]');if(returnBtn&&dialogStack.length&&returnBtn.textContent!=='放回')returnBtn.textContent='← 返回上一步';
+ dlg.classList.toggle('book',type==='journal');stopAudio();panelType=type;$('#panelTitle').textContent=title;body.innerHTML=html;dlg.scrollTop=0;const returnBtn=body.querySelector('[data-act=dismiss]');if(returnBtn&&dialogStack.length&&returnBtn.textContent!=='放回')returnBtn.textContent='← 返回上一步';
 }
 function closePanel(){if(dlg.open)dlg.close()}
 dlg.addEventListener('close',()=>{stopAudio();panelType='';dialogStack=[];lastFocus?.focus?.();render()});
-$('#closeBtn').onclick=closePanel;
-dlg.addEventListener('cancel',()=>stopAudio());
-dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
-function dismiss(){if(!dialogStack.length)return closePanel();const a=dialogStack.pop();if(a.type==='item')openItem(a.subject,false);else if(a.type==='chat')openChat(a.person,a.subject,false);else if(a.type==='gift')showGift(a.subject,false);else if(a.type==='gifts')showGifts(false);else if(a.type==='journal')showJournal(false,a.tab||'memory');else if(a.type==='map')showMap(false);else closePanel();dlg.scrollTop=a.scroll||0}
+$('#closeBtn').onclick=dismiss;
+dlg.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}});
+function dismiss(){if(!dialogStack.length)return closePanel();const a=dialogStack.pop();if(a.type==='item')openItem(a.subject,false);else if(a.type==='chat')openChat(a.person,a.subject,false);else if(a.type==='gift')showGift(a.subject,false);else if(a.type==='gifts')showGifts(false);else if(a.type==='journal')showJournal(false,a.tab||'calendar');else if(a.type==='map')showMap(false);else closePanel();dlg.scrollTop=a.scroll||0}
 const back=()=>dialogStack.length?B('dismiss','← 返回上一步'):B('dismiss','放回 / 关闭');
 const notes=[
  '磕缺的金属会影响振动。Mori 留着它，却不用它给客人定标准音。',
@@ -296,7 +295,7 @@ function mini(i){return '<div style="flex:0 0 65px">'+artifactArt(i)+'</div>'}
 function chatHtml(who,idx){
  const title=who==='cat'?S.name:'Mori',arr=S.chat[who];
  let intro=who==='cat'?(S.gifts[0].opened?'我在家呢。想聊点什么？':'你好！我刚从外面回来，信箱里有一张我画的明信片。'):(idx>=0?'你拿的是'+things[idx][0]+'。'+(S.seen.includes(idx)?'想知道哪部分？':'来看看。'):'你好，门没锁。工作台上有几件没收好的东西，你随便逛。');
- return '<div class="row"><div style="width:58px;background:#e2e6d7">'+svg(at(225,45,who==='cat'?cat:owner,4),640)+'</div><div><h3>'+E(title)+'</h3><small>'+(who==='cat'?'与你生活的 AI 伙伴':'修理师 · 住在另一座岛')+'</small></div></div><p class="muted">'+(api.key?'已填写 API，无法连接时会标注离线回复。':'免配置模式：下方回复来自本地规则与人物资料，不是实时生成。')+'</p>'+(idx>=0&&who==='mori'?'<p class="memory">正在聊：'+E(things[idx][0])+'</p>':'')+'<div class="chatlog" id="chatlog"><div class="bubble"><small>'+E(title)+'</small>'+E(intro)+'</div>'+arr.map(m=>'<div class="bubble '+(m.role==='user'?'me':'')+'"><small>'+E(m.role==='user'?'你':title+(m.mode?' · '+m.mode:''))+'</small>'+E(m.text)+'</div>').join('')+'</div><form id="chatForm" class="compose"><textarea rows="2" maxlength="500" id="msg" required aria-label="输入消息" placeholder="'+(who==='cat'?'聊聊你的经历、兴趣或想法':'自由问 Mori，也可以从一件藏品聊起')+'"></textarea><button class="primary" type="submit">发送</button></form><p class="muted">'+(who==='cat'?'你的消息会进入本机手帐。可随时删除，不会自动推断为偏好。':'对话记录留在本机。')+'</p>'+row(...(who==='cat'?[B('gifts','看礼物'),B('journal','查看共同记忆')]:[B('suggest','最近在忙什么？'),B('related','看相关藏品')]),back())
+ return '<div class="row"><div style="width:58px;background:#e2e6d7">'+svg(at(225,45,who==='cat'?cat:owner,4),640)+'</div><div><h3>'+E(title)+'</h3><small>'+(who==='cat'?'与你生活的 AI 伙伴':'修理师 · 住在另一座岛')+'</small></div></div><p class="muted">'+(api.key?'已填写 API，无法连接时会标注离线回复。':'免配置模式：下方回复来自本地规则与人物资料，不是实时生成。')+'</p>'+(idx>=0&&who==='mori'?'<p class="memory">正在聊：'+E(things[idx][0])+'</p>':'')+'<div class="chatlog" id="chatlog"><div class="bubble"><small>'+E(title)+'</small>'+E(intro)+'</div>'+arr.map(m=>'<div class="bubble '+(m.role==='user'?'me':'')+'"><small>'+E(m.role==='user'?'你':title+(m.mode?' · '+m.mode:''))+'</small>'+E(m.text)+'</div>').join('')+'</div><form id="chatForm" class="compose"><textarea rows="2" maxlength="500" id="msg" required aria-label="输入消息" placeholder="'+(who==='cat'?'聊聊你的经历、兴趣或想法':'自由问 Mori，也可以从一件藏品聊起')+'"></textarea><button class="primary" type="submit">发送</button></form><p class="muted">'+(who==='cat'?'你的消息会进入本机手帐。可随时删除，不会自动推断为偏好。':'对话记录留在本机。')+'</p>'+row(...(who==='cat'?[]:[B('suggest','最近在忙什么？'),B('related','看相关藏品')]),back())
 }
 function openChat(who,idx=-1,push=true){
  if(who==='cat'&&S.catAway){setPanel('away','小猫出门了','<p>它正在 Mori 的岛上，回来后再聊。</p>'+back());return}
@@ -327,7 +326,7 @@ const moriStories=[
 
 function offlineReply(who,q,i){
  if(who==='cat'){
-  if(/不喜欢|不感兴趣|别再|不要|不想/.test(q))return '好，我记下这句话。你可以在手帐里随时改掉或删掉它。';
+  if(/不喜欢|不感兴趣|别再|不要|不想/.test(q))return '好，我记下这句话。你可以在手帐里随时删掉它。';
   if(/你好|hi|hello/i.test(q)&&q.length<12)return '你好！我刚回来。今天你做了什么？';
   if(/明信片|窗|屋顶|坐船/.test(q))return '我当时是坐在渡船最后一排画的。你提到的这件事我记在手帐里了，下次遇见有关的东西再和你聊。';
   if(/谢谢|好看|喜欢/.test(q)&&q.length<8)return '谢谢你看完。哪一部分让你有兴趣？';
@@ -355,38 +354,37 @@ async function sendChat(raw){
  render()
 }
 function showGifts(push=true){
- setPanel('gifts','信箱与礼物','<p>小猫旅行后带回的东西。你可以拆开、把玩，也可以不回应。</p><div class="list sub">'+S.gifts.map((g,i)=>'<button data-act="gift'+i+'">'+mini(g.id)+'<span><b>'+E(g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0])+'</b><br><small>'+(g.id===-1?'初次见面':stamp(g.at))+' · '+(g.opened?'已打开':'未拆开')+'</small></span></button>').join('')+'</div>'+row(back()),push)
+ const mail=S.gifts.map((g,i)=>g.opened?'':B('gift'+i,'拆开 '+S.name+' 的礼物 · '+dateText(g.at))).join('');setPanel('gifts','信箱',(mail||'<p>没有新邮件。</p>')+row(back()),push)
 }
 function showGift(n,push=true){
  const g=S.gifts[n];if(!g)return;g.opened=true;save();
  setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="split"><div><div class="objectview">'+artifactArt(g.id)+'</div>'+control(g.id)+'</div><div><small>'+E(S.name)+' · '+(g.id===-1?'初次见面':stamp(g.at))+'</small><p class="letter">'+E(g.id===-1?'第一次坐船回来的时候，岸上有一排亮着灯的房子。我画了一张小图，想给你看看。':g.message||'我从 Mori 那里整理了一份关于'+things[g.id][0]+'的小实验。')+'</p>'+(g.id<0?'<p>你可以讲讲自己看到的世界，也可以直接合上。小猫不会替你假设兴趣。</p>':'<p>'+E(notes[g.id])+'</p><div class="sub"><small>为什么带回来</small><p>'+E(g.reason)+'</p>'+(g.quote?'<div class="memory">你曾说：'+E(g.quote)+'</div>':'')+(g.try?'<p class="memory">要不要试试：'+E(g.try)+'</p>':'')+'<small>'+E(g.mode||'离线规则')+' · 来源：'+(Math.floor(g.id/5)===2?'Mori 的家':'Mori 的'+rooms[Math.floor(g.id/5)])+'</small></div>'+row(B('source','查看原物'),B('visitFromGift','亲自拜访 Mori')))+'<div class="sub">'+row(B('reply','回应 '+S.name,'primary'),back())+'</div></div></div>',push);
  subject=n;flipped=false;wireControls(g.id);render()
 }
-function travelLog(){
- const threads=S.trips.filter(t=>t.dialogue?.length).map(t=>({at:t.dialogue[0].at||t.at,mode:t.mode||'离线示意',lines:t.dialogue}));
- let group;
- for(const m of S.chat.mori){
-  if(!group||dateText(m.at)!==dateText(group.at)||m.at-group.last>1800000||S.trips.some(t=>t.kind==='visit'&&t.at>group.last&&t.at<=m.at)){
-   group={at:m.at,lines:[]};threads.push(group)
-  }
-  group.last=m.at;group.lines.push({who:m.role==='user'?'你':'Mori',text:m.text,mode:m.mode});
+let picked=new Date(),oldPage=false;
+function showJournal(push=true,tab='calendar'){
+ const items=[],add=(at,type,html)=>items.push({at,type,html});
+ const speech=(who,m)=>'<p class="speech"><b>'+E(who)+'</b><span>'+E(m.text)+'</span></p>';
+ for(const t of S.trips)if(t.dialogue?.length)add(t.dialogue[0].at||t.at,'talk','<small>Mori 的岛 · '+E(t.mode||'离线示意')+'</small>'+t.dialogue.map(m=>speech(m.who,m)).join(''));
+ for(const who of ['mori','cat'])S.chat[who].forEach((m,i)=>{
+ const mine=m.role==='user',name=who==='cat'?S.name:'Mori';
+ add(m.at,'talk',speech(mine?'你':name,m)+(mine&&who==='cat'?B('erase'+i,'删除这句话','erase'):'')+(m.mode?'<small>'+E(m.mode)+'</small>':''))
+ });
+ S.stars.forEach(i=>add(S.starDates?.[i],'stars','<button class="sample" data-act="item'+i+'">'+artifactArt(i)+'<span>'+E(things[i][0])+'</span></button>'));
+ S.gifts.forEach((g,i)=>{if(g.opened)add(g.at,'gifts','<button class="postcard" data-act="gift'+i+'">'+artifactArt(g.id)+'<strong>'+E(g.id<0?'渡船上的七扇窗':g.title||things[g.id][0])+'</strong><small>'+E(S.name)+' · '+E(dateText(g.at))+'</small></button>')});
+ items.sort((a,b)=>(a.at||0)-(b.at||0));
+ const y=picked.getFullYear(),m=picked.getMonth(),date=d=>new Date(y,m,d),same=(a,d)=>dateText(a)===dateText(+d);
+ let days='<i style="grid-column:span '+((date(1).getDay()+6)%7||1)+'" '+((date(1).getDay()+6)%7?'':'hidden')+'></i>';
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+ const entries=items.filter(i=>same(i.at,date(d)));
+ days+='<button data-act="pick'+d+'" aria-label="'+(m+1)+'月'+d+'日" aria-pressed="'+(!oldPage&&picked.getDate()===d&&tab==='calendar')+'">'+d+'<small>'+['talk','stars','gifts'].map((k,j)=>entries.some(i=>i.type===k)?['●','▪','◆'][j]:'').join('')+'</small></button>'
  }
- if(!threads.length)return '<p class="muted pad">'+(S.catAway?'等小猫和 Mori 聊起来，对话就会出现在这里。':'还没有对话。你或小猫和 Mori 聊过之后，可以在这里重读。')+'</p>';
- let last='',out='<div class="trip-log">';
- for(const t of threads.sort((a,b)=>(b.at||0)-(a.at||0))){
-  const date=dateText(t.at);if(date!==last){out+='<div class="log-date">'+E(date)+'</div>';last=date}
-  out+='<article class="log-entry"><div class="log-time">'+E(timeText(t.at)||'')+'<br>Mori 的岛'+(t.mode?'<br>'+E(t.mode):'')+'</div><div class="log-content">'+t.lines.map(m=>'<div class="log-message"><small><b>'+E(m.who)+'</b>'+(m.mode?' · '+E(m.mode):'')+'</small><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+E(m.text)+'</p></div>').join('')+'</div></article>';
- }
- return out+'</div>'
-}
-function showJournal(push=true,tab='memory'){
- journalTab=tab;let content='';
- const nav='<div class="tabs">'+['memory','gifts','visits'].map((t,j)=>B('tab'+t,['共同记忆','收藏与礼物','旅行对话'][j],t===tab?'selected':'')).join('')+'</div>';
- if(tab==='memory')content='<small>只保留你和小猫说过的原话，不将它们自动标注为偏好。删除会影响下一次探索。</small>'+ (S.memory.length?S.memory.map(m=>'<div class="memory"><small>'+E(stamp(m.at??m.id))+'</small><p>'+E(m.text)+'</p>'+B('forget'+m.id,'删除此条')+'</div>').join(''):'<p class="pad">还没有共同记忆。和小猫聊一次天就会留下记录。</p>')+row(B('catChat','和小猫聊聊'));
- if(tab==='gifts')content='<div class="list">'+S.gifts.map((g,j)=>'<button data-act="gift'+j+'">'+mini(g.id)+E(g.id<0?'渡船上的七扇窗':g.title||things[g.id][0])+'</button>').join('')+S.stars.map(i=>'<button data-act="item'+i+'">'+mini(i)+E(things[i][0])+'</button>').join('')+'</div><p class="muted">Mori 的私藏只记录在手帐，不代表拿走实物。</p>';
- if(tab==='visits')content=travelLog();
-
- setPanel('journal','手帐',nav+content+'<div class="sub">'+back()+'</div>',push)
+ const left='<section class="leaf month"><div class="monthline">'+B('prevMonth','‹')+'<strong>'+picked.toLocaleString('en',{month:'long'})+' <small>'+y+'</small></strong>'+B('nextMonth','›')+'</div><div class="days">'+'一二三四五六日'.split('').map(x=>'<span>'+x+'</span>').join('')+days+'</div><div class="legend">● 对话　▪ 收藏　◆ 礼物</div>'+B('today','今天')+(items.some(i=>!i.at)?B('earlier','早前记录'):'')+'</section>';
+ const daily=tab==='calendar',list=daily?items.filter(i=>oldPage?!i.at:same(i.at,picked)):items.filter(i=>i.type===tab).reverse();
+ const title=daily?(oldPage?'早前记录':(m+1)+' 月 '+picked.getDate()+' 日'):tab==='stars'?'收藏 · 标本册':'礼物 · 明信片册';
+ const right='<section class="leaf ruled"><h3>'+title+'</h3><div class="pages '+tab+'">'+(list.map(i=>daily?'<div class="entry">'+(i.at?'<small>'+timeText(i.at)+'</small> ':'')+i.html+'</div>':i.html).join('')||(daily?'':tab==='stars'?'在 Mori 的岛上收藏的物件会放在这里。':'拆开的礼物会放在这里。'))+'</div></section>';
+ const tabs=['calendar','stars','gifts'].map((v,j)=>B('tab'+v,['日历','收藏','礼物'][j],v===tab?'active':'')).join('');
+ setPanel('journal','手帐','<div class="spread">'+left+right+'<nav>'+tabs+'</nav></div>',push);journalTab=tab
 }
 function chooseGift(){
  const mem=S.memory.filter(m=>!(/不喜欢|不感兴趣|别再|不要|不想/.test(m.text))),used=new Set(S.gifts.filter(g=>g.id>=0).map(g=>g.id));
@@ -401,7 +399,7 @@ function parseModel(s){return JSON.parse(s.replace(/^\x60\x60\x60(?:json)?\s*/,'
 function updateTrip(t,note,who,text){
  if(who&&text)t.dialogue.push({who,text,at:Date.now()});
  if(note)t.note=note;save();render();
- if(dlg.open&&panelType==='journal'&&journalTab==='visits')showJournal(false,'visits')
+ if(dlg.open&&panelType==='journal'&&journalTab==='calendar'){const top=dlg.scrollTop;showJournal(false);dlg.scrollTop=top}
 }
 function fallbackEncounter(t,gift){
  const i=gift?.id??5,q=moriStories[i][0];
@@ -434,7 +432,7 @@ async function nextDay(){
  closePanel();S.day++;S.catAway=true;status=S.name+' 自己乘船拜访 Mori。';
  const t={day:S.day,at:Date.now(),kind:'cat',note:S.name+' 从家出发，前往 Mori 的岛。',dialogue:[],mode:api.key?'模型交流':'离线示意'};S.trips.push(t);render();
  const started=Date.now();await new Promise(r=>setTimeout(r,750));
- status=S.name+' 已经抵达 Mori 的岛。可以从手帐查看旅行对话。';render();
+ status=S.name+' 已经抵达 Mori 的岛。可以从手帐查看今天的对话。';render();
  let gift=chooseGift(),mode='离线关键词匹配';
  if(api.key&&S.memory.length){
   try{gift=await modelEncounter(t);mode=gift?'模型选择与创作':'模型决定不送礼物'}
@@ -444,7 +442,7 @@ async function nextDay(){
  S.catAway=false;t.end=Date.now();
  if(gift){S.gifts.push({...gift,day:S.day,at:Date.now(),opened:false});t.note=S.name+' 拜访 Mori 后整理了「'+(gift.title||things[gift.id][0])+'」。'+gift.reason+'（'+gift.mode+'）';t.quote=gift.quote;status=S.name+' 回来了，信箱有一份新礼物。'}
  else{t.note=S.name+' 看完藏品后空手回家：没有找到足够明确的分享理由。'+mode;status=S.name+' 回来了。这次没有找到合适的礼物。'}
- save();render();if(dlg.open&&panelType==='journal'&&journalTab==='visits')showJournal(false,'visits')
+ save();render();if(dlg.open&&panelType==='journal'&&journalTab==='calendar'){const top=dlg.scrollTop;showJournal(false);dlg.scrollTop=top}
 }
 function showMap(push=true){
  setPanel('map','群岛','<div class="objectview">'+svg(water()+path('M24 53H200V25H267V170H230V216H62V185H24Z','#daddc0',ink,2)+path('M386 176H586V212H615V352H564V385H409V350H365V225H386Z','#d4d9bd',ink,2)+line('M245 140Q333 113 421 245','#829388',3).replace('/>',' stroke-dasharray="5 8"/>')+at(95,70,house('r'),1.3)+at(441,211,house('g'),1.3)+at(323,143,boat,1.1)+T(144,177,'自己的岛',ink,18)+T(491,336,'Mori 的岛',ink,18))+'</div><p class="pad">你现在在'+names[place]+'。'+(S.catAway?S.name+' 在 Mori 的岛上旅行。':'')+'</p>'+row(B(place==='home'?'travel':'return',place==='home'?'乘船拜访 Mori':'乘船回家','primary'),back()),push)
@@ -461,14 +459,16 @@ body.onclick=e=>{
  if(a==='travel'||a==='return'||a==='visitFromGift'){let dest=a==='return'?'home':'mori';if(place===dest){closePanel();return}return voyage(dest)}
  if(a==='journal')return showJournal();if(a==='gifts')return showGifts();
  if(a.startsWith('tab'))return showJournal(false,a.slice(3));
- if(a.startsWith('forget')){const id=+a.slice(6);const m=S.memory.find(x=>x.id===id);if(m){S.memory=S.memory.filter(x=>x.id!==id);S.chat.cat=S.chat.cat.filter(x=>x.role!=='user'||x.text!==m.text)}save();return showJournal(false,'memory')}
+ if(a.startsWith('pick')){picked.setDate(+a.slice(4));oldPage=false;return showJournal(false)}
+ if(['prevMonth','nextMonth','today','earlier'].includes(a)){oldPage=a==='earlier';if(a==='today')picked=new Date();else if(!oldPage)picked=new Date(picked.getFullYear(),picked.getMonth()+(a==='prevMonth'?-1:1),1);return showJournal(false)}
+ if(a.startsWith('erase')){const i=+a.slice(5),v=S.chat.cat[i];if(v?.role==='user'){const j=S.memory.findIndex(m=>m.text===v.text);if(j>=0)S.memory.splice(j,1);S.chat.cat.splice(i,1);save();showJournal(false)}return}
  if(/^gift\d+$/.test(a))return showGift(+a.slice(4));if(/^item\d+$/.test(a))return openItem(+a.slice(4));
  if(a==='source'){const g=S.gifts[subject];return openItem(g.id)}
  if(a==='askMori')return openChat('mori',subject);
  if(a==='reply'||a==='catChat')return openChat('cat');
  if(a==='suggest'){return sendChat('最近在忙什么？')}
  if(a==='related'){return openItem(subject>=0?subject:5)}
- if(a==='star'){let i=subject;S.stars=S.stars.includes(i)?S.stars.filter(j=>j!==i):[...S.stars,i];save();b.textContent=S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐';return}
+ if(a==='star'){let i=subject;S.starDates??={};if(!S.stars.includes(i))S.starDates[i]=Date.now();S.stars=S.stars.includes(i)?S.stars.filter(j=>j!==i):[...S.stars,i];save();b.textContent=S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐';return}
  if(/^(sound|stop|flip|sample|tone|chime)/.test(a)){
   const old=subject;if(panelType==='gift')subject=S.gifts[subject].id;playControl(a);subject=old;return;
  }

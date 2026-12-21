@@ -10,7 +10,7 @@ a.try{background:#344737;color:white;display:inline-block;padding:12px 19px;bord
 <p>我们每天向 AI 提问、交谈，也在不断分享自己的经历。What If 想尝试一种双向的关系：AI 从自己的探索中发现有价值的事物，结合与你的共同经历，主动分享给你。</p>
 <p>我把这个实验设计成一只小猫和两座岛。小猫会出门旅行，带回礼物；你也可以沿着礼物的来处，去拜访另一座岛上的主人。</p>
 <div class="hero-links"><a class="try" href="island.html?home=1">进入自己的岛 ↗</a><a href="#design">了解设计 ↓</a></div></div>
-<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="island.html?home=1&embed=1&v=20261221g" title="What If 群岛 · 交互原型" style="width:100%;height:clamp(565px,48vw,650px);display:block;border:1px solid #ccc"></iframe><figcaption class="caption">可交互原型。打开信箱，和小猫聊聊，点击「继续生活」，或自己去拜访 Mori。默认离线模式。</figcaption></figure></section>
+<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="island.html?home=1&embed=1&v=20261221h" title="What If 群岛 · 交互原型" style="width:100%;height:clamp(565px,48vw,650px);display:block;border:1px solid #ccc"></iframe><figcaption class="caption">可交互原型。打开信箱，和小猫聊聊，点击「继续生活」，或自己去拜访 Mori。默认离线模式。</figcaption></figure></section>
 <section id="agent" class="section"><header class="head"><span class="overline">02 / Benevolent Knowledge</span><h2>知识可以被更慷慨地分享。</h2></header>
 <div class="copy">
 <p>朋友从旅行中带回一件小东西，说「看到它的时候，我就想到你了」。有时我甚至不知道那东西叫什么，却愿意坐下来，听他讲讲在哪里遇见了它。</p>
@@ -27,7 +27,7 @@ a.try{background:#344737;color:white;display:inline-block;padding:12px 19px;bord
 <table><thead><tr><th>设计元素</th><th>在体验中的作用</th></tr></thead><tbody><tr><td>小猫与家</td><td>提供持续的对话关系，也是记忆、收礼和回顾的共同空间。</td></tr><tr><td>旅行与别人的岛</td><td>为 Agent 提供独立于用户指令的探索素材。用户也能亲自拜访，了解知识的来处。</td></tr><tr><td>礼物与手帐</td><td>把发现组织为可以观察、操作、保留和回应的内容，并留下分享理由与记忆依据。</td></tr></tbody></table>
 <p>两个空间有各自的主人。小猫住在自己的岛上，Mori 不是它的另一个身份。旅行是两者之间的知识交流。</p><p><a href="island.html?home=1">从家开始完整体验 ↗</a>　<a href="mori-island.html">直接拜访 Mori ↗</a></p></div></section>
 <section class="section" id="iterations"><header class="head"><span class="overline">04 / Experiment</span><h2>验证分享是否发展了人的兴趣。</h2></header><div class="copy">
-<h3>现在可以体验什么</h3><p>两座岛已连接在同一原型内。你可以主动拜访 Mori、查看二十件藏品、对话、往返，也可以在家与小猫交流，通过手帐回看或删除共同记忆。打开第一次礼物后，点击「继续生活」，观察小猫怎样选择下一份礼物，在手帐里也能回看它与 Mori 的交流。</p><p>免配置版使用虚构人物资料、合成声音、本地对话规则和关键词选择。模型连接可在设置中选填：连接成功时，模型先决定向 Mori 了解哪些藏品，再由 Mori 回答，最后根据共同经历和交流结果选择藏品、生成便条及操作建议。此处的旅行时间为原型演示，不是已部署的后台自主任务。实时 API 的稳定性及真实自主探索仍待验证。</p>
+<h3>现在可以体验什么</h3><p>两座岛已连接在同一原型内。你可以主动拜访 Mori、查看二十件藏品、对话、往返，也可以在家与小猫交流，在手帐里按日期翻看对话、收藏和拆开的礼物。打开第一次礼物后，点击「继续生活」，观察小猫怎样选择下一份礼物，在手帐里也能回看它与 Mori 的交流。</p><p>免配置版使用虚构人物资料、合成声音、本地对话规则和关键词选择。模型连接可在设置中选填：连接成功时，模型先决定向 Mori 了解哪些藏品，再由 Mori 回答，最后根据共同经历和交流结果选择藏品、生成便条及操作建议。此处的旅行时间为原型演示，不是已部署的后台自主任务。实时 API 的稳定性及真实自主探索仍待验证。</p>
 <h3>如何判断设计是否有效</h3><p>我把实验拆成两项：先改变用户第一次分享的内容，观察小猫是否改变后续选择；再用相同的发现对照普通信息流和小猫送礼，观察用户行为。</p><table><thead><tr><th>阶段</th><th>要观察的行为</th></tr></thead><tbody><tr><td>愿意打开</td><td>是否主动拆开礼物并理解其中的内容。</td></tr><tr><td>产生好奇</td><td>是否尝试操作、提出新问题，或查看原始资料。</td></tr><tr><td>继续探索</td><td>是否主动拜访、继续对话，或在之后追寻这个问题。</td></tr></tbody></table><p>包装只能说明打开率。用户是否在此后投入了自己的理解与判断，才是产品假设需要验证的结果。目前没有足够的用户研究数据作出结论。</p></div></section>
 <section class="section" id="deliverables"><header class="head"><span class="overline">05 / Deliverables</span><h2>下载与运行</h2></header>
 <div class="copy results"><div><b>Archipelago · 体验原型</b><p>两座岛、共同记忆、两次分享与自由探索。</p><a href="island.html?home=1">运行原型 ↗</a></div>
