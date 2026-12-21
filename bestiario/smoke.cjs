@@ -1,0 +1,11 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert')
+;(async()=>{let browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
+try{let p=await browser.newPage({viewport:{width:800,height:520}})
+await p.setContent('<style>*{margin:0;border:0}</style><iframe sandbox="allow-scripts" width="800" height="520"></iframe>')
+for(let path of ['engine.js','works.js'])await p.addScriptTag({path})
+let n=await p.evaluate(()=>gallery.length)
+for(let i=0;i<n;i++){let at=Date.now();let doc=await p.evaluate(i=>html(gallery[i]),i)
+await p.evaluate(doc=>{window.ok=false;window.onmessage=e=>window.ok=e.data==='painted';document.querySelector('iframe').srcdoc=doc},doc)
+await p.waitForFunction(()=>window.ok,null,{timeout:5000})
+let before=await p.screenshot();await p.mouse.move(190,160);await p.mouse.down();await p.mouse.move(560,320,{steps:15});await p.waitForTimeout(420);await p.mouse.up();await p.waitForTimeout(150);let after=await p.screenshot({path:'/tmp/art'+i+'.png'});console.log(i,Date.now()-at,after.length);assert(!before.equals(after));fs.writeFileSync('/tmp/work'+i+'.html',doc)}
+}finally{await browser.close()}})()

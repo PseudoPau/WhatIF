@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>Bestiario / proof</title><style>body{background:#eee;font:14px system-ui}iframe{border:0;width:100%;aspect-ratio:800/520;display:block}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}button{padding:9px}</style>
+<button id="batch">检查全部</button><p id="log"></p><section></section>
+<script src="engine.js?v=1"></script><script src="works.js?v=1"></script>
+<script>
+const out=document.querySelector('section')
+let current=new Map()
+window.onmessage=e=>{const a=current.get(e.source);if(a&&e.data==='painted')a()}
+function test(g,i){return new Promise(done=>{let f=document.createElement('iframe'),d=document.createElement('div'),p=document.createElement('p');f.sandbox='allow-scripts';d.append(f,p);out.append(d);let start=performance.now();p.textContent=g.title;let finish=ok=>{p.textContent=g.title+' '+(ok?'OK ':'FAIL ')+Math.round(performance.now()-start)+'ms · '+g.hint;current.delete(f.contentWindow);done()};let timer=setTimeout(()=>finish(false),6000);current.set(f.contentWindow,()=>{clearTimeout(timer);finish(true)});f.srcdoc=html(g)})}
+batch.onclick=async()=>{batch.disabled=true;out.replaceChildren();for(let [i,g] of gallery.entries())await test(g,i);batch.disabled=false}
+batch.click()
+</script>
