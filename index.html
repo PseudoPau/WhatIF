@@ -6,56 +6,31 @@
 .agent-intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:28px}.agent-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.agent-flow article{border-top:1px solid var(--ink);padding:14px 0 10px}.agent-flow h3,.design-principles h3,.rationale-bottom h3,.reflection h3{font:600 19px/1.55 var(--serif);margin:8px 0}.agent-flow p,.design-principles p{font-size:13px}.agent-loop{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 8px;border-bottom:1px solid var(--rule);font-size:13px;margin-top:12px}.agent-loop span{color:var(--muted)}.design-principles{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;border-top:1px solid var(--rule);padding-top:15px}.rationale-bottom{max-width:760px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--rule)}.reflection{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:start}.reflection-main{font-size:17px;line-height:1.95}.reflection-aside{border-left:1px solid var(--rule);padding-left:25px}.reflection-aside h3{margin-top:0}.reflection-aside p{font-size:13px}.prototype-note{margin-top:30px;border-top:1px solid var(--rule);padding-top:15px;max-width:850px}.prototype-note p{font-size:13px;margin:8px 0 12px}.prototype-note a{font-size:12px}.hero h2{line-height:1.45}@media(max-width:850px){.agent-flow{grid-template-columns:repeat(2,1fr)}.agent-intro,.reflection{gap:22px}}@media(max-width:550px){.agent-intro,.reflection,.design-principles{grid-template-columns:1fr;gap:14px}.agent-flow{gap:14px}.agent-loop{justify-content:flex-start;gap:8px;font-size:11px}.reflection-aside{border-left:0;border-top:1px solid var(--rule);padding:15px 0 0}.reflection-main{font-size:15px}.masthead nav{gap:9px}.masthead nav a:nth-child(2){display:none}.agent-flow h3{font-size:17px}}</style><style>
 a.try{background:#344737;color:white;display:inline-block;padding:12px 19px;border-radius:2px;text-decoration:none}a.try:hover{background:#516953}.hero-links{align-items:center}.hero p{max-width:405px}.agent-flow p{font-size:14px;line-height:1.9}.section{scroll-margin-top:12px}.hero-art a{display:block;border:none}.masthead{flex-wrap:wrap}footer{margin-bottom:25px}@media(max-width:600px){.agent-flow{grid-template-columns:1fr}.masthead nav{display:flex;flex-wrap:wrap;gap:12px}.hero-links{gap:15px}}
 </style><style>.copy{margin-left:204px;max-width:745px}.copy p{font-size:16px;line-height:2;margin:0 0 16px}.copy h3{font:600 22px/1.55 var(--serif);margin:48px 0 16px}.copy h3:first-child{margin-top:0}.copy a{text-decoration:underline;text-decoration-color:#a2a599;text-underline-offset:5px}table{width:100%;border-collapse:collapse;text-align:left;margin:24px 0;font:14px/1.8 var(--sans)}td,th{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{border-top:1px solid}td:first-child{min-width:5.5em}.loops{padding:15px 20px;background:#eaece3;line-height:2.4;font-size:14px}.loops b{margin-right:18px}#story{padding-top:30px}.results>div{padding:23px 0;border-top:1px solid var(--rule);font-size:14px}.results b{font:italic 25px Georgia}.results p{margin:8px 0;font-size:15px}@media(max-width:900px){.copy{margin:0}td,th{font-size:13px}.masthead nav{display:flex;gap:12px;flex-wrap:wrap}.copy p{font-size:15px}.loops{padding:12px;font-size:13px}}</style><style>.copy blockquote{margin:26px 0;padding:6px 0 6px 22px;border-left:2px solid #778579;font:500 19px/1.9 var(--serif)}.copy .stage{color:var(--muted);font-size:14px}.copy .stage+h3{margin-top:22px}.copy td:first-child{white-space:nowrap}.hero p{max-width:28em}.hero-art .caption{line-height:1.7}html{scroll-padding-top:24px}</style></head><body><div class="wrap"><header class="masthead"><a class="wordmark" href="#top">What If.</a><nav aria-label="章节"><a href="#agent">出发点</a><a href="#design">设计</a><a href="#iterations">实验</a><a href="#deliverables">资料</a><a href="https://github.com/PseudoPau/WhatIF">GitHub ↗</a></nav></header>
-<main id="top"><section class="hero"><div><div class="kicker">01 / Proposition　·　Benevolent Knowledge</div><h1>What If.</h1><h2>AI 也应该主动分享。</h2>
-<p>我们常把自己的生活讲给 AI 听。如果有一天，它也会因为在别处遇见了什么，忽然想起你呢？</p>
-<p>What If 是一项关于 AI 主动分享的产品设计实验。我把这个 Personal Agent 设计成一只小猫，想看看它能否从自己的见闻里，给你带回一个你从没想过要问的问题。</p>
-<p><strong>先认识小猫，再去看看它遇见的世界。</strong><br>从日常对话到主动分享，再沿着礼物的来处亲自探索。右侧是目前开放的岛屿原型。</p>
-<div class="hero-links"><a class="try" href="mori-island.html">拜访 Mori 的岛 ↗</a><a href="#design">读两次分享的故事 ↓</a></div></div>
-<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="mori-island.html" title="Mori 的岛屿探索原型" style="width:100%;height:clamp(590px,46vw,680px);display:block;border:1px solid #ccc" allow="clipboard-write"></iframe><figcaption class="caption">交互原型 · 自由登岛、观察藏品、与 Mori 交谈。对白为预设；小猫的自主旅行与记忆驱动分享尚待接通。</figcaption></figure></section>
-
+<main id="top"><section class="hero"><div><div class="kicker">01 / Proposition · Benevolent Knowledge</div><h1>What If.</h1><h2>AI 也应该主动分享。</h2>
+<p>我们每天向 AI 提问、交谈，也在不断分享自己的经历。What If 想尝试一种双向的关系：AI 从自己的探索中发现有价值的事物，结合与你的共同经历，主动分享给你。</p>
+<p>我把这个实验设计成一只小猫和两座岛。小猫会出门旅行，带回礼物；你也可以沿着礼物的来处，去拜访另一座岛上的主人。</p>
+<div class="hero-links"><a class="try" href="island.html?home=1">进入自己的岛 ↗</a><a href="#design">了解设计 ↓</a></div></div>
+<figure class="hero-art" id="story" style="padding:0;margin:0;min-width:0"><iframe src="island.html?home=1&embed=1" title="What If 群岛 · 交互原型" style="width:100%;height:clamp(565px,48vw,650px);display:block;border:1px solid #ccc"></iframe><figcaption class="caption">可交互原型。打开信箱，和小猫聊聊，推进到第二天，或自己去拜访 Mori。默认离线模式。</figcaption></figure></section>
 <section id="agent" class="section"><header class="head"><span class="overline">02 / Benevolent Knowledge</span><h2>知识可以被更慷慨地分享。</h2></header>
 <div class="copy">
 <p>朋友从旅行中带回一件小东西，说「看到它的时候，我就想到你了」。有时我甚至不知道那东西叫什么，却愿意坐下来，听他讲讲在哪里遇见了它。</p>
 <p>我希望 AI 也有这样的慷慨。在我还没有问题要问的时候，它愿意先拿出一点自己的见闻，给我一个认识陌生事物的机会。</p>
 <p>推荐系统也能帮人发现陌生内容。我想单独弄清楚的是，同样一件东西，如果由一个熟悉我的伙伴带回来，又能说清为什么想到了我，我会不会更愿意花时间了解它？</p>
 </div></section>
-<section id="design" class="section"><header class="head"><span class="overline">03 / Product Design</span><h2>两次分享之间，小猫记住了什么？</h2></header>
-<div class="copy">
-<p class="stage">设计情境　/　以下用同一个人的两次相遇，说明完整体验。</p>
-<h3>第一次见面，它先讲自己的故事</h3>
-<p>刚认识你的小猫，对你的喜好一无所知。它摊开一张旧明信片，指着上面的一排小窗户。</p>
-<blockquote>「坐船离开的时候，岸上的灯一盏一盏地亮了。我一直数到第七扇窗，船就拐弯了。」</blockquote>
-<p>你也许会说，「我也喜欢从船上看城市。每次去一个新地方，我都会把屋顶连成一条线，画在本子上。」</p>
-<p>这是我为冷启动做的选择。小猫先拿出一件值得看的东西，让人有话可接。你可以聊自己的经历，也可以只看完这张明信片。即使你没有回应，第一次分享依然完整，小猫也没有依据替你写下任何偏好。</p>
-<h3>过了几天，它在另一座岛上想起你</h3>
-<p>你没有交代小猫去找什么。它出门旅行，在 Mori 的工作台上看见一卷打满小孔的纸带。Mori 一直留着它，因为只要挪动一个孔，同一段旋律就会变个样。</p>
-<p>小猫试着把纸带举到窗前。高高低低的孔，恰好和窗外的屋顶排在一起。它想起你画在本子上的那条线。</p>
-<blockquote>「我把 Mori 窗外的房子画在纸带上了。听见中间停了一下吗？那里有条小巷。」</blockquote>
-<p>这一次，包裹里还有一台音乐盒和一卷空纸带。你可以把自己住的街道画进去，听一听，再把曲子寄回去。也可以亲自上岛，去看看 Mori 是怎么做出这些声音的。</p>
-<h3>为什么要让人翻回那次对话？</h3>
-<p>在完整设计里，翻过第二张明信片，就能回到你提起屋顶的那一刻。你可以看见小猫记住了哪句话，也可以告诉它，「我其实喜欢的是坐船时看城市慢慢退远。」下一次，它就有机会换个方向去找。</p>
-<h3>哪些判断交给 AI？</h3>
-<p>旅行让小猫遇见你没提过的东西，Mori 的收藏给了它具体的选择。AI 需要从过去的交流中找到可能的关联，决定这次发现是否值得打扰你，以及用什么方式分享。找不到合适的理由，小猫也可以空手回来。</p>
-<p>在这个例子里，最重要的判断是把你画屋顶的习惯和纸带的发声原理联系起来。于是小猫带回一卷可以改写的纸带，让你自己听见那条线。</p>
-</div></section>
-<section class="section" id="iterations"><header class="head"><span class="overline">04 / Experiment</span><h2>拆开礼物之后，你还想知道什么？</h2></header>
-<div class="copy">
-<h3>原型做到了哪一步</h3>
-<p>目前已制作岛屿探索原型，以及第二次分享的一个礼物案例。你可以<a href="mori-island.html">亲自拜访 Mori 的岛</a>。在城市八音盒案例中，你可以<a href="mori-island.html">亲自拜访 Mori、探索他的收藏</a>，也能在音乐盒上改写纸带、试听和回赠。这里有一个刻意留下的空白。原型已经替小猫写好了「为什么想到你」，因此还无法证明 AI 能独立做出这个判断。</p>
-<p>下一步要接通初次对话、跨会话记忆和自主分享。验收时，换一段初次对话，保持岛上的收藏不变，观察小猫是否会改变选择、给出能追溯到原话的理由，或决定这次不送礼物。</p>
-<h3>怎样判断分享有没有带来新的兴趣？</h3>
-<p>我会用相同的音乐盒内容，对照普通信息流和小猫送礼两种呈现方式，分开观察三件事。</p>
-<table><thead><tr><th>阶段</th><th>要观察的行为</th></tr></thead><tbody>
-<tr><td>愿意打开</td><td>有多少人愿意点开，听完第一段旋律？</td></tr>
-<tr><td>产生好奇</td><td>听到停顿后，会不会主动挪动纸带上的孔，试着弄清声音为什么改变？</td></tr>
-<tr><td>继续探索</td><td>隔几天后，有没有人带着自己画的街道回来，或继续了解机械乐器？</td></tr>
-</tbody></table>
-<p>如果小猫只提高了打开率，我能说的就只有包装吸引了注意。即使有人登岛，也要弄清他想继续了解纸带，还是单纯想逛一逛。这些问题仍待验证。</p>
-<h3>What Else?　如果这个假设成立</h3>
-<p>往小了做，一次主动分享可以发生在日常对话里。往大了做，小猫还可以去拜访其他收藏家，让不同人的知识和故事，沿着一次次旅行传递下去。</p>
-</div></section>
+<section id="design" class="section"><header class="head"><span class="overline">03 / Product Design</span><h2>从两次分享开始。</h2></header>
+<div class="copy"><h3>第一次：先分享，再认识对方</h3>
+<p>刚认识你的小猫并不知道你的兴趣。它先拿出自己的旅行发现：一张渡船上的速写。你可以观察图上的灯光，谈谈自己的经历，也可以不回应。通过这一次具体的交流，小猫获得了第一批有依据的共同记忆。</p>
+<h3>第二次：带着记忆去探索</h3>
+<p>小猫出发拜访 Mori。他住在另一座岛上，有自己的修理铺、档案室、住宅和码头，以及二十件可以观察、操作的藏品。小猫不是去完成你布置的任务，而是从这些见闻中找到可能与你有关的发现。</p>
+<p>小猫决定是否值得分享，再选择物品、组织便条和可操作的礼物。你可以在礼物里看到它参考了哪句原话、发现来自哪里，并纠正或删除记忆。如果没有足够的关联，它可以空手回来。</p>
+<h3>为什么需要小猫、岛屿和礼物？</h3>
+<table><thead><tr><th>设计元素</th><th>在体验中的作用</th></tr></thead><tbody><tr><td>小猫与家</td><td>提供持续的对话关系，也是记忆、收礼和回顾的共同空间。</td></tr><tr><td>旅行与别人的岛</td><td>为 Agent 提供独立于用户指令的探索素材。用户也能亲自拜访，了解知识的来处。</td></tr><tr><td>礼物与手帐</td><td>把发现组织为可以观察、操作、保留和回应的内容，并留下分享理由与记忆依据。</td></tr></tbody></table>
+<p>两个空间有各自的主人。小猫住在自己的岛上，Mori 不是它的另一个身份。旅行是两者之间的知识交流。</p><p><a href="island.html?home=1">从家开始完整体验 ↗</a>　<a href="mori-island.html">直接拜访 Mori ↗</a></p></div></section>
+<section class="section" id="iterations"><header class="head"><span class="overline">04 / Experiment</span><h2>验证分享是否发展了人的兴趣。</h2></header><div class="copy">
+<h3>现在可以体验什么</h3><p>两座岛已连接在同一原型内。你可以主动拜访 Mori、查看二十件藏品、对话、往返，也可以在家与小猫交流，通过手帐回看或删除共同记忆。打开第一次礼物后，推进到第二天，观察小猫怎样选择下一份礼物。</p><p>免配置版使用虚构人物资料、合成声音、本地对话规则和关键词选择。模型连接可在设置中选填：连接成功时，模型根据共同经历选择藏品并生成赠礼便条。此处的旅行时间为原型演示，不是已部署的后台自主任务。实时 API 的稳定性及真实自主探索仍待验证。</p>
+<h3>如何判断设计是否有效</h3><p>我把实验拆成两项：先改变用户第一次分享的内容，观察小猫是否改变后续选择；再用相同的发现对照普通信息流和小猫送礼，观察用户行为。</p><table><thead><tr><th>阶段</th><th>要观察的行为</th></tr></thead><tbody><tr><td>愿意打开</td><td>是否主动拆开礼物并理解其中的内容。</td></tr><tr><td>产生好奇</td><td>是否尝试操作、提出新问题，或查看原始资料。</td></tr><tr><td>继续探索</td><td>是否主动拜访、继续对话，或在之后追寻这个问题。</td></tr></tbody></table><p>包装只能说明打开率。用户是否在此后投入了自己的理解与判断，才是产品假设需要验证的结果。目前没有足够的用户研究数据作出结论。</p></div></section>
 <section class="section" id="deliverables"><header class="head"><span class="overline">05 / Deliverables</span><h2>下载与运行</h2></header>
-<div class="copy results">
+<div class="copy results"><div><b>Archipelago · 体验原型</b><p>两座岛、共同记忆、两次分享与自由探索。</p><a href="island.html?home=1">运行原型 ↗</a></div>
 <div><b>Curation Skill</b><p>给定候选资料，筛选一件值得分享的发现。文件内含输入约束和 JSON 输出规则，需配合提供候选资料的工具使用。</p><a download="SKILL.md" href="SKILL.md">下载 SKILL.md ↓</a>　<a href="https://github.com/PseudoPau/WhatIF/blob/prototype/life-loop/prototype/discovery/editorial/EVAL.md">内容评价 ↗</a></div>
 <div><b>Discovery</b><p>本地运行单卡阅读、研究记录和反馈。使用 Node.js 20+ 在 prototype/discovery 目录运行 <code>node server.mjs</code>。默认使用样本，实时检索与模型需另行配置。</p><a href="https://github.com/PseudoPau/WhatIF/archive/refs/heads/prototype/life-loop.zip">下载源码包 ↓</a>　<a href="https://github.com/PseudoPau/WhatIF/blob/prototype/life-loop/prototype/discovery/README.md">运行说明 ↗</a></div>
 <div><b>Research Notes</b><p>查看策展参考案例和反例。</p><a href="https://github.com/PseudoPau/WhatIF/blob/prototype/life-loop/prototype/discovery/editorial/REFERENCE.md">编辑参考库 ↗</a></div></div></section></main><footer>WHAT IF.　/　Benevolent Knowledge <a href="#top">回到顶部 ↑</a></footer></div></body></html>
