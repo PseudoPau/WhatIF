@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>What If. · 馈赠</title><link rel="stylesheet" href="loop.css?v=1"></head>
+<body>
+<header><a class="wordmark" href="../">What If.</a><nav><button id="history">来信与回应</button><button id="settings">设置</button></nav></header>
+<main>
+<section id="setup">
+<div class="eyebrow">What If / Bestiario</div>
+<h1>从你的一句话出发。</h1>
+<p>分享最近的一点想法。之后的发现与创作，交给 What If。</p>
+<form id="onboard">
+<label for="context">最近在想什么？</label>
+<textarea id="context" maxlength="1200" placeholder="不需要提出创作要求。例如：我最近在想，同行的人为什么有时需要等待彼此。"></textarea>
+<label for="key">DeepSeek API Key <span>只在当前页面内存使用</span></label>
+<input id="key" type="password" autocomplete="off" placeholder="sk-…">
+<p class="quiet">开启后，本页会主动寻找材料并创作。每份最多两次 DeepSeek 请求，费用由你的账户承担。上下文和回应只在生成时发送给 DeepSeek；公开检索主题发给维基百科。作品、回应与历史保存在本机。关闭页面不会后台运行。</p>
+<div class="actions"><button class="primary" type="submit">开启真实馈赠</button><button type="button" id="demo">体验预制流程</button></div>
+<p role="status" id="setup-status"></p>
+</form>
+</section>
+<section id="journey" hidden>
+<div class="topline"><span id="mode-label"></span><button id="pause">暂停馈赠</button></div>
+<section id="waiting" aria-live="polite"><div class="mark" aria-hidden="true">✳</div><h2 id="waiting-title">它出发了。</h2><p id="phase"></p><button id="retry" hidden>重新尝试</button><button id="cancel" hidden>取消本次</button></section>
+<section id="gift" hidden>
+<div id="letterhead"><span id="edition"></span><span id="newmark" hidden>新馈赠</span></div>
+<div class="work" id="screen"></div>
+<div class="giftcaption"><div><h2 id="title"></h2><p id="hint"></p></div><button id="restart" aria-label="重玩作品">重玩</button></div>
+<p id="idea"></p>
+<div id="current-response" hidden></div>
+<form id="reply"><label for="answer">体验之后，有什么想说的？</label><textarea id="answer" rows="3" maxlength="800" placeholder="感受、发现、疑惑，或不喜欢的地方……"></textarea><div class="actions"><button class="primary" id="send">留下回应</button><button type="button" id="pass">暂时放下</button></div></form>
+<p class="quiet" id="receipt" hidden></p>
+<div class="secondary"><button id="download">下载作品</button><details><summary>这份礼物的来历</summary><div id="evidence"></div></details></div>
+</section>
+</section>
+</main>
+<dialog id="dialog"><div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogbody"></div></dialog>
+<script src="cards.js?v=3"></script><script src="works.js?v=6"></script><script src="loop-engine.js?v=1"></script><script src="loop.js?v=1"></script>
+</body></html>
