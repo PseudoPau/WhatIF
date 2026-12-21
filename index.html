@@ -7,6 +7,7 @@
 <style>
 *{box-sizing:border-box}body{background:#f8f7f1;color:#20342e;width:min(90%,1140px);margin:auto;font:17px/1.85 system-ui,"PingFang SC",sans-serif}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}a:hover,button:hover{color:#ae4225}header,nav,footer,figcaption{display:flex;align-items:center;justify-content:space-between;gap:1.4em}header,footer{padding:20px 0;font-size:14px}header{border-bottom:1px solid #bfc5ba}header a,footer a{text-decoration:none}.mark,h1,em{font-family:Georgia,serif;font-style:italic}.mark{font-size:26px;font-weight:bold;letter-spacing:-.055em}section,.hero{display:grid;grid-template-columns:38% 56%;justify-content:space-between;padding:clamp(42px,5.4vw,80px) 0;border-bottom:1px solid #bfc5ba;scroll-margin-top:8px}.hero{align-items:center;padding:clamp(64px,9vw,130px) 0;border-color:#20342e}h1,h2,h3,p,figure,dl,dd{margin:0}h1{font-weight:normal;font-size:clamp(65px,8.6vw,111px);line-height:1;letter-spacing:-.075em;white-space:nowrap}h1 span,small,.num{color:#a33e20}h2{font-size:clamp(23px,2.15vw,30px);font-weight:550;line-height:1.45;letter-spacing:-.025em;text-wrap:balance}.hero h2{font-size:clamp(25px,2.55vw,34px)}em{display:block;font-size:21px;line-height:1.3;color:#667369;max-width:32ch;margin-top:12px}small,.num{display:block;font:13px/1.6 ui-monospace,monospace;letter-spacing:.07em;margin-bottom:12px}.hero p{max-width:34em;margin:14px 0 24px}.cta{display:inline-block;background:#20342e;color:white;text-decoration:none;padding:9px 21px;font-size:15px;border-radius:2px}.cta:hover{background:#963f24;color:white}p+p,dl+p,figure+p{margin-top:16px}dl{margin:16px 0}dl>div{display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid #d8d9cf;padding:13px 0}dt{font-weight:600}dd{color:#495950}dt span{display:block;font:italic 16px Georgia;color:#69756b}h3{font-size:17px;margin:26px 0 6px}figure{margin:22px 0}iframe{display:block;width:100%;border:0;aspect-ratio:800/520;background:#f6efdb}figcaption,footer{color:#526459;font-size:14px}figcaption{margin-top:8px}button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;padding:5px}.links a{display:flex;justify-content:space-between;border-top:1px solid #cfd4c9;padding:12px 0;text-decoration:none}.links{margin-top:26px}footer{padding-bottom:52px}
 @media(max-width:800px){body{font-size:16px}section,.hero{grid-template-columns:1fr;gap:24px}.hero{padding:52px 0}h1{font-size:clamp(70px,17vw,108px)}em{font-size:18px;max-width:100%}header,nav{gap:14px}header{padding:12px 0;font-size:13px}.mark{font-size:23px}dl>div{grid-template-columns:27% 1fr}dt span{font-size:14px}figcaption{gap:8px}section small{margin-bottom:8px}}
+.reflection{border-top:1px solid #d8d9cf;padding:16px 0}.reflection summary{cursor:pointer;font-weight:600;line-height:1.5}.reflection summary+p{margin-top:16px}.reflection p:last-child{margin-bottom:8px}
 </style></head>
 <body id="top"><header><a class="mark" href="#top">What If.</a><nav><a href="#gift">设计说明</a><a href="#bestiario">体验原型</a><a href="#review">复盘</a></nav></header>
 <main>
@@ -35,11 +36,29 @@
 <p>在实时模式下，用户自由填写回应。选“改一版”会把原作代码交给模型修改。选“按回应找下一份”会保留原话和偶然卡，带着上件作品的说明和这次回应重新检索。</p>
 <p>两次作品和回应保存在本机历史。再次打开第一份，可以换一种回应，比较两条路径。当前由用户触发下一次馈赠，尚未实现后台主动送达。</p></div></section>
 <section id="review"><div><small>05 / 决策与验证</small><h2>如何判断馈赠是否成立？</h2><em lang="en">What if we evaluated AI by what people gain from it?</em></div>
-<div><p>作品能运行，只证明了程序可以执行。这个实验还需要回答四个设计问题。</p>
-<h3>个人记忆能提高相关性吗？</h3><p>同一项发现对不同的人可能有不同用处。保留用户原话，可以让收礼人核对 AI 的判断。验证时固定发现与偶然卡，只换个人上下文，再请双方判断哪件作品更贴近自己的问题。</p>
-<h3>随机性会带来新的理解吗？</h3><p>跨领域的材料可能改变看问题的方式，也可能只改变配色。因此偶然卡可以单独替换。检验时保留同一项发现和原话，比较替换前后，用户能否指出一种先前没想到的做法。</p>
-<h3>交互能帮助理解知识吗？</h3><p>一次实时生成把三项材料画成了难以区分的斑点。为此，预制对照《水纹纸》让形状、底纹和运动时间可以分别观察。下一步是隐藏卡片解释，观察用户能否通过操作说出三者的关系。</p>
-<h3>回应能改变下一次馈赠吗？</h3><p>点击和收藏难以说明用户想保留什么。因此第二次检索直接使用回应。用同一件首礼分别提出相反的要求，检查来源、操作和结果能否对应两种意图。</p>
-<h3>验证边界</h3><p>预制分支用于展示设计意图。实时生成需要逐件检查。是否发展出新的兴趣，还要看用户之后是否主动查阅来源、继续提问，或把方法用于自己的创作。目前没有长期用户研究结论。</p>
+<div><details class="reflection"><summary>5.1 AI 产品的机会不只在于更好地回答问题</summary>
+<p>生成式 AI 降低了个体化内容的生产成本，使个体化从内容分发延伸至内容生产。除了从已有内容中为用户寻找合适的内容，AI 还可以结合用户的经历、兴趣与知识，重新组织材料，创造与其个人语境相关的内容与体验。</p>
+<p>What If 以认知启发为核心价值，以馈赠为体验形式。个体化创造的必要性，在于它能否以合理的成本，<strong>将知识发现转化为个体化创造，使个体化从内容匹配延伸至内容生产，</strong>为用户带来内容推荐难以提供的认知增量。</p>
+<p>为验证这一价值，我们设计已有内容推荐、个体化知识重组、原创互动作品三组对照实验，以用户产生的新知识、新联想与后续行动衡量收益，以生产成本与注意力消耗衡量代价。</p>
+</details>
+<details class="reflection"><summary>5.2 自主性的价值在于决策权转移后的净收益</summary>
+<p>AI 的产品价值并不取决于无人干预时的自动执行能力，而取决于它能否以更低的成本创造更大的用户价值。自主性也应遵循这一评价标准：将决策权交给 AI，是否比预设规则带来更大的净收益？</p>
+<p>因此，What If 关注的不是 AI 能够自主完成多少次探索与创造，而是将探索方向、材料选择、创造方式与馈赠时机的决策权交给 AI，能否带来更好的用户体验。</p>
+<p>那么，哪些决策值得交给 AI？我们以规则驱动的工作流为基线，逐项转移决策权，在相同模型、上下文与资源预算下，比较认知启发、执行成本与结果可靠性的变化。</p>
+<p><strong>现阶段，What If 采用局部自主，将开放性的探索与创造决策交给 AI，将预算、质量底线与触达边界保留在产品规则中。</strong></p>
+</details>
+<details class="reflection"><summary>5.3 用户价值的持续性与实现方式的可替换性</summary>
+<p>Create 的失败经验让我意识到，不能仅仅因为当前模型存在能力缺口，就将其视为产品的研发机会。相比利用模型能力演进的时间差搭建脚手架，更值得思考的是：当模型具备了这些能力之后，我们今天的研发成果是否依然能够创造价值？</p>
+<p>首先，在设计产品的时候，我试图区分用户价值、创造机制与实现方式。用户价值是产品追求的目标，后两者实际上是都有概率被替换掉的内容。</p>
+<p>在 What If 中，我们关注于 Bestiario 这种源于前 AI 时代的创造方法，验证知识发现、个人记忆与随机性的结合能否借助 AI 产生更大的认知启发价值。采用结构化工作流三组对照实验，分别验证创造方法与工作流的增量价值，并通过不同能力水平的模型检验其必要性。</p>
+<p><strong>现阶段，Bestiario 以 Skill 与轻量工作流实现。避免ai进步后造成更大的工程损失。</strong></p>
+</details>
+<details class="reflection"><summary>5.4 长期关系的价值在于积累，而非重复</summary>
+<p>如果说前面讨论的是 AI 如何创造单次体验的价值，那么接下来需要讨论的是：人与 AI 的持续互动，能否使每一次体验的价值建立在此前的互动之上？</p>
+<p>在 What If 中，试图将 Memory 从理解用户偏好的依据上升为后续创造的材料。用户的每一次分享与回应，都有可能为下一次创造提供新的素材与方向。</p>
+<p>那么，记忆的价值就不仅在于让 AI 越来越了解用户，还在于使此前的互动成为未来创造的资源。</p>
+<p>我认为，如果「对话—分享—创造—对话—再创造」的循环能够持续产生新的认知增量，那么人与 AI 的每一次互动都可能成为下一次创造的起点，从而形成一台「灵感永动机」。</p>
+<p><strong>这也是我认为 What If 作为 Agent 的独立价值所在。</strong></p>
+</details>
 <div class="links"><a href="bestiario/about.html">作品与测试记录 <span>↗</span></a><a href="gift-skill.md" download="SKILL.md">What If Skill · 下载 <span>↓</span></a><a href="path-study.html">Skill 配套实验 · 画一条路 <span>↗</span></a><a href="mori-island.html">Mori’s Island · 岛屿原型 <span>↗</span></a><a href="https://github.com/PseudoPau/WhatIF/tree/gh-pages">GitHub <span>↗</span></a></div></div></section>
 </main><footer>What If.　2026<a href="#top">回到顶部 ↑</a></footer></body></html>
