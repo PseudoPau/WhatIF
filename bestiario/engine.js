@@ -16,7 +16,7 @@ function run(score){
  `)
  let w=new Worker(url),last=Date.now(),ready=false
  function stop(){w.terminate();msg.textContent='作品未响应，请关闭后重试';clearInterval(check)}
- let check=setInterval(()=>{if(Date.now()-last>4000)stop()},900)
+  document.addEventListener("visibilitychange",()=>{last=Date.now()});let check=setInterval(()=>{if(!document.hidden&&Date.now()-last>4000)stop()},900)
  w.onerror=stop;w.onmessage=e=>{if(e.data==='ok'){last=Date.now();if(!ready){ready=true;parent.postMessage('painted','*')}}}
  const canvas=c.transferControlToOffscreen();w.postMessage({canvas},[canvas])
  let down=false

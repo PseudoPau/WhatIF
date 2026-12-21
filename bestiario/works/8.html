@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';worker-src blob:;connect-src 'none';base-uri 'none';form-action 'none'"><title>引力井</title><style>*{margin:0}body{background:#111820;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,153.846vh);touch-action:none;cursor:crosshair}output{position:absolute;top:5%;color:white}</style><canvas width=800 height=520></canvas><output></output><script>(function run(score){
+ const c=document.querySelector('canvas'),msg=document.querySelector('output')
+ const blob=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const api=String.raw`
+ let x,t=0,P={x:400,y:260,down:false},seed=1234
+ const R=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,
+ bg=k=>{x.fillStyle=k;x.fillRect(0,0,800,520)},
+ dot=(a,b,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.fill()},
+ line=(a,b,u,v,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(u,v);x.stroke()},
+ ring=(a,b,r,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.stroke()}
+ `
+ const url=blob(api+'\n'+score+'\n'+`
+ onmessage=e=>{if(e.data.canvas){x=e.data.canvas.getContext('2d');init();setInterval(()=>{x.save();draw();x.restore();t++;if(t%12===1)postMessage('ok')},33)}
+ else{P=e.data;input(P.kind)}}
+ `)
+ let w=new Worker(url),last=Date.now(),ready=false
+ function stop(){w.terminate();msg.textContent='作品未响应，请关闭后重试';clearInterval(check)}
+  document.addEventListener("visibilitychange",()=>{last=Date.now()});let check=setInterval(()=>{if(!document.hidden&&Date.now()-last>4000)stop()},900)
+ w.onerror=stop;w.onmessage=e=>{if(e.data==='ok'){last=Date.now();if(!ready){ready=true;parent.postMessage('painted','*')}}}
+ const canvas=c.transferControlToOffscreen();w.postMessage({canvas},[canvas])
+ let down=false
+ for(let kind of ['down','move','up','cancel'])c.addEventListener('pointer'+kind,e=>{
+ if(kind==='down'){c.setPointerCapture(e.pointerId);down=true}else if(kind!=='move')down=false
+ let r=c.getBoundingClientRect();w.postMessage({kind:kind==='cancel'?'up':kind,x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*520/r.height,down})})
+})("\nlet a=null,paths=[[400,113,3,0]]\nfunction init(){bg('#111126');x.save();x.translate(400,260);x.rotate(-.35);x.scale(1,.53);for(let i=0;i\u003c7200;i++){let r=130+R()*191,u=R()*tau;if(r>212&&r\u003c239)continue;dot(r*Math.cos(u),r*Math.sin(u),R()*1.6,'#ebc4ff66')}x.restore();dot(400,260,64,'#030514');ring(400,260,67,'#ffc680',3)}\nfunction input(k){if(k==='down')a=[P.x,P.y];if(k==='up'&&a){paths.push([...a,(a[0]-P.x)*.011,(a[1]-P.y)*.011]);a=null}}\nfunction draw(){if(a){line(...a,P.x,P.y,'#bba5ec55');ring(...a,Math.min(55,Math.hypot(P.x-a[0],P.y-a[1])*.16),'#ffd88a')}\n for(let p of paths){for(let j=0;j\u003c3;j++){\n let u=400-p[0],v=260-p[1],d=Math.hypot(u,v);if(d\u003c66||d>1100){p[4]=1;break}\n p[2]+=u*1400/d**3;p[3]+=v*1400/d**3;line(p[0],p[1],p[0]+=p[2],p[1]+=p[3],'#faba81',3);dot(p[0],p[1],1,'#fff6d0')}}\n paths=paths.filter(p=>!p[4]).slice(-40)}\n")</script>

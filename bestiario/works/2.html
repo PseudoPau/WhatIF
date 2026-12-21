@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';worker-src blob:;connect-src 'none';base-uri 'none';form-action 'none'"><title>林隙</title><style>*{margin:0}body{background:#111820;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,153.846vh);touch-action:none;cursor:crosshair}output{position:absolute;top:5%;color:white}</style><canvas width=800 height=520></canvas><output></output><script>(function run(score){
+ const c=document.querySelector('canvas'),msg=document.querySelector('output')
+ const blob=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const api=String.raw`
+ let x,t=0,P={x:400,y:260,down:false},seed=1234
+ const R=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,
+ bg=k=>{x.fillStyle=k;x.fillRect(0,0,800,520)},
+ dot=(a,b,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.fill()},
+ line=(a,b,u,v,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(u,v);x.stroke()},
+ ring=(a,b,r,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.stroke()}
+ `
+ const url=blob(api+'\n'+score+'\n'+`
+ onmessage=e=>{if(e.data.canvas){x=e.data.canvas.getContext('2d');init();setInterval(()=>{x.save();draw();x.restore();t++;if(t%12===1)postMessage('ok')},33)}
+ else{P=e.data;input(P.kind)}}
+ `)
+ let w=new Worker(url),last=Date.now(),ready=false
+ function stop(){w.terminate();msg.textContent='作品未响应，请关闭后重试';clearInterval(check)}
+  document.addEventListener("visibilitychange",()=>{last=Date.now()});let check=setInterval(()=>{if(!document.hidden&&Date.now()-last>4000)stop()},900)
+ w.onerror=stop;w.onmessage=e=>{if(e.data==='ok'){last=Date.now();if(!ready){ready=true;parent.postMessage('painted','*')}}}
+ const canvas=c.transferControlToOffscreen();w.postMessage({canvas},[canvas])
+ let down=false
+ for(let kind of ['down','move','up','cancel'])c.addEventListener('pointer'+kind,e=>{
+ if(kind==='down'){c.setPointerCapture(e.pointerId);down=true}else if(kind!=='move')down=false
+ let r=c.getBoundingClientRect();w.postMessage({kind:kind==='cancel'?'up':kind,x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*520/r.height,down})})
+})("\nlet birds=[],trees=[]\nfunction init(){for(let i=0;i\u003c260;i++)birds.push([R()*800,R()*460,1+R(),R()-.5]);for(let i=0;i\u003c130;i++)trees.push([R()*820,R()*190+40,R()*80])}\nfunction input(){}\nfunction draw(){bg('#edcf91');dot(543,174,84,'#e85c38')\n for(let [a,b,r] of trees){line(a,520,a,500-b,'#42564a',3);dot(a,530-b,r,'#48695435');dot(a,550-b/2,r*.85,'#14352f88')}\n for(let a of birds){let u=a[0]-P.x,v=a[1]-P.y,d=Math.hypot(u,v)+1\n for(let b of birds){let dx=b[0]-a[0],dy=b[1]-a[1],h=dx*dx+dy*dy;if(h\u003c1700&&h>0){let f=h\u003c90?-.018:.00035;a[2]+=dx*f+(b[2]-a[2])*.008;a[3]+=dy*f+(b[3]-a[3])*.008}}\n if(d\u003c125){a[2]+=u/d*.45;a[3]+=v/d*.45}\n a[2]+=.012;a[3]+=(207-a[1])*.00035;let speed=Math.max(1,Math.hypot(a[2],a[3])/2.8);a[2]/=speed;a[3]/=speed;a[0]=(a[0]+a[2]+800)%800;a[1]+=a[3]\n let wing=Math.sin(t*.45+a[0]) *4;for(let s of [-1,1])line(a[0],a[1],a[0]-a[2]*2+s*wing,a[1]-a[3]*2+s*4,'#172e2b',1.6)}\n ring(P.x,P.y,28,'#fffce999')\n}")</script>

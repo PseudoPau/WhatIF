@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';worker-src blob:;connect-src 'none';base-uri 'none';form-action 'none'"><title>纸下的海</title><style>*{margin:0}body{background:#111820;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,153.846vh);touch-action:none;cursor:crosshair}output{position:absolute;top:5%;color:white}</style><canvas width=800 height=520></canvas><output></output><script>(function run(score){
+ const c=document.querySelector('canvas'),msg=document.querySelector('output')
+ const blob=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const api=String.raw`
+ let x,t=0,P={x:400,y:260,down:false},seed=1234
+ const R=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,
+ bg=k=>{x.fillStyle=k;x.fillRect(0,0,800,520)},
+ dot=(a,b,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.fill()},
+ line=(a,b,u,v,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(u,v);x.stroke()},
+ ring=(a,b,r,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.stroke()}
+ `
+ const url=blob(api+'\n'+score+'\n'+`
+ onmessage=e=>{if(e.data.canvas){x=e.data.canvas.getContext('2d');init();setInterval(()=>{x.save();draw();x.restore();t++;if(t%12===1)postMessage('ok')},33)}
+ else{P=e.data;input(P.kind)}}
+ `)
+ let w=new Worker(url),last=Date.now(),ready=false
+ function stop(){w.terminate();msg.textContent='作品未响应，请关闭后重试';clearInterval(check)}
+  document.addEventListener("visibilitychange",()=>{last=Date.now()});let check=setInterval(()=>{if(!document.hidden&&Date.now()-last>4000)stop()},900)
+ w.onerror=stop;w.onmessage=e=>{if(e.data==='ok'){last=Date.now();if(!ready){ready=true;parent.postMessage('painted','*')}}}
+ const canvas=c.transferControlToOffscreen();w.postMessage({canvas},[canvas])
+ let down=false
+ for(let kind of ['down','move','up','cancel'])c.addEventListener('pointer'+kind,e=>{
+ if(kind==='down'){c.setPointerCapture(e.pointerId);down=true}else if(kind!=='move')down=false
+ let r=c.getBoundingClientRect();w.postMessage({kind:kind==='cancel'?'up':kind,x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*520/r.height,down})})
+})("\nlet old\nfunction init(){bg('#132538');for(let i=0;i\u003c19000;i++)dot(R()*800,R()*520,R()*1.1,'#e8d8b72a');for(let i=0;i\u003c160;i++){let y=i*4;for(let j=0;j\u003c800;j+=3){let a=y+34*Math.sin(j*.012+y*.017);line(j,a,j+3,a+Math.cos(j*.012+y*.017),'#abc9bd55',.7)}}scratch(400,260)}\nfunction scratch(a,b){for(let i=0;i\u003c850;i++){let u=a+R()*68-34,v=b+R()*68-34;if(Math.hypot(a-u,b-v)>32)continue;let z=Math.sin(u*.028+Math.sin(v*.04)*2+Math.sin(u*.01+v*.022)*3);dot(u,v,1+R()*2,z>.86?'#c5653e':z>.5?'#d89b53':z>-.2?'#e6d8b8':'#faf2d9')}}\nfunction input(k){if(P.down){if(old){let n=Math.min(50,Math.ceil(Math.hypot(old.x-P.x,old.y-P.y)/12));for(let j=0;j\u003cn;j++)scratch(P.x+(old.x-P.x)*j/n,P.y+(old.y-P.y)*j/n)}scratch(P.x,P.y);old=P}else old=null}\nfunction draw(){}\n")</script>

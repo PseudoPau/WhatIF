@@ -1,1 +1,17 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bestiario · 实验记录</title><link rel="stylesheet" href="style.css"><body style="max-width:740px"><header><a href="./">Bestiario</a><a href="test.html">十组运行测试</a></header><h2>为什么把创作拆成三张卡？</h2><p>上一版的来信叫人拖动一块半透膜，实际却只能点亮光点。模型可以改写说明，却没有权力改变交互。这次让它写出输入和画面的关系，作品可以离开网站独立运行。</p><p>概念决定变化的规律，场景决定变化发生在哪里，交互决定人能改变什么。试着只换一张卡，看原来的作品还能不能成立。</p><p>十件预制作品由开发阶段逐件编写。在线生成需要自己的 DeepSeek 密钥。先在沙箱试跑首帧，再交给你体验。</p><p><a href="https://github.com/PseudoPau/WhatIF/tree/gh-pages/bestiario">源代码与测试记录</a></p></body>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bestiario · 实验记录</title><link rel="stylesheet" href="style.css"><body style="max-width:740px"><header><a href="./">Bestiario</a><a href="test.html">十组运行测试</a></header><h2>为什么把创作拆成三张卡？</h2><p>上一版的来信叫人拖动一块半透膜，实际却只能点亮光点。模型可以改写说明，却没有权力改变交互。这次让它写出输入和画面的关系，作品可以离开网站独立运行。</p><p>概念决定变化的规律，场景决定变化发生在哪里，交互决定人能改变什么。试着只换一张卡，看原来的作品还能不能成立。</p><p>十件预制作品由开发阶段逐件编写。在线生成需要自己的 DeepSeek 密钥。先在沙箱试跑首帧，再交给你体验。</p><p><a href="https://github.com/PseudoPau/WhatIF/tree/gh-pages/bestiario">源代码与测试记录</a></p>
+<style>body{line-height:1.7}article{padding:16px 0;border-top:1px solid #aaa}article a{text-decoration:underline}article small{display:block}p{margin:1em 0}</style>
+<h2>十次试作</h2>
+<p>先用随机种子 2121 在每类材料中抽满八张，再各补两张。<a href="cases.json">组合</a>在开发前固定。以下是 Codex 逐件编写和调整的预制样本。十件均在桌面 Chrome 启动并操作过。点击标题可独立打开。</p>
+<p>每项依次记录首次收到画面信号的时间，以及模拟操作后画面改变的面积比例。后者用同种子分别运行 49 帧，对比有无输入的画面，RGB 差值总和超过 24 计入。比例只表明输入改变了画面。</p>
+<section></section>
+<h2>这次验证了什么？</h2>
+<p>《冬印》和《霜径》都用了雪晶。前者让人决定构图，后者让人通过手速控制生长。保留同一张卡，操作仍然能产生不同的结果。《纸下的海》和《掩星》最初都停在刮开图层这一步。给切口加上公转以后，两者才有了差别。</p>
+<p>十件作品都经过逐件设计。每件在运行时调用模型 0 次。实时接口通过了十组模拟请求与六项异常测试，缺少密钥，真实生成耗时、费用、成功率和人工修订次数仍待测。首帧检查也无法判断作品是否有趣。</p>
+<p>接入 Mori 前，需要用这十组材料盲测生成结果。只有当作品与用户表达过的兴趣有关、操作符合说明、能说明材料来源时，才考虑主动送出。</p>
+<script src="cards.js"></script><script src="works.js"></script><script>
+const cases=[[2, 0, 4], [0, 1, 6], [7, 5, 2], [3, 7, 7], [6, 2, 1], [1, 4, 0], [4, 3, 5], [5, 6, 3], [1, 7, 1], [6, 6, 2]]
+gallery.forEach((g,i)=>{g.ids=cases[i];g.id='p'+i})
+const material=ids=>ids.map((v,i)=>cards[v+8*i][0]).join(' × ')
+const notes=['水波相遇处清晰。已限制波纹计算范围，低配设备仍需观察。','鸟群绕开指尖，密集时很难看清单只鸟。','纸面和底色对比强，海的作用偏装饰。','落印能看到对称，反复叠印容易混色。','拖动会放大干涉纹，视觉变化最强，细线容易闪烁。','分流清楚，连续播种后河道拥挤。','扫过后的明暗节奏清楚，楼体轮廓固定。','初版轨迹过淡，调整初速度与亮度，差异从 0.30% 增至 1.79%。','快慢笔触可辨，晶体分叉稍密。','切口随半径差速漂移，松手后仍可观察。']
+document.querySelector('section').innerHTML=gallery.map((g,i)=>'<article><a href="works/'+(i+1)+'.html">'+g.title+' ↗</a>　'+material(g.ids)+'<small>'+[126,74,185,91,129,105,60,107,83,116][i]+' ms · '+[9.35,2.41,5.53,1.28,51.71,11.21,6.47,1.79,4.08,2.42][i]+'%</small>'+g.hint+' '+notes[i]+'</article>').join('')
+</script></body>

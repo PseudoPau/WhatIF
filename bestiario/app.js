@@ -32,7 +32,7 @@ $('star').onclick=()=>{
  try{localStorage.setItem('bestiario01',JSON.stringify(next));saved=next;$('star').textContent=saved.some(g=>g.id===current.id)?'已收藏 ✓':'收藏作品'}catch{$('notice').textContent='浏览器无法保存，请下载 HTML。'}}
 $('library').onclick=()=>{modal('本机收藏',saved.map((g,i)=>'<button data-n="'+i+'">'+E(g.title)+'<small>'+material(g.ids)+'</small></button>').join('')||'<p>还没有收藏作品。</p>');$('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();select(saved[b.dataset.n])})}
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html(current)],{type:'text/html'}));a.download=current.title+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-$('share').onclick=async()=>{let url=location.href;try{await navigator.clipboard.writeText(url);$('notice').textContent='已复制这件作品的链接。'}catch{modal('作品链接','<input readonly value="'+E(url)+'">');$('content').firstChild.select()}}
+$('share').onclick=async()=>{let url=location.origin+location.pathname+'#play-'+current.id.slice(1);try{await navigator.clipboard.writeText(url);$('notice').textContent='已复制这件作品的链接。'}catch{modal('作品链接','<input readonly value="'+E(url)+'">');$('content').firstChild.select()}}
 function stamp(c,i){
  let x=c.getContext('2d');c.width=c.height=220;x.translate(110,110);x.lineWidth=1.7;x.strokeStyle=['#243f42','#2d533a','#ad3d1d'][Math.floor(i/8)]
  for(let j=0;j<35;j++){x.save();let a=j/35*6.283;x.rotate(a*(1+i%3));x.translate(25+15*Math.cos(a*(3+i%6)),0);x.rotate(a*(i%4+1)/3);x.beginPath();if(i%3===0)x.rect(-16,-10,38,20+j*.85);else x.ellipse(0,0,18+i%7*5,8+j*.5,0,0,7);x.stroke();x.restore()}
@@ -43,9 +43,9 @@ const exact=()=>gallery.find(g=>g.ids.join()==ids.join())
 function reels(animate=false){
  $('slots').innerHTML=ids.map((v,i)=>'<div class="reel"><button class="ticket '+(animate&&!locks[i]?'spin':'')+'"><small>'+kinds[i]+' ↗</small><canvas></canvas><strong>'+cards[v+8*i][0]+'</strong></button><button aria-pressed="'+locks[i]+'" aria-label="'+kinds[i]+'锁定">'+(locks[i]?'● 已锁定':'○ 锁定')+'</button></div>').join('')
  Array.from($('slots').children).forEach((r,i)=>{stamp(r.querySelector('canvas'),ids[i]+8*i);r.firstChild.onclick=()=>pick(i);r.lastChild.onclick=()=>{locks[i]=!locks[i];reels()}})
- $('make').textContent=key?'实时生成':exact()?(baseWork?'本地变奏':'打开预制作品'):'配置 API'
+ $('make').textContent=key?'实时生成':exact()?(baseWork?.preset&&baseWork.ids.join()===ids.join()?'本地变奏':'打开预制作品'):'配置 API'
  $('wish').hidden=!key;$('roll').disabled=locks.every(Boolean)
- $('status').textContent=key?'DeepSeek · 生成会消耗 API 额度':exact()?(baseWork?'本地变奏会改变画面朝向。自由修改需 API。':'免 API · 从十组预制作品中抽取'):'此组合没有预制作品。可连接 API，或改选预制组合。'
+ $('status').textContent=key?'DeepSeek · 生成会消耗 API 额度':exact()?(baseWork?.preset&&baseWork.ids.join()===ids.join()?'本地变奏会改变画面朝向。自由修改需 API。':'免 API · 从十组预制作品中抽取'):'此组合没有预制作品。可连接 API，或改选预制组合。'
 }
 function pick(i){
  let id=ids[i]+i*8;modal(kinds[i],reference(id)+'<hr><small>'+(locks[i]?'已锁定，解锁后可替换':'替换这张卡')+'</small>'+cards.slice(i*8,i*8+8).map(([name,,rule],j)=>'<button '+(locks[i]?'disabled':'')+'>'+name+(j===ids[i]?' ✓':'')+'<small>'+rule+'</small></button>').join(''))
@@ -83,10 +83,11 @@ $('compose').onsubmit=async e=>{
  busy=true;document.querySelectorAll('button,input').forEach(b=>b.disabled=true);$('cancel').hidden=!key;$('cancel').disabled=false;$('status').textContent=key?'正在生成作品…':'正在打开…'
  let msg
  try{let g=key?await generate():exact()
- if(!key&&baseWork&&g.ids.join()===baseWork.ids.join())g={...g,title:g.title+' · 镜像',id:crypto.randomUUID(),preset:false,local:true,code:g.code+'\nconst original=draw;draw=function(){x.translate(800,0);x.scale(-1,1);original()};const interact=input;input=function(k){P={...P,x:800-P.x};interact(k)}'}
+ if(!key&&baseWork?.preset&&g.ids.join()===baseWork.ids.join())g={...g,title:g.title+' · 镜像',id:crypto.randomUUID(),preset:false,local:true,code:g.code+'\nconst flip=f=>k=>{x.save();x.translate(800,0);x.scale(-1,1);f(k);x.restore()};init=flip(init);draw=flip(draw);const interact=flip(input);input=function(k){P={...P,x:800-P.x};interact(k)}'}
  await probe(g);mount(g);baseWork=g;msg=g.preset?'已打开预制作品。':g.local?'本地镜像变奏 · 未调用模型':'已通过首帧检查。可以继续修改。';$('wish').value='';$('stage').scrollIntoView({block:'nearest'})
  }catch(err){msg=err.name==='AbortError'?'已取消或超时。':err instanceof SyntaxError?'返回格式不完整，请重试。':err.message}
  finally{busy=false;$('cancel').hidden=true;document.querySelectorAll('button,input').forEach(b=>b.disabled=false);reels();$('status').textContent=msg}
 }
+const startCreate=location.hash==="#create"
 select(gallery[Number(location.hash.match(/^#play-(\d)$/)?.[1]??1)])
-if(location.hash==='#create')mode(true)
+if(startCreate){mode(true);history.replaceState(null,'','#create')}
