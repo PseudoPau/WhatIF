@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const B=(id,label,cls='')=>'<button type="button" data-act="'+id+'" class="'+cls+'">'+E(label)+'</button>';
 const row=(...a)=>'<div class="row">'+a.join('')+'</div>';
-const key='whatif.archipelago.20261221';
+const qaMode=new URLSearchParams(location.search).get('qa')==='1';
+const key='whatif.archipelago.20261221'+(qaMode?'.qa':'');
 const fresh=()=>({name:'小猫',day:1,gifts:[{id:-1,opened:false,day:1,reason:'自己的旅行见闻',source:'小猫第一次旅行'}],memory:[],chat:{cat:[],mori:[]},seen:[],stars:[],trips:[],catAway:false,place:'home',room:null,pos:{home:[261,271],mori:[290,335]},visited:false});
 let S=fresh();try{const old=JSON.parse(localStorage.getItem(key));if(old)S={...S,...old}}catch{}
 const isMori=location.pathname.endsWith('mori-island.html');
@@ -35,7 +36,7 @@ function buildMap(){
   art+=spots('r0',192,147,at(-54,-82,house('r'),1.12),'家',75,130);
   art+=spots('journal',425,145,at(-32,-60,R(0,0,64,48,'#a5815c')+R(4,4,56,40,paper)+R(31,4,2,40,ink)+rep(4,i=>R(9,11+i*7,16,2,'#c1b79c'))+rep(4,i=>R(38,11+i*7,17,2,'#c1b79c'))),'手帐',86);
   art+=spots('r1',321,361,at(45,-15,boat,1.1),'码头',87);
-  art+=spots(S.catAway?'away':'cat',324,238,at(-23,-52,'<g class="cat">'+cat+'</g>'),S.catAway?'小猫不在家':S.name.slice(0,8),108);
+  art+=S.catAway?spots('away',540,333,at(-22,-60,'<g class="cat">'+boat+'</g>'),S.name+' 出游中',108):spots('cat',324,238,at(-23,-52,'<g class="cat">'+cat+'</g>'),S.name.slice(0,8),108);
   art+=spots('gifts',439,263,at(-32,-49,R(0,8,64,34,'#a36047')+R(4,0,56,36,'#eee6cf')+line('M4 0L32 22L60 0',ink,2)+R(28,19,8,8,'#a25d45')),'信箱'+(S.gifts.some(g=>!g.opened)?' · 新':''));
  }else{
   art+=spots('r0',184,144,at(-49,-76,house('r'),1.04),rooms[0]);
@@ -80,7 +81,7 @@ function objectIcon(i,scale=7){let a=sprites[icons[i]]; return pix(a,scale)}
 function roomArt(){
  const home=place==='home',r=room;let art=roomFrame(r,home);
  if(home&&r===0){
-  art+=spots('cat',288,301,at(-23,-51,cat),S.name,95)+spots('gifts',480,228,at(-29,-49,R(0,5,58,37,'#e9dcc0')+line('M0 5L29 25L58 5',ink,2)+R(25,23,8,8,rust)),'礼物',72)+spots('journal',324,169,at(-30,-52,R(0,0,60,42,ink)+R(4,4,52,34,'#f0e6cf')+R(29,4,2,34,ink)),'手帐',72)
+  art+=(S.catAway?'':spots('cat',288,301,at(-23,-51,cat),S.name,95))+spots('gifts',480,228,at(-29,-49,R(0,5,58,37,'#e9dcc0')+line('M0 5L29 25L58 5',ink,2)+R(25,23,8,8,rust)),'礼物',72)+spots('journal',324,169,at(-30,-52,R(0,0,60,42,ink)+R(4,4,52,34,'#f0e6cf')+R(29,4,2,34,ink)),'手帐',72)
  }else if(home){art+=spots('travel',322,310,at(-23,-64,boat,1.22),'去 Mori 的岛',144,150)}
  else{
   art+=positions[r].map(([x,y],j)=>{const i=r*5+j;return spots('i'+i,x,y,at(-29,-64,objectIcon(i,7)),things[i][0].slice(0,10),Math.min(185,Math.max(90,things[i][0].length*15)),140)}).join('');
@@ -94,7 +95,7 @@ function render(){
  $('#locationName').textContent=room==null?names[place]:(place==='home'?hRooms[room]:rooms[room]);
  $('#world').innerHTML=room==null?buildMap():roomArt();
  $('#backBtn').hidden=room==null;$('#unread').textContent=S.gifts.some(g=>!g.opened)?'●':'';
- $('#mode').textContent=api.key?'已填写 API · 未验证时使用离线兜底':'离线原型 · 模拟对话与决策';
+ $('#mode').textContent=(qaMode?'验收模式 · ':'')+(api.key?'已填写 API · 未验证时使用离线兜底':'离线原型 · 模拟对话与决策');
  let g='',a=[];
  if(place==='home'){
   if(room===1){g='渡船在这里。你可以自己出发，小猫也能独自去拜访。';a=[B('travel','乘船去 Mori 的岛','primary'),B('out','回到岛上')]}
