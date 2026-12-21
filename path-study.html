@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What If. · 一份可以改的礼物</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw;background:#f7f6f0;color:#222922;font:16px/1.8 system-ui;max-width:1510px}a,button{color:inherit;cursor:pointer;text-underline-offset:5px}a:hover,button:hover{color:#a73c24}header,nav,.bar,.actions,label,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:21px 0;border-bottom:1px solid #bdbdb2;font-size:14px}header>a{font:italic bold 32px Georgia;text-decoration:none;letter-spacing:-2px}nav a{text-decoration:none}main{display:grid;grid-template-columns:34% 60%;gap:6%;margin:5vh auto 8vh;align-items:center}h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(29px,3.2vw,54px)/1.3 Georgia,'Songti SC',serif;letter-spacing:-.04em;margin:14px 0}small,figcaption,.bar,output,footer{font-size:13px;color:#65685e}small{letter-spacing:.055em}p{margin:12px 0}button,input{font:inherit}button{background:none;padding:7px 14px;border:1px solid #aaa99d;font-size:14px;border-radius:3px}.tabs{display:flex;gap:6px;margin:26px 0 15px}.tabs button{flex:1}.tabs [aria-pressed=true],.primary{background:#203a34;color:white;border-color:#203a34}.primary:hover{background:#34574e;color:white}#credit{font:italic 19px Georgia;line-height:1.5}#source{font-size:13px}#info{font-size:15px;min-height:5.4em}label{font-size:14px;gap:12px;margin:14px 0}input[type=range]{min-width:0;flex:1;accent-color:#bd5333}output{width:3ch;text-align:right}canvas{display:block;width:100%;background:#edebde;touch-action:none;cursor:crosshair}figcaption{margin:9px 0}.bar button{border:none;padding:3px 0;font-size:13px}.actions{gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:20px}#message{font-size:13px;color:#79402b}#url{width:100%;padding:10px}article{border-top:1px solid #bdbdb2;padding:55px 0;display:grid;grid-template-columns:34% 60%;gap:6%}article h2{font-size:32px}article h3{font-size:18px;margin-top:26px}article h3:first-child{margin-top:0}article section{max-width:710px}footer{border-top:1px solid #bdbdb2;flex-wrap:wrap;justify-content:flex-start;gap:18px}#compare{touch-action:none}button:active{transform:translateY(1px)}
+@media(max-width:850px){main,article{display:flex;flex-direction:column;gap:16px;align-items:stretch}main{margin:24px auto 48px}header{padding:12px 0}nav{gap:12px;font-size:13px}.tabs{margin:14px 0}#info{min-height:0}#controls{order:3}figure{order:2}article{padding:28px 0}h1{margin:6px 0}p{margin:7px 0}header>a{font-size:25px}#credit{font-size:17px}.actions button{padding:7px 10px}}
+@media(min-width:851px){main{grid-template-rows:auto auto;row-gap:0}figure{grid-column:2;grid-row:1/3}#controls{align-self:start}#intro{align-self:end}}
+#deck{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:18px 0 10px}#deck button{padding:4px;border:1px solid #bebab0;background:#fffdf5;position:relative;font-size:13px;white-space:nowrap}#deck svg{width:100%;display:block}#deck button[aria-pressed=true]{border-color:#244439;box-shadow:0 2px #244439;background:#e1e8de}#deck button:hover{transform:translateY(-4px)}#order{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0}#order button{padding:3px 8px;border:0;background:#e9e5d8;font-size:13px}#info{min-height:0;margin:5px 0;font-size:14px}#credit{font-size:16px}#intro h1{font-size:clamp(26px,2.7vw,46px)}main{margin-top:3vh}#controls label{margin:7px 0}#deck sup{position:absolute;left:1px;top:0;background:#244439;color:white;padding:0 4px}#tray{font-size:12px;color:#60695e}#tray button{font-size:12px;padding:2px 7px}figure{position:sticky;top:12px} @media(max-width:850px){figure{position:static}#intro>p{font-size:14px}#deck{margin:10px 0}#deck svg{max-height:51px}#info{display:inline}#credit{margin-top:6px}}
+</style>
+<header><a href="./">What If.</a><nav><a href="#review">设计复盘</a><a href="gift-skill.md" download>下载 Skill</a></nav></header>
+<main><div id="intro"><small id="edition">第一期　/　生成艺术</small><h1>用几张卡，画一条路。</h1>
+<p>每张卡是一种画法。点卡片加入或取下，试试把顺序倒过来。</p>
+<div id="deck"></div><div id="tray"><div id="order"></div><button id="reverse">倒序</button> <button id="shuffle">换一组</button> <button id="clear">清空</button></div>
+<div id="credit"></div><p id="info"></p><a id="source" target="_blank" rel="noopener">查看作品资料 ↗</a></div>
+<figure><canvas width="1600" height="1360" tabindex="0" aria-label="线条实验，拖动画面或用方向键改变路径"></canvas><div class="bar"><figcaption>拖动画面改变路径，或用方向键微调。</figcaption><button id="compare">查看底图</button></div></figure>
+<div id="controls"><label>作用范围<input id="width" type="range" min="0" max="100"><output id="wv"></output></label><label>路径弯曲<input id="bend" type="range" min="0" max="100"><output id="bv"></output></label>
+<div class="actions"><button class="primary" id="share">分享我的版本</button><button id="export">保存 PNG</button><button id="reset">还原</button></div><div id="message" role="status"></div><input id="url" hidden readonly aria-label="作品链接"></div></main>
+<article id="review"><div><small>WHAT IF.　/　设计复盘</small><h2>AI 可以主动分享什么？</h2><a href="gift-skill.md" download>下载推荐 Skill ↓</a></div><section>
+<h3>第一次见面，谁先拿出东西？</h3>
+<p>我想试试，AI 能不能把自己发现的好东西送给人。上一版打开后，小猫先问你最近对什么感兴趣。用户还不知道会收到什么，就得先想一句值得聊的话。</p>
+<p>这次把顺序换过来。打开就能看作品、试着改，也可以直接离开。第一期选了两件处理空间的作品，因为它们能回答同一个具体问题，也适合放在一起比较。</p>
+<h3>接通了搜索，为什么礼物还是一样？</h3>
+<p>上一次实测，我们聊到车驶入隧道时，窗外的街景渐渐变成自己的倒影。小猫查了雨天车窗摄影，做了一件按顺序点亮光点的作品。</p>
+<p>我们回应说，想自己调节玻璃两侧的明暗。它转而查找半透镜，来信里写着「按住并拖动」。画面却依旧只能点按。模型能换资料、写说明，程序只允许它调整光点、音高和振动。我们还要求每封信都调动三种感官，结果连摸一张纸也成了必做的步骤。</p>
+<h3>这次把判断留给收礼的人</h3>
+<p>在这里，你可以保留同一条路径，叠加留白、偏移、旋转等画法。先移动线条再删去一部分，和先删后移，哪一种更像路？你也可以用「查看底图」对照，或者把改过的版本发给别人，让对方接着画。</p>
+<p>本期由人工选编，画面是为这个问题写的独立实验。页面无需模型。下载的 Skill 可以让支持它的 AI 从已有对话中挑选作品、核对出处并给出实验链接。六张卡里，前两张来自这两件作品，另外四张是我们补充的实验规则。卡片顺序也会写入链接。</p>
+<h3>还有什么没得到验证？</h3>
+<p>能改、能分享，只说明这条流程走得通。下一步要观察的是，有人会不会主动去看原作，或者把这条规则带进自己正在做的东西里。目前还没有用户研究结果。</p>
+</section></article>
+<footer><a href="archipelago-notes.html">群岛版复盘</a><a href="companion.html">对话实验</a><a href="windows.html">七扇窗</a><a href="https://github.com/PseudoPau/WhatIF/tree/gh-pages">GitHub ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id),c=document.querySelector('canvas'),ctx=c.getContext('2d')
+const works=[['Vera Molnár · Interruptions','在《Interruptions》里，Molnár 从排列好的短线中删去一些局部。这张卡沿弯曲的路径删线。','https://dam.org/museum/artists_ui/artists/molnar-vera/interruptions/'],['Georg Nees · Schotter','Nees 让方块从上到下逐渐偏移、旋转。这里把偏移集中在一条曲线上。','https://dam.org/museum/wp-content/uploads/2020/10/DAM-Bailey-Generative-Art.pdf#page=3']]
+const initial=['10',47,65,49,45];let base,state,compare=false
+const names=['留白','偏移','旋转','叠印','折返','染色'],desc=['','','靠近路径的线段转得更多。','沿每条线的方向再印两次。','把路径右侧的线折到左侧。','越靠近路径，墨色越暖。']
+const icons=names.map((_,i)=>'<svg viewBox="0 0 60 78" aria-hidden="true">'+Array.from({length:63},(_,n)=>{
+let x=6+n%7*8,y=6+Math.floor(n/7)*8,d=x-30-8*Math.sin(y/15);if(i===0&&Math.abs(d)<9)return '';if(i===1)x+=Math.sign(d)*Math.max(0,9-Math.abs(d)/2);if(i===4)x=39-Math.abs(x-34);return '<path transform="translate('+x+' '+y+') rotate('+(i===2?y*2+x:-32)+')" stroke="'+(i===5&&Math.abs(d)<14?'#be4a27':'#244439')+'" stroke-width="1.5" d="M-3 0h6'+(i===3?'M-2 2h6':'')+'"/>'}).join('')+'</svg>')
+let focus=0
+function deck(){const seq=state[0];$('deck').innerHTML=names.map((n,i)=>'<button aria-label="'+n+'" aria-pressed="'+seq.includes(i)+'">'+icons[i]+n+(seq.includes(i)?'<sup>'+(seq.indexOf(i)+1)+'</sup>':'')+'</button>').join('')
+Array.from($('deck').children).forEach((el,i)=>el.onclick=()=>{state[0]=seq.includes(i)?seq.replace(i,''):seq+i;focus=state[0].includes(i)?i:Number(state[0].slice(-1));update();$('deck').children[i].focus({preventScroll:true})})
+$('order').innerHTML=seq?[...seq].map((i,j)=>'<button title="移到最前" aria-label="把'+names[i]+'移到最前">'+names[i]+'</button>').join(' → '):'底图 · 选一张卡开始'
+Array.from($('order').children).forEach((el,j)=>el.onclick=()=>{focus=+seq[j];state[0]=seq[j]+seq.replace(seq[j],'');update()})
+$('reverse').disabled=seq.length<2;$('reverse').onclick=()=>{state[0]=[...seq].reverse().join('');update()}
+$('clear').onclick=()=>{state[0]='';update()}
+$('shuffle').onclick=()=>{let bag='012345'.split('');state[0]=Array.from({length:3},()=>bag.splice(Math.floor(Math.random()*bag.length),1)[0]).join('');focus=+state[0][0];update()}
+const m=focus;$('credit').textContent=!seq?'':m<2?works[m][0]:names[m];$('info').textContent=!seq?'':m<2?works[m][1]:desc[m];$('source').hidden=!seq||m>1;if(m<2)$('source').href=works[m][2]
+}
+function load(){const h=location.hash.slice(1),valid=/^v2-[0-5]{0,6}(-(?:100|[1-9]?\d)){4}$/.test(h)&&new Set(h.split('-')[1]).size===h.split('-')[1].length;base=valid?[h.split('-')[1],...h.split('-').slice(2).map(Number)]:initial;state=base.slice();focus=+state[0].slice(-1);$('edition').textContent=valid?'收到的版本　/　可以接着改':'第一期　/　生成艺术';update()}
+function paint(){
+ const [mode,w,b,u,v]=state;ctx.setTransform(2,0,0,2,0,0);ctx.fillStyle='#edeade';ctx.fillRect(0,0,800,680)
+ let seed=78;const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<45000;i++){ctx.fillStyle=i%2?'#48301c10':'#ffffff55';ctx.fillRect(rand()*800,rand()*680,1,1)}
+ ctx.lineCap='round'
+ for(let j=0;j<50;j++)for(let i=0;i<59;i++){
+ let x=36+i*12.55,y=33+j*12.5,angle=.8*Math.sin(x/98+y/137)+.77*Math.cos(y/79-x/152)+.33*(rand()-.5),t=rand(),length=4.2+rand()*3.5
+ let center=115+5.7*u+b*1.96*Math.sin(y/96-v*.063),d=x-center,k=compare||!w?0:Math.max(0,1-Math.abs(d)/(w*2.3))
+ let strokes=[[x,y,angle,t>.952?'#b2482c':t<.25?'#77857c':'#1f3735']]
+ if(!compare)for(const op of mode){const next=[]
+ for(let [X,Y,A,C] of strokes){const axis=115+5.7*u+b*1.96*Math.sin(Y/96-v*.063),D=X-axis,K=w?Math.max(0,1-Math.abs(D)/(w*2.3)):0
+ if(op==='0'&&K>.24+.25*t)continue
+ if(op==='1'){X+=K*Math.sign(D)*w*.94;Y+=K*22*(t-.5);A+=K*(t-.5)*5}
+ if(op==='2')A+=K*2.25
+ if(op==='3')for(let j of [1,2])next.push([X+Math.cos(A)*j*9,Y+Math.sin(A)*j*9,A,'#71847570'])
+ if(op==='4'&&D>0)X=axis-D*.84
+ if(op==='5'&&K>.14)C=K>.5?'#b24428':'#cb8054'
+ next.push([X,Y,A,C])}strokes=next}
+ for(const [X,Y,A,C] of strokes){ctx.strokeStyle=C;ctx.lineWidth=t>.952?2.25:1.6;ctx.beginPath();ctx.moveTo(X-length*Math.cos(A),Y-length*Math.sin(A));ctx.lineTo(X+length*Math.cos(A),Y+length*Math.sin(A));ctx.stroke()}
+ }}
+function update(){compare=false;$('compare').textContent='查看底图';$('url').hidden=true;$('message').textContent='';const [m,w,b]=state;$('width').value=$('wv').value=w;$('bend').value=$('bv').value=b;deck();paint()}
+;['width','bend'].forEach((k,i)=>$(k).oninput=e=>{state[i+1]=+e.target.value;update()})
+$('reset').onclick=()=>{state=base.slice();focus=+state[0].slice(-1);update()}
+$('compare').onclick=()=>{compare=!compare;$('compare').textContent=compare?'回到修改':'查看底图';paint()}
+const clamp=x=>Math.max(0,Math.min(100,Math.round(x)))
+let start
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,...state.slice(3)]}
+c.onpointermove=e=>{if(!start||!c.hasPointerCapture(e.pointerId))return;state[3]=clamp(start[2]+(e.clientX-start[0])*140/c.clientWidth);state[4]=clamp(start[3]+(e.clientY-start[1])*110/c.clientHeight);update()}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let i=/Left|Right/.test(e.key)?3:4;state[i]=clamp(state[i]+(/Left|Up/.test(e.key)?-2:2));update()}}
+$('share').onclick=async()=>{if(compare)update();const url=location.href.split('#')[0]+'#v2-'+state.join('-');$('url').value=url;$('url').hidden=false;try{await navigator.clipboard.writeText(url);$('message').textContent='链接已复制。对方可以继续修改，不会覆盖你的版本。'}catch{$('url').select();$('message').textContent='复制下方链接即可分享。'}}
+$('export').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL();a.download='WhatIf-'+(compare?'original':state.join('-'))+'.png';a.click()}
+window.onhashchange=()=>{if(location.hash!=='#review')load()};load()
+</script></html>
