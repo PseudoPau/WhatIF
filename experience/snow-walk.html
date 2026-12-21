@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What If · 01 / 给蔚</title>
+<style>body{margin:0;background:#f6f3eb;color:#263c60;overflow:hidden}canvas{width:100vw;height:100dvh;touch-action:none;cursor:crosshair}header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;pointer-events:none;font:11px monospace;letter-spacing:2px}header{top:6%}footer{bottom:6%}</style>
+<canvas aria-label="雪地里的散步"></canvas><header><span>ANN ARBOR &nbsp; 42°17′ N</span><span>01 / 01</span></header><footer><span>给 蔚</span><span>WHAT IF &nbsp; · &nbsp; 冬</span></footer>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),pi=Math.PI,{cos,sin,hypot}=Math;
+let w,h,p,q,target,trail=[],last=0,t=0,active=false,rest=0,side=1,prev=0;
+function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);p={x:-10,y:h*.63,a:0};q={x:-95,y:h*.63+38,a:0};target={x:w*.54,y:h*.47};trail=[];active=false;t=0;rest=0}
+onresize=resize;resize();
+onpointermove=onpointerdown=e=>{active=true;target={x:e.clientX,y:e.clientY}}
+function oval(x,y,a,b,r=0){g.beginPath();g.ellipse(x,y,a,b,r,0,2*pi);g.fill()}
+function local(o,f){g.save();g.translate(o.x,o.y);g.rotate(o.a);f();g.restore()}
+function move(o,x,y,v,step,cat){
+let a=Math.atan2(y-o.y,x-o.x),l=Math.min(v,hypot(x-o.x,y-o.y));if(l<.15)return 0;
+o.a=a;o.x+=l*cos(a);o.y+=l*sin(a);o.walk=(o.walk||0)+l
+if(o.walk>=step){o.walk%=step;o.s=-(o.s||1);let k=o.s*(cat?3:5);trail.push({x:o.x-k*sin(a),y:o.y+k*cos(a),a:a+o.s*.11,cat,t})}return l}
+function frame(now){
+let dt=Math.min(.045,(now-prev)/1000);prev=now;t+=dt;
+g.clearRect(0,0,w,h);
+g.strokeStyle='#597da22a';g.lineWidth=.7;
+for(let i=0;i<33;i++){g.beginPath();for(let x=-2;x<w+10;x+=8)g.lineTo(x,(i<17?0:h)+(i<17?1:-1)*(i%17*7+26+31*cos(x/w*6+i*.05)+14*sin(x/w*12+i*.13)));g.stroke()}
+g.fillStyle='#43596922';for(let i=0;i<950;i++)oval((i*123.4321)%w,(i*i*2.718)%h,.8,.6)
+let speed=active?390:Math.max(90,w*.12);
+let m=move(p,target.x,target.y,speed*dt,15,false);rest=m?0:rest+dt;
+let a=p.a+pi/2;if(p.y+sin(a)*42>h||p.y+sin(a)*42<0||p.x+cos(a)*42>w||p.x+cos(a)*42<0)a+=pi;
+let back=rest>.55?0:29;
+let n=move(q,p.x+cos(a)*32-back*cos(p.a),p.y+sin(a)*32-back*sin(p.a),(active?355:speed*1.2)*dt,9,true);
+trail=trail.filter(o=>t-o.t<27)
+for(let o of trail)local(o,()=>{g.globalAlpha=.57*Math.min(1,(27-t+o.t)/10);g.fillStyle=o.cat?'#ac5934':'#34577e';if(o.cat){oval(0,0,1.6,2);for(let i=-1;i<=1;i++)oval(2.6,i*1.8,.8,.68)}else{oval(2,0,4,2.6);oval(-3.6,0,1.35,2.3)}})
+g.fillStyle='#193d70';oval(p.x,p.y,5,5);g.strokeStyle='#193d7066';g.beginPath();g.arc(p.x,p.y,9+sin(t*2),0,2*pi);g.stroke()
+local(q,()=>{let curl=!n&&rest>.8;g.fillStyle=g.strokeStyle='#c3532a';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(-6,0);if(curl)g.bezierCurveTo(-13,11,6,14,8,4);else g.bezierCurveTo(-14,0,-15,7*sin(t*5),-21,4*sin(t*5));g.stroke();oval(0,0,9,curl?7:5);g.translate(curl?5:8,curl?4:0);if(curl)g.rotate(2.6);oval(0,0,5,5);for(let i of [-1,1]){g.beginPath();g.moveTo(-3,i*3);g.lineTo(2,i*7);g.lineTo(3,i*2);g.fill()}})
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script>
