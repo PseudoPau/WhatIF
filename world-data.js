@@ -1,4 +1,4 @@
-const ink='#303930',paper='#fbf8e9',rust='#aa6048',green='#71846a',sand='#d9bd91',sea='#d5dfd7';
+const ink='#303930',paper='#fbf8e9',rust='#aa6048',green='#71846a',sand='#d9bd91',sea='#dfe4dc';
 const rooms=['修理铺','档案室','Mori 的家','南码头'],descs=['门没锁。蓝布下面的琴还没修好，其他东西都可以碰。','退休录音师林先生留下了五箱东西。架子按收件顺序排，别信盒盖上的年份。','桌上那些票根我还在整理。喝茶的话，杯子在窗边。','清早适合听鸟。风大的时候，你会先听见岸上的铁件。']
 const things=[
 ['缺口音叉','我学徒时掉过一次，老师让我把磕出来的缺口留着。每回有人递给我一把旧琴，我都先问一句，哪些地方不能动？','fork','https://collection.sciencemuseumgroup.org.uk/objects/co5933/tuning-fork-a-tuning-fork','科学博物馆群 · 音叉'],
