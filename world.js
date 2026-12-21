@@ -19,29 +19,53 @@ const path=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="
 const line=(d,c,w=3)=>path(d,'none',c,w);
 const cat=pix('..x...x../..xx.xx../..xxxxx../..xwxwx../..xxxxx../.xxxxxx.x/xxxxxxxxx/xx.xxxx../...x..x..',5);
 const person=pix('.xxx./xxxxx/.ppp./.bbb./bbbbb/.x.x.',5);
-const islandPath='M31 157H62V93H123V57H225V30H389V53H506V91H558V138H606V264H563V312H477V351H354V366H209V337H124V300H69V260H31Z';
+const homeOutline='M31 159H62V98H112L153 59H221V35H304V49H388V27H430V55H499L535 91V131H570L605 165V244H577V277L541 306H474V339H400V354H353V369H216V338H142L114 310H72V268L31 243Z';
+const moriOutline='M24 160H71V112L121 112V70H225V44H305L338 27H408V49L477 49V83H524L568 125V154H606V235L578 263H541V302H498L465 348H360V370H280L247 345H204V315H121V302H74V254H42V213H24Z';
+function architectureField(home,outline){
+ const clip='landform',a=home?'#c5c8ab':'#bec7ac',b=home?'#abbca7':'#aebfc0',c=home?'#d8c6a1':'#c6baa1';
+ return '<defs><clipPath id="'+clip+'"><path d="'+outline+'"/></clipPath><pattern id="hatches" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#6f7b6e" stroke-opacity=".32" stroke-width="1"/></pattern><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 17V0H17" stroke="#7c8c7b" stroke-opacity=".19" fill="none" stroke-width=".6"/></pattern></defs>'+
+ '<g clip-path="url(#'+clip+')">'+
+ path(home?'M23 69L254 24L222 125L193 152L37 186Z':'M27 61L269 36L235 126L107 178L22 159Z',a)+path(home?'M367 27L606 108L551 153L380 117L328 66Z':'M353 28L613 83V201L449 175L413 97Z',b)+path(home?'M28 269L200 226L297 284L237 381L20 327Z':'M25 249L210 216L318 290L205 373L48 337Z',b)+path(home?'M395 257L587 239L613 359L431 389Z':'M420 227L626 241L606 376L400 410Z',c)+
+ R(0,0,640,410,'url(#grid)')+
+ path(home?'M50 88H147V115H122V198H56Z':'M56 126H147V180H118V219H56Z','url(#hatches)')+
+ path(home?'M463 85H532V159H486V139H463Z':'M449 56H540V150H510V120H449Z','url(#hatches)')+
+ path(home?'M369 304H453V350H369Z':'M439 285H529V342H439Z','url(#hatches)')+
+ rep(8,j=>line('M36 '+(193+j*7)+'L'+(113+j*5)+' '+(176+j*6)+'L'+(205+j*11)+' '+(211+j*5)+'L'+(285+j*14)+' '+(193+j*7),'#8a9885',.75))+
+ rep(5,j=>line('M'+(410+j*5)+' 48L'+(365+j*8)+' 118L'+(434+j*8)+' 208L'+(570+j*5)+' '+(211+j*6),'#8a9885',.65))+
+ rep(4,j=>line('M111 '+(288+j*9)+'H'+(174+j*6)+'L'+(206+j*9)+' '+(315+j*7)+'H'+(282+j*9),'#7c9381',.7))+
+ path('M40 248L118 248L158 208L244 208L276 240L412 240L477 305L580 305','none','#66786c',1.5).replace('/>',' stroke-dasharray="3 7"/>')+'</g>'+
+ // Small detached terrain readings outside the island, treated as drafting fragments.
+ path('M5 81H53V66H91V104H40V126H5Z','#c8d2bf','#a7b2a1',1)+path('M571 320H618V337H640V366H604V392H571Z','#c0cbb8','#a7b2a1',1)+line('M9 133H52V167M590 306V267H637','#94a294',1).replace('/>',' stroke-dasharray="2 5"/>');
+}
+function building(kind){
+ const walls='#e8e0c9',roof=kind==='repair'?'#a46c55':kind==='archive'?'#687c75':kind==='mori'?'#bea270':'#9c745e';
+ const base=R(-49,-27,99,27,'#b2b29a')+R(-43,-32,86,30,walls)+R(-43,-32,86,3,ink);
+ if(kind==='archive')return at(0,0,base+R(-48,-59,96,28,roof)+R(-48,-60,96,3,ink)+R(-45,-31,88,3,ink)+rep(4,i=>R(-35+i*18,-25,11,16,'#7d9b9a'))+R(31,-17,9,15,ink)+line('M-51 -65H51M-51 -69H51','#a3aa93',1));
+ if(kind==='repair')return base+path('M-53 -31L-23 -65H23L53 -31Z',roof,ink,2)+R(32,-22,25,19,'#a9b2a0')+R(34,-25,23,4,ink)+R(-32,-27,21,17,'#91aaa3')+R(0,-25,14,23,ink)+R(4,-22,7,18,'#c8b18a')+line('M-35 -48H35','#e0bd9f',2);
+ return base+path('M-50 -31L0 -68L50 -31Z',roof,ink,2)+R(24,-62,10,15,ink)+R(-32,-25,21,17,'#91aaa3')+R(17,-25,21,17,'#91aaa3')+R(-6,-26,16,24,ink)+R(-3,-22,8,18,'#c8b18a')+line('M-25 -47H25','#e0bd9f',2)
+}
 function spots(k,x,y,art,label,w=106,wide=106){
-return '<g data-place="'+k+'" role="button" tabindex="0" aria-label="'+E(label)+'">'+at(x,y,R(-wide/2,-87,wide,114,'transparent')+art+R(-w/2,-1,w,25,ink)+T(0,16,label,paper,13))+'</g>'}
+return '<g data-place="'+k+'" role="button" tabindex="0" aria-label="'+E(label)+'">'+at(x,y,R(-wide/2,-87,wide,114,'transparent')+art+R(-w/2+2,2,w,25,'#929e8e')+'<rect x="'+(-w/2)+'" y="-1" width="'+w+'" height="25" fill="#f4f1e5" stroke="#718074" stroke-width="1"/>'+T(0,16,label,ink,13))+'</g>'}
 const plant=(x,y)=>at(x,y,tree,1.2);
 function water(){return R(0,0,640,410,sea)+'<g class="water">'+rep(140,i=>R(i*137%640,i*53%410,5+i%17,2,i%4?'#aac4b9':'#f5f6ed'))+'</g>'}
 function buildMap(){
- const home=place==='home',p=S.pos[place];
- let art=water()+'<path d="'+islandPath+'" fill="#87a293" transform="translate(0 11)"/>'+path(islandPath,home?'#daddc0':'#d4d9bd',ink,2);
+ const home=place==='home',p=S.pos[place],islandPath=home?homeOutline:moriOutline;
+ let art=water()+'<path d="'+islandPath+'" fill="#99ad9e" transform="translate(6 11)"/>'+path(islandPath,home?'#daddc0':'#d4d9bd',ink,1.6)+architectureField(home,islandPath)+path(islandPath,'none',ink,1.6);
  // sparse details, walkways, docks
  art+=rep(190,i=>R(77+i*53%479,100+i*37%194,2+i%3,2,i%4?'#b5bd9d':'#f7f4e2'))+
- line(home?'M321 359V284H202V152H433V264H321':'M321 359V286H184V161H332V118H455V265H321','#f5eed8',19)+
+ line(home?'M321 359V284H202V152H433V264H321':'M321 359V286H184V161H332V118H455V265H321','#f5eed8',13)+line(home?'M321 359V284H202V152H433V264H321':'M321 359V286H184V161H332V118H455V265H321','#718c79',.9).replace('/>',' stroke-dasharray="1 6"/>')+
  rep(9,i=>R(292,328+i*8,58,6,'#a38864'))+
  [[75,113],[101,89],[524,105],[524,210],[374,53],[339,58],[121,246],[159,285],[493,296],[58,183]].map(([x,y])=>plant(x,y)).join('');
  if(home){
-  art+=spots('r0',192,147,at(-54,-82,house('r'),1.12),'家',75,130);
+  art+=spots('r0',192,147,at(0,-4,building('home'),1.12),'家',75,130);
   art+=spots('journal',425,145,at(-32,-60,R(0,0,64,48,'#a5815c')+R(4,4,56,40,paper)+R(31,4,2,40,ink)+rep(4,i=>R(9,11+i*7,16,2,'#c1b79c'))+rep(4,i=>R(38,11+i*7,17,2,'#c1b79c'))),'手帐',86);
   art+=spots('r1',321,361,at(45,-15,boat,1.1),'码头',87);
   art+=S.catAway?spots('away',540,333,at(-22,-60,'<g class="cat">'+boat+'</g>'),S.name+' 出游中',108):spots('cat',324,238,at(-23,-52,'<g class="cat">'+cat+'</g>'),S.name.slice(0,8),108);
   art+=spots('gifts',439,263,at(-32,-49,R(0,8,64,34,'#a36047')+R(4,0,56,36,'#eee6cf')+line('M4 0L32 22L60 0',ink,2)+R(28,19,8,8,'#a25d45')),'信箱'+(S.gifts.some(g=>!g.opened)?' · 新':''));
  }else{
-  art+=spots('r0',184,144,at(-49,-76,house('r'),1.04),rooms[0]);
-  art+=spots('r1',453,136,at(-49,-76,house('g'),1.04),rooms[1]);
-  art+=spots('r2',462,272,at(-49,-76,house('y'),1.04),rooms[2],118);
+  art+=spots('r0',184,144,at(0,-4,building('repair'),1.04),rooms[0]);
+  art+=spots('r1',453,136,at(0,-4,building('archive'),1.04),rooms[1]);
+  art+=spots('r2',462,272,at(0,-4,building('mori'),1.04),rooms[2],118);
   art+=spots('r3',321,361,at(44,-12,boat,1.06),rooms[3]);
   art+=spots('mori',316,221,at(-20,-55,owner,1.25),'Mori',75);
  }
@@ -56,7 +80,7 @@ const positions=[
 ];
 // Separate room layouts with furniture that belongs to that space.
 function roomFrame(r,home){
- let base=R(0,0,640,410,'#e4e4d4')+R(0,244,640,166,'#c8b99a')+rep(18,i=>R(i*37,244,1,166,'#b4a989'))+R(0,235,640,9,'#a78e6d')+R(18,19,604,219,'#eae6d9');
+ let base=R(0,0,640,410,'#e4e4d4')+R(0,244,640,166,'#c8b99a')+rep(18,i=>R(i*37,244,1,166,'#b4a989'))+R(0,235,640,9,'#a78e6d')+R(18,19,604,219,'#eae6d9')+rep(21,i=>line('M'+(23+i*29)+' 25V232','#b6b9a5',.35))+rep(9,i=>line('M24 '+(32+i*24)+'H616','#b6b9a5',.35));
  if(home&&r===1)return water()+R(20,35,600,220,'#daddc0')+R(267,215,106,195,'#b49770')+rep(15,i=>R(270,218+i*13,100,2,'#e1c49b'))+at(381,230,boat,2)+T(320,50,'渡船停在岸边');
  if(home){
   base+=R(32,60,160,124,'#a88a66')+R(40,67,144,107,'#acccc4')+R(110,67,5,107,ink)+R(40,118,144,5,ink)+R(261,71,124,112,'#b69a74')+R(272,83,102,84,'#e7ddc3')+
@@ -77,7 +101,20 @@ function roomFrame(r,home){
  }
  return base;
 }
-function objectIcon(i,scale=7){let a=sprites[icons[i]]; return pix(a,scale)}
+function objectIcon(i,scale=7){
+ const m='#707e70', brass='#b7945e',light='#f3ead4';
+ if(i===0)return R(15,6,6,36,m)+R(40,6,6,36,m)+R(15,36,31,6,m)+R(27,42,7,18,m)+R(15,14,3,7,'#eae6d9');
+ if(i===1)return R(13,7,14,53,brass)+R(35,7,14,53,brass)+R(19,13,3,42,'#e3ca8b')+R(41,13,3,42,'#e3ca8b');
+ if(i===2)return line('M2 11H53V55H10V22H44V45H19V32H35','#a37352',6);
+ if(i===5||i===6)return R(1,12,61,39,m)+R(6,16,51,23,light)+R(11,25,16,10,ink)+R(36,25,16,10,ink)+R(22,44,21,5,ink);
+ if([3,4,7,8,9,10,14,18,19].includes(i))return R(9,7,45,56,'#a6a38d')+R(6,4,45,56,light)+line('M12 16H44','#a46750',2)+rep(4,j=>R(12,23+j*7,26-(j%2)*8,2,m))+(i===18?path('M11 48L22 30L34 48L44 23','none',rust,2):'');
+ if(i===11)return R(12,9,39,43,light)+R(14,9,35,8,'#937e67')+R(51,18,10,5,brass)+R(51,40,10,5,brass);
+ if(i===12)return R(0,14,66,41,ink)+R(3,22,60,28,light)+rep(8,j=>R(4+j*7,22,1,28,ink))+rep(5,j=>R(10+j*10,22,4,16,ink));
+ if(i===13)return R(14,9,14,40,m)+R(34,9,14,40,m)+R(10,9,42,7,ink)+R(10,43,42,7,ink)+R(24,20,14,10,m);
+ if(i===15||i===16)return '<circle cx="30" cy="30" r="26" fill="none" stroke="#78877a" stroke-width="7"/>'+(i===15?rep(8,j=>line('M30 30L'+(30+Math.cos(j*Math.PI/4)*24)+' '+(30+Math.sin(j*Math.PI/4)*24),'#78877a',1)):line('M49 50L62 63','#a88b63',6));
+ if(i===17)return R(0,6,63,6,brass)+rep(3,j=>{let x=12+j*18;return line('M'+x+' 12V22',m,2)+R(x-4,22,8,20+j*7,m)+R(x-7,19,14,9,ink)});
+ return pix(sprites[icons[i]],scale)
+}
 function roomArt(){
  const home=place==='home',r=room;let art=roomFrame(r,home);
  if(home&&r===0){
@@ -121,7 +158,7 @@ $('#backBtn').onclick=()=>step('out');$('#actions').onclick=e=>{if(e.target.clos
 const dlg=$('#panel'),body=$('#panelBody');
 function setPanel(type,title,html,push=true){
  if(!dlg.open){lastFocus=document.activeElement;dlg.showModal();dialogStack=[]}
- else if(push&&panelType)dialogStack.push({type:panelType,subject,person:chatPerson,scroll:body.scrollTop});
+ else if(push&&panelType)dialogStack.push({type:panelType,subject,person:chatPerson,scroll:dlg.scrollTop,tab:journalTab});
  stopAudio();panelType=type;$('#panelTitle').textContent=title;body.innerHTML=html;dlg.scrollTop=0;const returnBtn=body.querySelector('[data-act=dismiss]');if(returnBtn&&dialogStack.length&&returnBtn.textContent!=='放回')returnBtn.textContent='← 返回上一步';
 }
 function closePanel(){if(dlg.open)dlg.close()}
@@ -129,7 +166,7 @@ dlg.addEventListener('close',()=>{stopAudio();panelType='';dialogStack=[];lastFo
 $('#closeBtn').onclick=closePanel;
 dlg.addEventListener('cancel',()=>stopAudio());
 dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
-function dismiss(){if(!dialogStack.length)return closePanel();const a=dialogStack.pop();if(a.type==='item')openItem(a.subject,false);else if(a.type==='chat')openChat(a.person,a.subject,false);else if(a.type==='gift')showGift(a.subject,false);else if(a.type==='gifts')showGifts(false);else if(a.type==='journal')showJournal(false);else if(a.type==='map')showMap(false);else closePanel()}
+function dismiss(){if(!dialogStack.length)return closePanel();const a=dialogStack.pop();if(a.type==='item')openItem(a.subject,false);else if(a.type==='chat')openChat(a.person,a.subject,false);else if(a.type==='gift')showGift(a.subject,false);else if(a.type==='gifts')showGifts(false);else if(a.type==='journal')showJournal(false,a.tab||'memory');else if(a.type==='map')showMap(false);else closePanel();dlg.scrollTop=a.scroll||0}
 const back=()=>dialogStack.length?B('dismiss','← 返回上一步'):B('dismiss','放回 / 关闭');
 const notes=[
  '磕缺的金属会影响振动。Mori 留着它，却不用它给客人定标准音。',
