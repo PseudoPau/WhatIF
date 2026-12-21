@@ -34,3 +34,11 @@ dialog.book{width:min(960px,96vw);background:#596353;border:0;border-radius:9px;
 .postcard:before{content:'';position:absolute;top:-7px;left:32%;width:36%;height:15px;background:#dbcda9c9;transform:rotate(4deg)}
 .entry button:not(.erase){max-width:230px;margin:18px auto}.postcard:hover{transform:none}
 @media(max-width:720px){.spread{display:flex;flex-direction:column}.spread nav{order:-1;flex-direction:row;padding:0;position:sticky;top:43px;background:#596353;z-index:3}.spread nav button{writing-mode:horizontal-tb;padding:6px 14px;border-radius:4px 4px 0 0}.leaf{min-height:0;padding:16px}.month:after{display:none}.days{row-gap:1px}.days button{height:34px}.monthline,.legend{margin:0 0 5px}.ruled{min-height:220px}.spread:has(.stars,.gifts) .month{display:none}}
+dialog:has(.solo){width:min(94vw,530px)}
+.solo{max-width:410px;margin:auto}.solo .objectview{display:block;width:100%;max-width:360px;margin:auto;padding:0}.solo p{margin:14px auto;line-height:1.8}.solo details{font-size:13px;color:var(--muted)}.solo summary{cursor:pointer}
+.aside:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.aside button,.solo details button{border:0;background:transparent;color:var(--green);padding:6px 0;font-size:13px;margin-right:10px}.aside button:hover,.solo details button:hover{text-decoration:underline}
+.memo,.memo:hover{display:block;position:relative;margin:22px auto 28px;width:min(90%,275px);height:285px;padding:24px 10px;border:none;background:#f6eac6;color:#48443c;font:17px/2.7 Georgia,serif;transform:rotate(-4deg);box-shadow:4px 7px 0 #53442520;transition:transform .25s}
+.memo span{display:block;color:#9c5e42;border-bottom:1px solid #cdbb95;margin-bottom:18px}
+.memo:after{content:'';position:absolute;right:0;bottom:0;border:18px solid #fff7de;border-right-color:#d3c49f;border-bottom-color:#d3c49f}
+.memo.reverse{transform:rotate(3deg);background:repeating-linear-gradient(#f6eac6 0 35px,#ddcfac 35px 36px);text-align:left;padding:32px 22px;line-height:36px}.memo.reverse em{display:block;text-align:right;margin-right:18px}.hint{text-align:center;display:block}.hint[hidden]{display:none}

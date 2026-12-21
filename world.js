@@ -197,7 +197,7 @@ const topicWords=[
  ['金属','音叉','音准','材料','修复','修理','缺陷'],['振动','波','频率','声音','节奏','物理','共振','图案','参数'],['空间','建筑','回声','尺度','声音','物理','管'],['琴键','手工','字','记号','设计','痕迹'],['家人','爸爸','记忆','修复','家庭','习惯','故事'],['海','旅行','录音','城市','调查','谜','声音'],['城市','街道','地图','声音','录音','观察','再创作','艺术'],['历史','唱片','电影','档案','资料','音乐'],['电影','语言','表达','停顿','对话','剪辑','情绪'],['知识','索引','档案','分类','观察','信息','关系'],['旅行','火车','车票','文字','记忆','城市','日记'],['茶','生活','习惯','日常','材料'],['琴','音乐','记忆','练习','创作','即兴'],['鸟','自然','观察','摄影','望远镜','野外'],['计划','生活','日记','时间','工作','习惯'],['车','自行车','机械','速度','修理','声音'],['码头','海','声音','电影','金属','想象'],['风','乐器','声音','金属','邻居','手工'],['城市','空间','建筑','回声','地图','海','观察','测量','尺度','几何'],['信','录音','故事','谜','文字','档案']
 ];
 const frontText={7:['NATIONAL JUKEBOX','Mori 的收藏目录','录音档案 · 外部链接'],3:['C4 / 星期二','D4 / 薄荷','E4 / 老朋友'],4:['维修单 04','踏板处异响','委托：消除声音'],9:['索引 / 林先生','楼上传来','隔着墙','离麦克风太近'],10:['旧车票 / 1998','夜车 · 22:10','第三站 · 06:30'],14:['THU.','上午 · 修琴','下午 · 搬书柜','晚上 · 自己的时间'],19:['Mori 收','林 / 亲笔','请翻看盒底']};
-const reverseText={7:['索引卡背面','先找演奏者','再找换气的那一刻'],3:['背面 · 铅笔字','“星期二想休息”','手写的键序没有变。'],4:['补记 / 女儿来电','在隔壁听到这一声','就知道爸爸回家了。'],9:['检索练习','从听者的位置出发','而不是物品名称'],10:['票根背面','第一张：忘带伞','第二张：夜车太冷','第三张：没人让我再来一首'],14:['周四 · 结束','尾款收到了。','书柜搬好了。','螺丝还没找到。'],19:['信的背面','“你把盒底翻过来了吗？”','Mori：只有一小块白胶带。']};
+const reverseText={7:['索引卡背面','先找演奏者','再找换气的那一刻'],3:['背面 · 铅笔字','“星期二想休息”','手写的键序没有变。'],4:['补记 / 女儿来电','在隔壁听到这一声','就知道爸爸回家了。'],9:['检索练习','从听者的位置出发','而不是物品名称'],10:['票根背面','第一张：忘带伞','第二张：夜车太冷','第三张：没人让我再来一首'],14:['Mori','晚上找了三个小时','掉进地板缝的螺丝。','没找到。'],19:['信的背面','“你把盒底翻过来了吗？”','Mori：只有一小块白胶带。']};
 function artifactArt(i,flipped=false){
  const bg=R(0,0,320,230,'#e3e2d4')+rep(35,j=>R(j*49%320,j*53%230,2,2,'#c5c3b1'));
  let art='';
@@ -240,7 +240,7 @@ function stopAudio(){players.forEach(o=>{try{o.stop()}catch{}});players=[]}
 function range(label,min,max,val,unit){return '<label>'+label+' <output id="value">'+val+'</output> '+unit+'<input id="param" type="range" min="'+min+'" max="'+max+'" value="'+val+'"></label>'}
 const tone=[262,294,330,349,392,440,494];
 function control(i){let a='';
- if(i===-1)return '<label>窗口亮灯数量 <output id="value">4</output><input id="param" type="range" min="0" max="7" value="4"></label><div class="figure-note">试着改变亮灯数量。这是小猫画的渡船速写。</div>';
+ if(i===-1)return '<label>窗口亮灯数量 <output id="value">4</output><input id="param" type="range" min="0" max="7" value="4"></label>';
  if(i===1)a=range('频差',0,9,3,'Hz')+B('sound','试听两片')+B('stop','停止')+'<svg viewBox="0 0 250 60" id="wave" aria-label="拍频波形"></svg>';
  else if(i===2||i===18)a=range('回声延迟',80,700,300,'ms')+row(B('sound','敲一下'),B('stop','停止'));
  else if(i===12)a=row(...tone.map((n,j)=>B('tone'+j,['C','D','E','F','G','A','B'][j])));
@@ -262,13 +262,23 @@ function wireControls(i){
   if(i===13){const el=$('.objectview svg');if(el){el.querySelector('#finder')?.remove();el.insertAdjacentHTML('beforeend','<g id="finder">'+R(18+Number(p.value)*2.2,58,72,62,'transparent').replace('/>',' stroke="#f8f1d5" stroke-width="4"/>')+'</g>')}$('#sample').textContent=(+p.value>=64&&+p.value<=91)?'找到一只停在枝头的小鸟。':'移动取景框，找一找小鸟。'}
  }p.oninput=update;update()
 }
-function openItem(i,push=true){if(!things[i])return;setPanel('item',things[i][0],'<div class="split"><div><div class="objectview">'+artifactArt(i)+'</div>'+control(i)+'<small>岛上虚构藏品 · 操作为示意</small></div><div><small>'+rooms[Math.floor(i/5)]+'</small><p class="letter">'+E(things[i][1])+'</p><p>'+E(notes[i])+'</p>'+(things[i][3]?'<p class="linkrow"><a href="'+E(things[i][3])+'" target="_blank" rel="noopener noreferrer">'+E(things[i][4])+' ↗（外部资料）</a></p>':'')+'<div class="sub">'+row(B(place==='mori'?'askMori':'visitFromGift',place==='mori'?'和 Mori 聊这件东西':'去岛上找 Mori','primary'),B('star',S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐'),B('dismiss','放回'))+'</div></div></div>',push);
+function exhibit(i){
+ if(i===14)return '<button class="memo" data-act="flip"><span>THU.</span>上午　修琴<br>下午　帮邻居搬书柜<br>晚上　留给自己</button><small class="hint">点击便笺翻面</small>';
+ if(frontText[i])return '<button class="objectview fold" data-act="flip">'+artifactArt(i)+'</button><small class="hint">点击翻面</small>';
+ return '<div class="objectview">'+artifactArt(i)+'</div>'+control(i)
+}
+function openItem(i,push=true){if(!things[i])return;
+ const extra=things[i][3]?'<a href="'+E(things[i][3])+'" target="_blank" rel="noopener noreferrer">'+E(things[i][4])+' ↗</a>':'';
+ setPanel('item',things[i][0],'<div class="solo">'+exhibit(i)+(!frontText[i]?'<p>'+E(things[i][1])+'</p>':'')+'<div class="aside" '+(i===14?'hidden':'')+'>'+B('star',S.stars.includes(i)?'★ 已收藏':'☆ 收藏')+extra+B(place==='mori'?'askMori':'visitFromGift',place==='mori'?'和 Mori 聊聊':'去找 Mori')+'</div></div>',push);
  subject=i;flipped=false;if(!S.seen.includes(i))S.seen.push(i);save();wireControls(i)
 }
 function playControl(id){
  const i=subject, v=Number($('#param')?.value||3);stopAudio();
  if(id==='stop')return;
- if(id==='flip'){flipped=!flipped;$('.objectview').innerHTML=artifactArt(i,flipped);return}
+ if(id==='flip'){flipped=!flipped;
+ if(i===14){const note=$('.memo');note.classList.toggle('reverse',flipped);note.innerHTML=flipped?'晚上找了三个小时<br>掉进地板缝的螺丝。<br><br>没找到。<em>Mori</em>':'<span>THU.</span>上午　修琴<br>下午　帮邻居搬书柜<br>晚上　留给自己';if(panelType==='item')$('.aside').hidden=false}
+ else $('.objectview').innerHTML=artifactArt(i,flipped);
+ const hint=body.querySelector('.hint');if(hint)hint.hidden=true;return}
  if(/^tone/.test(id)){sound(tone[+id.slice(4)]);return}if(/^chime/.test(id)){sound([880,660,440][+id.slice(5)],1.5);return}
  if(id==='sampleA'||id==='sampleB'){
   const b=id==='sampleB'; if(i===8){$('#sample').textContent=b?'我……（停两拍）愿意。':'我愿意。';sound(440,.14,0);sound(440,.14,b?1.2:.22);return}
@@ -358,7 +368,7 @@ function showGifts(push=true){
 }
 function showGift(n,push=true){
  const g=S.gifts[n];if(!g)return;g.opened=true;save();
- setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="split"><div><div class="objectview">'+artifactArt(g.id)+'</div>'+control(g.id)+'</div><div><small>'+E(S.name)+' · '+(g.id===-1?'初次见面':stamp(g.at))+'</small><p class="letter">'+E(g.id===-1?'第一次坐船回来的时候，岸上有一排亮着灯的房子。我画了一张小图，想给你看看。':g.message||'我从 Mori 那里整理了一份关于'+things[g.id][0]+'的小实验。')+'</p>'+(g.id<0?'<p>你可以讲讲自己看到的世界，也可以直接合上。小猫不会替你假设兴趣。</p>':'<p>'+E(notes[g.id])+'</p><div class="sub"><small>为什么带回来</small><p>'+E(g.reason)+'</p>'+(g.quote?'<div class="memory">你曾说：'+E(g.quote)+'</div>':'')+(g.try?'<p class="memory">要不要试试：'+E(g.try)+'</p>':'')+'<small>'+E(g.mode||'离线规则')+' · 来源：'+(Math.floor(g.id/5)===2?'Mori 的家':'Mori 的'+rooms[Math.floor(g.id/5)])+'</small></div>'+row(B('source','查看原物'),B('visitFromGift','亲自拜访 Mori')))+'<div class="sub">'+row(B('reply','回应 '+S.name,'primary'),back())+'</div></div></div>',push);
+ setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="solo">'+exhibit(g.id)+'<p>'+E(g.id<0?'我坐在渡船的最后一排，画了岸边亮灯的窗户。':g.message||g.reason)+'　— '+E(S.name)+'</p>'+(g.id>=0?'<details><summary>为什么选它</summary>'+(g.message?'<p>'+E(g.reason)+'</p>':'')+(g.quote?'<blockquote>'+E(g.quote)+'</blockquote>':'')+'<small>'+E(g.mode||'离线规则')+'</small>'+B('source','查看原物')+B('visitFromGift','拜访 Mori')+'</details>':'')+'<div class="aside">'+B('reply','回应 '+S.name)+'</div></div>',push);
  subject=n;flipped=false;wireControls(g.id);render()
 }
 let picked=new Date(),oldPage=false;
@@ -468,7 +478,7 @@ body.onclick=e=>{
  if(a==='reply'||a==='catChat')return openChat('cat');
  if(a==='suggest'){return sendChat('最近在忙什么？')}
  if(a==='related'){return openItem(subject>=0?subject:5)}
- if(a==='star'){let i=subject;S.starDates??={};if(!S.stars.includes(i))S.starDates[i]=Date.now();S.stars=S.stars.includes(i)?S.stars.filter(j=>j!==i):[...S.stars,i];save();b.textContent=S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐';return}
+ if(a==='star'){let i=subject;S.starDates??={};if(!S.stars.includes(i))S.starDates[i]=Date.now();S.stars=S.stars.includes(i)?S.stars.filter(j=>j!==i):[...S.stars,i];save();b.textContent=S.stars.includes(i)?'★ 已收藏':'☆ 收藏';return}
  if(/^(sound|stop|flip|sample|tone|chime)/.test(a)){
   const old=subject;if(panelType==='gift')subject=S.gifts[subject].id;playControl(a);subject=old;return;
  }
