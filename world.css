@@ -2,3 +2,4 @@
 
 details{margin-top:9px}summary{cursor:pointer;color:var(--green)}.row{row-gap:7px}
 .stage{background:#dfe4dc;border-color:#9aab9c;box-shadow:3px 4px #d9ded2}svg [data-place]:hover{filter:drop-shadow(2px 2px #987d5866)}
+body.embed .shell{padding:10px 13px 8px}body.embed header{padding-bottom:7px}body.embed .placebar{margin:10px 0 8px}body.embed .under{margin:9px 0 3px;gap:8px}body.embed .status{min-height:15px}body.embed footer{padding-top:7px}body.embed .wordmark{font-size:23px}
