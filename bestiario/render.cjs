@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),{createCanvas}=require('@napi-rs/canvas'
 let context={};vm.runInNewContext(fs.readFileSync('works.js','utf8')+';this.items=gallery',context)
 const api=fs.readFileSync('engine.js','utf8').split('String.raw`')[1].split('`')[0]
 function run(score,on){
-const c=createCanvas(800,520),box={Math,ctx:c.getContext('2d'),on}
+const c=createCanvas(800,520),box={OffscreenCanvas:class{constructor(w,h){return createCanvas(w,h)}},Math,ctx:c.getContext('2d'),on}
 vm.runInNewContext(api+score+`
 x=ctx;init()
 for(t=0;t<49;t++){

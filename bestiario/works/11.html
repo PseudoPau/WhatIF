@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';worker-src blob:;connect-src 'none';base-uri 'none';form-action 'none'"><title>水纹纸</title><style>*{margin:0}body{background:#111820;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,153.846vh);touch-action:none;cursor:crosshair}output{position:absolute;top:5%;color:white}</style><canvas width=800 height=520></canvas><output></output><script>(function run(score){
+ const c=document.querySelector('canvas'),msg=document.querySelector('output')
+ const blob=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const api=String.raw`
+ let x,t=0,P={x:400,y:260,down:false},seed=1234
+ const R=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2,
+ bg=k=>{x.fillStyle=k;x.fillRect(0,0,800,520)},
+ dot=(a,b,r,k)=>{x.fillStyle=k;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.fill()},
+ line=(a,b,u,v,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(u,v);x.stroke()},
+ ring=(a,b,r,k,w=1)=>{x.strokeStyle=k;x.lineWidth=w;x.beginPath();x.arc(a,b,Math.abs(r),0,tau);x.stroke()}
+ `
+ const url=blob(api+'\n'+score+'\n'+`
+ onmessage=e=>{if(e.data.canvas){x=e.data.canvas.getContext('2d');init();setInterval(()=>{x.save();draw();x.restore();t++;if(t%12===1)postMessage('ok')},33)}
+ else{P=e.data;input(P.kind)}}
+ `)
+ let w=new Worker(url),last=Date.now(),ready=false
+ function stop(){w.terminate();msg.textContent='作品未响应，请关闭后重试';clearInterval(check)}
+  document.addEventListener("visibilitychange",()=>{last=Date.now()});let check=setInterval(()=>{if(!document.hidden&&Date.now()-last>4000)stop()},900)
+ w.onerror=stop;w.onmessage=e=>{if(e.data==='ok'){last=Date.now();if(!ready){ready=true;parent.postMessage('painted','*')}}}
+ const canvas=c.transferControlToOffscreen();w.postMessage({canvas},[canvas])
+ let down=false
+ for(let kind of ['down','move','up','cancel'])c.addEventListener('pointer'+kind,e=>{
+ if(kind==='down'){c.setPointerCapture(e.pointerId);down=true}else if(kind!=='move')down=false
+ let r=c.getBoundingClientRect();w.postMessage({kind:kind==='cancel'?'up':kind,x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*520/r.height,down})})
+})("\nlet mask,energy=0,phase=0,last\nfunction brush(a,b,u,v,w){\n mask.lineCap='round';mask.strokeStyle='#fff';mask.lineWidth=w;mask.beginPath();mask.moveTo(a,b);mask.lineTo(u,v);mask.stroke()\n}\nfunction init(){\n mask=new OffscreenCanvas(800,520).getContext('2d')\n mask.beginPath();mask.moveTo(55,350);mask.bezierCurveTo(265,110,410,332,738,128);mask.bezierCurveTo(560,390,305,209,55,350);mask.fill()\n energy=.85\n}\nfunction input(k){\n if(k==='down'){last=[P.x,P.y];brush(P.x,P.y,P.x+.2,P.y,55)}\n if(P.down&&last){brush(...last,P.x,P.y,55);last=[P.x,P.y];energy=1}\n if(k==='up'||k==='cancel')last=null\n}\nfunction draw(){\n if(!P.down&&energy\u003c.003)return\n phase+=energy*.054;energy=P.down?1:energy*.94\n x.clearRect(0,0,800,520);bg('#152f46')\n let colors=['#102d45','#143f58','#266678','#b4c7b8','#faf1db','#214860','#0f263d','#bf4828','#df995d','#fbefd7']\n for(let j=-18;j\u003c91;j++){\n x.beginPath()\n for(let a=-5;a\u003c=810;a+=5){\n let b=j*7+42*Math.sin(.013*a+j*.09+phase)+22*Math.sin(.018*a-j*.07-phase)+10*Math.sin(.036*a+j*.17)+.09*(400-a)\n x.lineTo(a,b)}\n x.lineWidth=10;x.strokeStyle=colors[(j+200)%10];x.stroke()\n }\n x.globalCompositeOperation='destination-in';x.drawImage(mask.canvas,0,0)\n x.globalCompositeOperation='destination-over';bg('#f6efdb')\n}\n")</script>

@@ -113,3 +113,34 @@ function draw(){bg('#32192e');for(let r=55;r<510;r+=5)ring(400,260,r,'#eb8554',2
 for(let p of scars){p[1]+=2.5/(p[0]+55);let a=400+p[0]*Math.cos(p[1]),b=260+p[0]*Math.sin(p[1]);x.save();x.beginPath();x.arc(a,b,32+p[2]*48,0,tau);x.clip();for(let r=Math.max(1,Math.floor((p[0]-145)/5))*5;r<p[0]+145;r+=5)ring(462,255,r,'#301735',3);x.restore()}
 dot(400,260,70,'#f8c47d')}
 })
+work('水纹纸','按住拖动，擦开纸面。松手后，墨纹会慢慢停下来。','你画出的空白决定了能看到哪一部分墨纹。',function(){
+let mask,energy=0,phase=0,last
+function brush(a,b,u,v,w){
+ mask.lineCap='round';mask.strokeStyle='#fff';mask.lineWidth=w;mask.beginPath();mask.moveTo(a,b);mask.lineTo(u,v);mask.stroke()
+}
+function init(){
+ mask=new OffscreenCanvas(800,520).getContext('2d')
+ mask.beginPath();mask.moveTo(55,350);mask.bezierCurveTo(265,110,410,332,738,128);mask.bezierCurveTo(560,390,305,209,55,350);mask.fill()
+ energy=.85
+}
+function input(k){
+ if(k==='down'){last=[P.x,P.y];brush(P.x,P.y,P.x+.2,P.y,55)}
+ if(P.down&&last){brush(...last,P.x,P.y,55);last=[P.x,P.y];energy=1}
+ if(k==='up'||k==='cancel')last=null
+}
+function draw(){
+ if(!P.down&&energy<.003)return
+ phase+=energy*.054;energy=P.down?1:energy*.94
+ x.clearRect(0,0,800,520);bg('#152f46')
+ let colors=['#102d45','#143f58','#266678','#b4c7b8','#faf1db','#214860','#0f263d','#bf4828','#df995d','#fbefd7']
+ for(let j=-18;j<91;j++){
+ x.beginPath()
+ for(let a=-5;a<=810;a+=5){
+ let b=j*7+42*Math.sin(.013*a+j*.09+phase)+22*Math.sin(.018*a-j*.07-phase)+10*Math.sin(.036*a+j*.17)+.09*(400-a)
+ x.lineTo(a,b)}
+ x.lineWidth=10;x.strokeStyle=colors[(j+200)%10];x.stroke()
+ }
+ x.globalCompositeOperation='destination-in';x.drawImage(mask.canvas,0,0)
+ x.globalCompositeOperation='destination-over';bg('#f6efdb')
+}
+})

@@ -4,7 +4,7 @@ const src=f=>fs.readFileSync(f,'utf8'),fixture={title:'test',hint:'press',idea:'
 const $=()=>({value:'test'}),key='dummy';let ids,abort,baseWork,response,status,request
 const fetch=async(url,args)=>{assert.equal(url,'https://api.deepseek.com/chat/completions');request=JSON.parse(args.body);return {ok:status===200,status,json:async()=>({choices:[{message:{content:response}}],usage:{total_tokens:202}})}}
 const a=src('app.js')
-eval(src('cards.js')+'\n'+a.slice(a.indexOf('const brief='),a.indexOf('function probe'))+`
+eval(src('diagrams.js')+'\n'+src('cards.js')+'\n'+a.slice(a.indexOf('const brief='),a.indexOf('function probe'))+`
 ;(async()=>{
 status=200;response=JSON.stringify(fixture)
 for(ids of JSON.parse(src('cases.json'))){
