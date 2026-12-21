@@ -1,0 +1,367 @@
+'use strict';
+const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=(id,label,cls='')=>'<button type="button" data-act="'+id+'" class="'+cls+'">'+E(label)+'</button>';
+const row=(...a)=>'<div class="row">'+a.join('')+'</div>';
+const key='whatif.archipelago.20261221';
+const fresh=()=>({name:'小猫',day:1,gifts:[{id:-1,opened:false,day:1,reason:'自己的旅行见闻',source:'小猫第一次旅行'}],memory:[],chat:{cat:[],mori:[]},seen:[],stars:[],trips:[],catAway:false,place:'home',room:null,pos:{home:[261,271],mori:[290,335]},visited:false});
+let S=fresh();try{const old=JSON.parse(localStorage.getItem(key));if(old)S={...S,...old}}catch{}
+const isMori=location.pathname.endsWith('mori-island.html');
+if(isMori&&S.place!=='mori'){S.place='mori';S.room=null;S.visited=true}
+if(location.search.includes('home=1')&&S.place!=='home'){S.place='home';S.room=null}
+let place=S.place,room=S.room, panelType='',subject=-1,chatPerson='cat',busy=false,travel=false,dialogStack=[],lastFocus=null, audio,players=[], api={url:'https://api.deepseek.com/chat/completions',model:'deepseek-chat',key:''},status='';
+if(S.catAway){S.catAway=false;S.trips.push({day:S.day,note:'上次旅行因关闭页面中断。可以再出发。'})}
+function save(){S.place=place;S.room=room;try{localStorage.setItem(key,JSON.stringify(S))}catch{status='浏览器未能保存这次进度。'}}
+const hRooms=['家','码头'], names={home:'自己的岛',mori:'Mori 的岛'};
+const svg=(body,h=410)=>'<svg viewBox="0 0 640 '+h+'" xmlns="http://www.w3.org/2000/svg" aria-label="探索场景">'+body+'</svg>';
+const R=rect, T=(x,y,t,color=ink,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" style="font-size:'+size+'px">'+E(t)+'</text>';
+const path=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const line=(d,c,w=3)=>path(d,'none',c,w);
+const cat=pix('..x...x../..xx.xx../..xxxxx../..xwxwx../..xxxxx../.xxxxxx.x/xxxxxxxxx/xx.xxxx../...x..x..',5);
+const person=pix('.xxx./xxxxx/.ppp./.bbb./bbbbb/.x.x.',5);
+const islandPath='M31 157H62V93H123V57H225V30H389V53H506V91H558V138H606V264H563V312H477V351H354V366H209V337H124V300H69V260H31Z';
+function spots(k,x,y,art,label,w=106,wide=106){
+return '<g data-place="'+k+'" role="button" tabindex="0" aria-label="'+E(label)+'">'+at(x,y,R(-wide/2,-87,wide,114,'transparent')+art+R(-w/2,-1,w,25,ink)+T(0,16,label,paper,13))+'</g>'}
+const plant=(x,y)=>at(x,y,tree,1.2);
+function water(){return R(0,0,640,410,sea)+'<g class="water">'+rep(140,i=>R(i*137%640,i*53%410,5+i%17,2,i%4?'#aac4b9':'#f5f6ed'))+'</g>'}
+function buildMap(){
+ const home=place==='home',p=S.pos[place];
+ let art=water()+'<path d="'+islandPath+'" fill="#87a293" transform="translate(0 11)"/>'+path(islandPath,home?'#daddc0':'#d4d9bd',ink,2);
+ // sparse details, walkways, docks
+ art+=rep(190,i=>R(77+i*53%479,100+i*37%194,2+i%3,2,i%4?'#b5bd9d':'#f7f4e2'))+
+ line(home?'M321 359V284H202V152H433V264H321':'M321 359V286H184V161H332V118H455V265H321','#f5eed8',19)+
+ rep(9,i=>R(292,328+i*8,58,6,'#a38864'))+
+ [[75,113],[101,89],[524,105],[524,210],[374,53],[339,58],[121,246],[159,285],[493,296],[58,183]].map(([x,y])=>plant(x,y)).join('');
+ if(home){
+  art+=spots('r0',192,147,at(-54,-82,house('r'),1.12),'家',75,130);
+  art+=spots('journal',425,145,at(-32,-60,R(0,0,64,48,'#a5815c')+R(4,4,56,40,paper)+R(31,4,2,40,ink)+rep(4,i=>R(9,11+i*7,16,2,'#c1b79c'))+rep(4,i=>R(38,11+i*7,17,2,'#c1b79c'))),'手帐',86);
+  art+=spots('r1',321,361,at(45,-15,boat,1.1),'码头',87);
+  art+=spots(S.catAway?'away':'cat',324,238,at(-23,-52,'<g class="cat">'+cat+'</g>'),S.catAway?'小猫不在家':S.name.slice(0,8),108);
+  art+=spots('gifts',439,263,at(-32,-49,R(0,8,64,34,'#a36047')+R(4,0,56,36,'#eee6cf')+line('M4 0L32 22L60 0',ink,2)+R(28,19,8,8,'#a25d45')),'信箱'+(S.gifts.some(g=>!g.opened)?' · 新':''));
+ }else{
+  art+=spots('r0',184,144,at(-49,-76,house('r'),1.04),rooms[0]);
+  art+=spots('r1',453,136,at(-49,-76,house('g'),1.04),rooms[1]);
+  art+=spots('r2',462,272,at(-49,-76,house('y'),1.04),rooms[2],118);
+  art+=spots('r3',321,361,at(44,-12,boat,1.06),rooms[3]);
+  art+=spots('mori',316,221,at(-20,-55,owner,1.25),'Mori',75);
+ }
+ art+='<g id="avatar" class="avatar" style="transform:translate('+p[0]+'px,'+p[1]+'px)">'+person+'</g>';
+ return svg(art)
+}
+const positions=[
+ [[135,160],[258,160],[443,151],[185,285],[437,285]],
+ [[133,139],[319,139],[504,139],[185,291],[446,291]],
+ [[148,152],[430,144],[154,293],[474,297],[318,214]],
+ [[146,162],[330,170],[489,140],[179,287],[456,285]]
+];
+// Separate room layouts with furniture that belongs to that space.
+function roomFrame(r,home){
+ let base=R(0,0,640,410,'#e4e4d4')+R(0,244,640,166,'#c8b99a')+rep(18,i=>R(i*37,244,1,166,'#b4a989'))+R(0,235,640,9,'#a78e6d')+R(18,19,604,219,'#eae6d9');
+ if(home&&r===1)return water()+R(20,35,600,220,'#daddc0')+R(267,215,106,195,'#b49770')+rep(15,i=>R(270,218+i*13,100,2,'#e1c49b'))+at(381,230,boat,2)+T(320,50,'渡船停在岸边');
+ if(home){
+  base+=R(32,60,160,124,'#a88a66')+R(40,67,144,107,'#acccc4')+R(110,67,5,107,ink)+R(40,118,144,5,ink)+R(261,71,124,112,'#b69a74')+R(272,83,102,84,'#e7ddc3')+
+  R(40,257,230,93,'#b09471')+R(44,249,222,85,'#eee5ce')+R(44,252,85,34,'#f6f1e3')+R(365,229,222,15,'#957956')+R(375,244,12,84,'#957956')+R(562,244,12,84,'#957956')+R(235,300,130,73,'#9baf93')+rep(9,i=>R(240+i*14,305,7,63,'#c2c4a6'));
+  return base
+ }
+ if(r===0){
+  // woodworking bench and piano
+  base+=R(35,51,240,85,'#b6ad8f')+rep(7,i=>R(55+i*30,70,6,48,'#657b6c'))+R(27,170,566,15,'#96724e')+R(44,185,13,99,'#96724e')+R(570,185,13,99,'#96724e')+R(96,257,187,65,'#69766a')+R(103,288,174,27,'#f7f2df')+rep(15,i=>R(105+i*11,288,2,27,ink))+rep(9,i=>R(110+i*18,288,7,17,ink))+R(397,260,151,52,'#d8cba9')+R(406,311,13,45,'#a88e6b')+R(530,311,13,45,'#a88e6b')
+ }else if(r===1){
+  base=R(0,0,640,410,'#e1ddc7')+R(0,240,640,170,'#bfb79d');
+  for(let x of [28,215,402]){base+=R(x,26,186,198,'#a68b69')+R(x+8,35,170,178,'#d9c8a3')+R(x,112,186,9,'#a68b69')+R(x,205,186,11,'#a68b69')+rep(9,i=>R(x+12+i*18,42,13,60,['#8e9f8a','#986f53','#d6c4a4'][i%3]))}
+  base+=R(81,250,478,19,'#9a7d59')+R(102,269,13,96,'#9a7d59')+R(535,269,13,96,'#9a7d59');
+ }else if(r===2){
+  base+=R(362,33,208,115,'#97866d')+R(370,42,192,98,'#afc8c1')+R(465,42,4,98,ink)+R(370,90,192,3,ink)+R(55,55,196,119,'#8e9d86')+R(66,66,174,90,'#d1bd9a')+R(71,163,165,10,'#9f8260')+R(78,240,209,69,'#736953')+R(85,267,196,32,'#f1e9d0')+rep(15,i=>R(86+i*13,267,1,32,ink))+R(357,235,206,13,'#957956')+R(366,248,10,94,'#957956')+R(547,248,10,94,'#957956')+R(266,174,84,75,'#bca786')
+ }else{
+  base=water()+path('M0 35H640V206H543V263H94V230H0Z','#daddc0',ink,1)+R(46,236,550,19,'#a88b63')+R(42,255,560,115,'#c4a47b')+rep(12,i=>R(46,258+i*9,552,2,'#947e5f'))+R(490,54,9,107,ink)+R(530,54,9,107,ink)+R(482,54,67,7,ink)+at(530,330,boat,1.5)+line('M37 233V124H584V233','#8e927c',3)
+ }
+ return base;
+}
+function objectIcon(i,scale=7){let a=sprites[icons[i]]; return pix(a,scale)}
+function roomArt(){
+ const home=place==='home',r=room;let art=roomFrame(r,home);
+ if(home&&r===0){
+  art+=spots('cat',288,301,at(-23,-51,cat),S.name,95)+spots('gifts',480,228,at(-29,-49,R(0,5,58,37,'#e9dcc0')+line('M0 5L29 25L58 5',ink,2)+R(25,23,8,8,rust)),'礼物',72)+spots('journal',324,169,at(-30,-52,R(0,0,60,42,ink)+R(4,4,52,34,'#f0e6cf')+R(29,4,2,34,ink)),'手帐',72)
+ }else if(home){art+=spots('travel',322,310,at(-23,-64,boat,1.22),'去 Mori 的岛',144,150)}
+ else{
+  art+=positions[r].map(([x,y],j)=>{const i=r*5+j;return spots('i'+i,x,y,at(-29,-64,objectIcon(i,7)),things[i][0].slice(0,10),Math.min(185,Math.max(90,things[i][0].length*15)),140)}).join('');
+  art+=spots('mori',548,377,at(-18,-53,owner,1.05),'Mori',72);
+ }
+ art+=spots('out',74,377,at(-24,-59,R(0,0,48,49,ink)+R(5,4,38,45,'#c2ad83')+R(31,26,4,4,ink)),'出门',70);
+ return svg(art)
+}
+function render(){
+ $('#locationType').textContent=(place==='home'?'HOME':'AWAY · MORI')+' / 第 '+S.day+' 天';
+ $('#locationName').textContent=room==null?names[place]:(place==='home'?hRooms[room]:rooms[room]);
+ $('#world').innerHTML=room==null?buildMap():roomArt();
+ $('#backBtn').hidden=room==null;$('#unread').textContent=S.gifts.some(g=>!g.opened)?'●':'';
+ $('#mode').textContent=api.key?'已填写 API · 未验证时使用离线兜底':'离线原型 · 模拟对话与决策';
+ let g='',a=[];
+ if(place==='home'){
+  if(room===1){g='渡船在这里。你可以自己出发，小猫也能独自去拜访。';a=[B('travel','乘船去 Mori 的岛','primary'),B('out','回到岛上')]}
+  else if(room===0){g='这是你和 '+S.name+' 的家。礼物、聊天和手帐都在这里。';a=[B('cat','聊聊'),B('gifts','打开礼物','primary')]}
+  else {g=S.gifts.some(a=>!a.opened)?S.name+' 带了东西回来。打开信箱看看。':S.catAway?S.name+' 正在旅行。你可以翻看手帐或自己登岛。':'点房子、信箱或码头，也可以点地面走走。';a=[B('cat','和'+S.name+'聊聊'),B('gifts','礼物'+(S.gifts.some(g=>!g.opened)?' · 新':'') ,'primary'),B('r1','去码头')];if(S.gifts[0].opened&&!S.catAway)a.push(B('nextday','推进到明天'))}
+ }else{
+  if(room==null){g='你在 Mori 的岛上。点建筑进屋，点 Mori 打招呼。';a=[B('mori','找 Mori'),B('r3','去南码头'),B('return','乘船回家','primary')]}
+  else {g=descs[room]+' 点击物品查看。';a=[B('mori','和 Mori 聊聊'),B('out','回到岛上')];if(room===3)a.push(B('return','乘船回家','primary'))}
+ }
+ $('#guide').textContent=g;$('#actions').innerHTML=a.join('');$('#status').textContent=status;save()
+}
+function step(id){if(travel)return;if(id==='journal')return showJournal();if(id==='gifts')return showGifts();if(id==='cat')return openChat('cat');if(id==='mori')return openChat('mori');if(id==='away')return;
+ if(id==='out'){room=null;render();return}
+ if(id==='travel'||id==='return')return voyage(id==='travel'?'mori':'home');
+ if(id==='nextday')return nextDay();
+ if(/^r[0-3]$/.test(id)){let r=Number(id[1]);if(room===null){S.pos[place]=(place==='home'?[[194,185],[316,322]]:[[188,188],[451,176],[459,299],[316,322]])[r];const a=$('#avatar');if(a)a.style.transform='translate('+S.pos[place][0]+'px,'+S.pos[place][1]+'px)';travel=true;setTimeout(()=>{room=r;travel=false;render()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:370)}return}
+ if(/^i\d+$/.test(id))return openItem(Number(id.slice(1)))
+}
+function voyage(dest){if(travel||place===dest)return;closePanel();travel=true;$('#tripText').textContent=dest==='mori'?'渡船驶向 Mori 的岛…':'渡船正在回家…';$('#tripmask').hidden=false;setTimeout(()=>{place=dest;room=null;S.pos[dest]=dest==='mori'?[300,330]:[300,330];if(dest==='mori')S.visited=true;S.trips.push({day:S.day,note:dest==='mori'?'你乘船拜访 Mori。':'你乘船回到自己的岛。'});travel=false;$('#tripmask').hidden=true;status=dest==='mori'?'已经靠岸。':'欢迎回家。';render()},matchMedia('(prefers-reduced-motion: reduce)').matches?30:1150)}
+$('#world').addEventListener('click',e=>{let el=e.target.closest('[data-place]');if(el)return step(el.dataset.place);if(room!=null||travel)return;const svg=$('#world svg'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());const land=svg.querySelector('path[fill="#daddc0"],path[fill="#d4d9bd"]');if(land&&land.isPointInFill(q)&&q.y<348){S.pos[place]=[Math.round(q.x)-10,Math.round(q.y)-24];$('#avatar').style.transform='translate('+S.pos[place][0]+'px,'+S.pos[place][1]+'px)';save()}});
+$('#world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.place){e.preventDefault();step(e.target.dataset.place)}});
+$('#backBtn').onclick=()=>step('out');$('#actions').onclick=e=>{if(e.target.closest('[data-act]'))step(e.target.closest('[data-act]').dataset.act)};
+const dlg=$('#panel'),body=$('#panelBody');
+function setPanel(type,title,html,push=true){
+ if(!dlg.open){lastFocus=document.activeElement;dlg.showModal();dialogStack=[]}
+ else if(push&&panelType)dialogStack.push({type:panelType,subject,person:chatPerson,scroll:body.scrollTop});
+ stopAudio();panelType=type;$('#panelTitle').textContent=title;body.innerHTML=html;dlg.scrollTop=0;
+}
+function closePanel(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{stopAudio();panelType='';dialogStack=[];lastFocus?.focus?.();render()});
+$('#closeBtn').onclick=closePanel;
+dlg.addEventListener('cancel',()=>stopAudio());
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
+function dismiss(){if(!dialogStack.length)return closePanel();const a=dialogStack.pop();if(a.type==='item')openItem(a.subject,false);else if(a.type==='chat')openChat(a.person,a.subject,false);else if(a.type==='gift')showGift(a.subject,false);else if(a.type==='gifts')showGifts(false);else if(a.type==='journal')showJournal(false);else if(a.type==='map')showMap(false);else closePanel()}
+const back=()=>dialogStack.length?B('dismiss','← 返回上一步'):B('dismiss','放回 / 关闭');
+const notes=[
+ '磕缺的金属会影响振动。Mori 留着它，却不用它给客人定标准音。',
+ '频率接近的两个音叠加，会产生周期性的强弱变化。把差值设成 0，再和 3 Hz 比较。',
+ '两次敲击间隔越短，越难分辨为两个声音。滑块改变的是模拟回声延迟。',
+ '琴键正面几乎一样，背面的记号保存了人的使用痕迹。翻一翻。',
+ '修理不只是恢复标准，也可能意味着保留一种有意义的习惯。翻看维修单上的备注。',
+ '录音没有唯一的地点答案。试听是两种合成线索，不是真实的第 17 卷历史录音。',
+ '在外部声音地图中可以找到来自不同地点的录音与再创作。这里的 A/B 是合成对照。',
+ 'Mori 的目录卡指向真实馆藏。卡片本身和卡上的编号是虚构的。',
+ '按两个版本，比较同一行字在不同停顿下的阅读节奏。这里用视觉停顿示意。',
+ '索引按听者的位置组织，而不是按物品名称。翻开看看三个标签。',
+ '票根的正面是时间和地点，背面是旅行者的私人记忆。逐张翻看。',
+ '旧杯子的缺陷改变了喝茶的动作。转动杯子观察断口。',
+ '自由按琴键，试听自己随意建立的一段旋律。无需预先会弹琴。',
+ '望远镜与听声辨鸟是两种不同的观察方式。拖动取景框找小鸟。',
+ '手写清单既是安排也是生活的记录。翻看周四结束后的补记。',
+ '花鼓的转速决定咔哒声的密度。拖动滑块并试听。',
+ '一件物品的声音脱离原场景后，可能被重新理解。听合成的两次金属撞击。',
+ '三把扳手的长度不同，发出的音也不同。逐个敲击。',
+ '用不同的观察点比较两次回声的间隔。图示为示意，不是测绘结果。',
+ '信里并没有明确地点。翻到背面查看 Mori 补记的线索。'
+];
+const topicWords=[
+ ['金属','音叉','音准','材料','修复','修理','缺陷'],['振动','波','频率','声音','节奏','物理','共振','图案','参数'],['空间','建筑','回声','尺度','声音','物理','管'],['琴键','手工','字','记号','设计','痕迹'],['家人','爸爸','记忆','修复','家庭','习惯','故事'],['海','旅行','录音','城市','调查','谜','声音'],['城市','街道','地图','声音','录音','观察','再创作','艺术'],['历史','唱片','电影','档案','资料','音乐'],['电影','语言','表达','停顿','对话','剪辑','情绪'],['知识','索引','档案','分类','观察','信息','关系'],['旅行','火车','车票','文字','记忆','城市','日记'],['茶','生活','习惯','日常','材料'],['琴','音乐','记忆','练习','创作','即兴'],['鸟','自然','观察','摄影','望远镜','野外'],['计划','生活','日记','时间','工作','习惯'],['车','自行车','机械','速度','修理','声音'],['码头','海','声音','电影','金属','想象'],['风','乐器','声音','金属','邻居','手工'],['城市','空间','建筑','回声','地图','海','观察','测量','尺度','几何'],['信','录音','故事','谜','文字','档案']
+];
+const frontText={7:['NATIONAL JUKEBOX','Mori 的收藏目录','录音档案 · 外部链接'],3:['C4 / 星期二','D4 / 薄荷','E4 / 老朋友'],4:['维修单 04','踏板处异响','委托：消除声音'],9:['索引 / 林先生','楼上传来','隔着墙','离麦克风太近'],10:['旧车票 / 1998','夜车 · 22:10','第三站 · 06:30'],14:['THU.','上午 · 修琴','下午 · 搬书柜','晚上 · 自己的时间'],19:['Mori 收','林 / 亲笔','请翻看盒底']};
+const reverseText={7:['索引卡背面','先找演奏者','再找换气的那一刻'],3:['背面 · 铅笔字','“星期二想休息”','手写的键序没有变。'],4:['补记 / 女儿来电','在隔壁听到这一声','就知道爸爸回家了。'],9:['检索练习','从听者的位置出发','而不是物品名称'],10:['票根背面','第一张：忘带伞','第二张：夜车太冷','第三张：没人让我再来一首'],14:['周四 · 结束','尾款收到了。','书柜搬好了。','螺丝还没找到。'],19:['信的背面','“你把盒底翻过来了吗？”','Mori：只有一小块白胶带。']};
+function artifactArt(i,flipped=false){
+ const bg=R(0,0,320,230,'#e3e2d4')+rep(35,j=>R(j*49%320,j*53%230,2,2,'#c5c3b1'));
+ let art='';
+ if(i===-1){
+  art=R(25,23,270,184,'#f6efd8')+R(35,34,250,130,'#778e89')+R(35,128,250,35,'#56726f');
+  [24,38,30,53,42,26,48].forEach((h,j)=>{let x=43+j*34,y=119-h;art+=R(x,y,32,h,'#3f5351')+rep(3,k=>R(x+4+k*9,y+8,5,7,j%2?'#f9de8e':'#b4bda7'))});
+  art+=T(160,188,'渡船上的七扇窗',ink,13)+line('M36 197H284','#b7aa8c',1)
+ }else if(frontText[i]){
+  const t=flipped?reverseText[i]:frontText[i];art=R(56,26,208,181,'#b5ab92')+R(51,20,208,181,'#f7efd8')+line('M65 52H245','#b5a88b',1);
+  t.forEach((v,j)=>art+=T(155,42+j*35,v,j===0?rust:ink,j===0?15:12));
+ }else if(i===13){
+  art=R(25,26,270,178,'#95b4a3')+rep(15,j=>at(16+j*23%290,155-j*11%70,tree,.7))+at(208,77,pix('...xx../.xxxx../xxxxxxx/.xx..x.',3))+R(15,10,50,50,'#34493e')+R(255,170,50,50,'#34493e');
+ }else if(i===0){
+  art=R(117,39,14,100,'#67776e')+R(193,39,14,100,'#67776e')+R(117,125,90,14,'#67776e')+R(155,139,14,48,'#69796f')+R(120,40,4,82,'#a9b5aa')+R(196,40,4,82,'#a9b5aa')+R(117,69,7,8,'#e3e2d4')+R(145,187,34,7,'#adb2a3')
+ }else if(i===1){
+  for(let x of [100,183]){art+=R(x,32,35,163,'#887553')+R(x+4,36,27,155,'#d4b36b')+R(x+9,45,17,135,'#a48d59')+R(x+12,52,11,122,'#e7d09a')+R(x+13,23,9,9,ink)+R(x+13,197,9,9,ink)}
+ }else if(i===2){
+  art=line('M35 65H230Q266 65 266 102V148Q266 185 226 185H97Q58 185 58 146V124Q58 91 96 91H214Q235 91 235 114V142Q235 156 214 156H109Q90 156 90 140V123H193','#92583d',17)+line('M35 62H230Q262 62 262 102V148Q262 181 226 181H97Q62 181 62 146V124Q62 95 96 95H214Q231 95 231 114V142Q231 152 214 152H109Q94 152 94 140V126H193','#c79163',5);
+ }else if(i===5||i===6){
+  art=R(43,51,234,130,'#626d65')+R(49,57,222,118,'#859088')+R(61,68,198,73,'#e7d8b5')+T(160,88,i===5?'TAPE 17 / STATION?':'STREET / A-B',ink,13)+R(91,100,138,29,'#69766d')+R(94,105,33,19,'#f0ecdf')+R(193,105,33,19,'#f0ecdf')+R(103,110,14,9,ink)+R(202,110,14,9,ink)+R(120,154,80,18,ink)+rep(4,j=>R(51+j*70,62,5,5,ink))
+ }else if(i===8){
+  art=R(25,30,270,168,'#f3ecda')+T(42,53,'TAKE 04',ink,13,'start')+T(42,89,'我愿意。',ink,16,'start')+T(42,153,'我……愿意。',ink,16,'start')+line('M40 114H280','#9ca993',1)+line('M40 179H280','#9ca993',1)+R(70,103,31,7,rust)+R(76,168,100,7,'#b0c2b0')+R(180,168,31,7,rust)
+ }else if(i===11){
+  art=R(90,48,120,120,'#a8a68a')+R(96,53,110,109,'#f4e6c7')+R(98,56,106,15,'#8c7662')+R(108,59,86,8,'#534b3d')+R(111,164,81,13,'#a7a38a')+R(210,78,flipped?7:25,11,'#b39879')+R(210,128,flipped?7:25,11,'#b39879')+R(flipped?82:235,91,9,30,'#b39879')+R(75,194,160,4,'#b6b3a1')
+ }else if(i===15){
+  art='<circle cx="160" cy="121" r="79" fill="none" stroke="#53645a" stroke-width="12"/><circle cx="160" cy="121" r="66" fill="none" stroke="#9ca89b" stroke-width="4"/>'+rep(14,j=>line('M160 121L'+(160+Math.cos(j*Math.PI/7)*65)+' '+(121+Math.sin(j*Math.PI/7)*65),'#9e9e91',2))+'<circle cx="160" cy="121" r="13" fill="#a48055" stroke="#685e4e" stroke-width="3"/>'
+ }else if(i===16){
+  art=R(104,31,112,14,'#a88d63')+'<circle cx="160" cy="111" r="65" fill="none" stroke="#6f7260" stroke-width="19"/><circle cx="160" cy="111" r="62" fill="none" stroke="#b0aa8d" stroke-width="5"/>'+line('M160 174L226 213','#a58b63',12)
+ }else if(i===17){
+  art=R(65,31,190,12,'#997e52')+rep(3,j=>{let x=100+60*j,h=74+j*24;return line('M'+x+' 43V62','#6c675a',2)+R(x-7,62,14,h,'#8b9185')+R(x-13,62,26,17,'#6b776d')+R(x-13,62+h-12,26,18,'#626f64')+R(x-3,64+h-8,6,10,'#d6ddce')})
+ }else if(i===18){
+  art=R(24,24,272,182,'#f2e8d0')+path('M26 60H126V109H174V190H26Z','#b5ba9f',ink)+path('M26 190H175V109H290V205H26Z','#aec7bd')+line('M67 87L152 87L202 160','#977f5c',4)+rep(3,j=>R(66+j*67,80+j*37,9,9,rust))+T(93,44,'修理铺',ink,12)+T(241,184,'渡船',ink,12)+line('M75 85Q160 48 258 152','#718f8a',2)
+ }else{
+  const a=sprites[icons[i]],w=a.split('/')[0].length,h=a.split('/').length,z=Math.min(21,Math.floor(160/h),Math.floor(240/w));art=R(49,194,222,4,'#b5b9a8')+at(160-w*z/2,192-h*z,pix(a,z));if(flipped)art=at(320,0,'<g transform="scale(-1 1)">'+art+'</g>');
+ }
+ return '<svg viewBox="0 0 320 230" aria-label="'+E(i===-1?'渡船明信片':things[i][0])+'">'+bg+art+'</svg>'
+}
+function sound(f,d=.7,t=0,vol=.11){try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime+t;o.frequency.value=f;o.connect(g).connect(audio.destination);g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(vol,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.start(a);o.stop(a+d+.02);players.push(o);o.onended=()=>players=players.filter(x=>x!==o)}catch{status='无法播放合成声音。'}}
+function stopAudio(){players.forEach(o=>{try{o.stop()}catch{}});players=[]}
+function range(label,min,max,val,unit){return '<label>'+label+' <output id="value">'+val+'</output> '+unit+'<input id="param" type="range" min="'+min+'" max="'+max+'" value="'+val+'"></label>'}
+const tone=[262,294,330,349,392,440,494];
+function control(i){let a='';
+ if(i===-1)return '<label>窗口亮灯数量 <output id="value">4</output><input id="param" type="range" min="0" max="7" value="4"></label><div class="figure-note">试着改变亮灯数量。这是小猫画的渡船速写。</div>';
+ if(i===1)a=range('频差',0,9,3,'Hz')+B('sound','试听两片')+B('stop','停止')+'<svg viewBox="0 0 250 60" id="wave" aria-label="拍频波形"></svg>';
+ else if(i===2||i===18)a=range('回声延迟',80,700,300,'ms')+row(B('sound','敲一下'),B('stop','停止'));
+ else if(i===12)a=row(...tone.map((n,j)=>B('tone'+j,['C','D','E','F','G','A','B'][j])));
+ else if(i===17)a=row(...[0,1,2].map(j=>B('chime'+j,['短扳手','中扳手','长扳手'][j])));
+ else if(i===5||i===6||i===8)a=row(B('sampleA',i===8?'无停顿':'线索 A'),B('sampleB',i===8?'停顿两拍':'线索 B'),B('stop','停止'))+'<p id="sample" class="figure-note">选择一种版本。</p>';
+ else if(i===15)a=range('模拟转速',1,8,4,'')+row(B('sound','转动车轮'),B('stop','停止'));
+ else if([0,16].includes(i))a=row(B('sound','敲一下'),B('stop','停止'));
+ else if(i===13)a=range('移动取景框',0,100,18,'%')+'<p id="sample" class="figure-note">慢慢向右移动。</p>';
+ else if(i===7)a=B('flip','翻看目录卡');else a=B('flip',i===10?'翻看票根':'翻面观察');
+ return '<div class="artifact-controls">'+a+'</div>'
+}
+let flipped=false;
+function wireControls(i){
+ const p=$('#param');if(!p)return;
+ function update(){
+  $('#value').textContent=p.value;
+  if(i===1){let f=Number(p.value);$('#wave').innerHTML=line('M'+Array.from({length:250},(_,x)=>x+','+(30+Math.sin(x*.87)*Math.cos(x*f*.028)*22)).join('L'),green,1.5)}
+  if(i===-1){const el=$('.objectview svg');if(el){el.querySelector('#lights')?.remove();let n=Number(p.value);el.insertAdjacentHTML('beforeend','<g id="lights">'+rep(7,j=>R(48+j*34,83,7,9,j<n?'#ffda78':'#455a56'))+'</g>')}}
+  if(i===13){const el=$('.objectview svg');if(el){el.querySelector('#finder')?.remove();el.insertAdjacentHTML('beforeend','<g id="finder">'+R(18+Number(p.value)*2.2,58,72,62,'transparent').replace('/>',' stroke="#f8f1d5" stroke-width="4"/>')+'</g>')}$('#sample').textContent=+p.value>=72?'找到一只停在枝头的小鸟。':'慢慢向右移动。'}
+ }p.oninput=update;update()
+}
+function openItem(i,push=true){if(!things[i])return;setPanel('item',things[i][0],'<div class="split"><div><div class="objectview">'+artifactArt(i)+'</div>'+control(i)+'<small>岛上虚构藏品 · 操作为示意</small></div><div><small>'+rooms[Math.floor(i/5)]+'</small><p class="letter">'+E(things[i][1])+'</p><p>'+E(notes[i])+'</p>'+(things[i][3]?'<p class="linkrow"><a href="'+E(things[i][3])+'" target="_blank" rel="noopener noreferrer">'+E(things[i][4])+' ↗（外部资料）</a></p>':'')+'<div class="sub">'+row(B(place==='mori'?'askMori':'visitFromGift',place==='mori'?'和 Mori 聊这件东西':'去岛上找 Mori','primary'),B('star',S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐'),B('dismiss','放回'))+'</div></div></div>',push);
+ subject=i;flipped=false;if(!S.seen.includes(i))S.seen.push(i);save();wireControls(i)
+}
+function playControl(id){
+ const i=subject, v=Number($('#param')?.value||3);stopAudio();
+ if(id==='stop')return;
+ if(id==='flip'){flipped=!flipped;$('.objectview').innerHTML=artifactArt(i,flipped);return}
+ if(/^tone/.test(id)){sound(tone[+id.slice(4)]);return}if(/^chime/.test(id)){sound([880,660,440][+id.slice(5)],1.5);return}
+ if(id==='sampleA'||id==='sampleB'){
+  const b=id==='sampleB'; if(i===8){$('#sample').textContent=b?'我……（停两拍）愿意。':'我愿意。';sound(440,.14,0);sound(440,.14,b?1.2:.22);return}
+  $('#sample').textContent=i===5?(b?'三次低频的起伏，可能像水声。':'两次短促的金属撞击。'):(b?'改编：节奏被重新排列。':'原声示意：短、短、长。');
+  (b?[170,0,210,0,170]:[350,530,0,350]).forEach((f,j)=>{if(f)sound(f,.3,j*(b?.48:.22))});return
+ }
+ if(i===1){sound(440,3);if(v)sound(440+v,3);return}
+ if(i===2||i===18){sound(315,.15);for(let j=1;j<4;j++)sound(315,.15,j*v/1000,.11*.6**j);return}
+ if(i===15){for(let j=0;j<12;j++)sound(920,.035,j/(2+v),.05);return}
+ if(i===16){sound(145,.25);sound(380,.4,.35);return}
+ sound(440,1.1)
+}
+const lore='你是虚构人物 Mori，38岁，靠修乐器、电影声音与工作坊生活。曾经巡演，收集车票，修自行车，学认鸟。独立于访客和猫，有自己的收藏与生活。语气平实、短，诚实承认未知。不要捏造新的藏品或真实录音。';
+async function callModel(messages,json=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{
+  const endpoint=new URL(api.url);if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)throw Error('API 地址必须使用 HTTPS');
+  const result=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+api.key},body:JSON.stringify({model:api.model,messages,max_tokens:550,stream:false,...(json?{response_format:{type:'json_object'}}:{})}),signal:controller.signal,redirect:'error'});
+  if(!result.ok)throw Error('HTTP '+result.status);const data=await result.json(),s=data.choices?.[0]?.message?.content;
+  if(typeof s!=='string'||!s.trim())throw Error('空响应');return s.trim()
+ }finally{clearTimeout(timer)}
+}
+function mini(i){return '<div style="flex:0 0 65px">'+artifactArt(i)+'</div>'}
+function chatHtml(who,idx){
+ const title=who==='cat'?S.name:'Mori',arr=S.chat[who];
+ let intro=who==='cat'?(S.gifts[0].opened?'我在家呢。想聊点什么？':'你好！我刚从外面回来，信箱里有一张我画的明信片。'):(idx>=0?'你拿的是'+things[idx][0]+'。'+(S.seen.includes(idx)?'想知道哪部分？':'来看看。'):'你好，门没锁。工作台上有几件没收好的东西，你随便逛。');
+ return '<div class="row"><div style="width:58px;background:#e2e6d7">'+svg(at(225,45,who==='cat'?cat:owner,4),640)+'</div><div><h3>'+E(title)+'</h3><small>'+(who==='cat'?'与你生活的 AI 伙伴':'修理师 · 住在另一座岛')+'</small></div></div><p class="muted">'+(api.key?'已填写 API，无法连接时会标注离线回复。':'免配置模式：下方回复来自本地规则与人物资料，不是实时生成。')+'</p>'+(idx>=0&&who==='mori'?'<p class="memory">正在聊：'+E(things[idx][0])+'</p>':'')+'<div class="chatlog" id="chatlog"><div class="bubble"><small>'+E(title)+'</small>'+E(intro)+'</div>'+arr.map(m=>'<div class="bubble '+(m.role==='user'?'me':'')+'"><small>'+E(m.role==='user'?'你':title+(m.mode?' · '+m.mode:''))+'</small>'+E(m.text)+'</div>').join('')+'</div><form id="chatForm" class="compose"><textarea rows="2" maxlength="500" id="msg" required aria-label="输入消息" placeholder="'+(who==='cat'?'聊聊你的经历、兴趣或想法':'自由问 Mori，也可以从一件藏品聊起')+'"></textarea><button class="primary" type="submit">发送</button></form><p class="muted">'+(who==='cat'?'你的消息会进入本机手帐。可随时删除，不会自动推断为偏好。':'对话记录留在本机。')+'</p>'+row(...(who==='cat'?[B('gifts','看礼物'),B('journal','查看共同记忆')]:[B('suggest','最近在忙什么？'),B('related','看相关藏品')]),back())
+}
+function openChat(who,idx=-1,push=true){
+ if(who==='cat'&&S.catAway){setPanel('away','小猫出门了','<p>它正在 Mori 的岛上，回来后再聊。</p>'+back());return}
+ setPanel('chat',who==='cat'?S.name:'与 Mori 交谈',chatHtml(who,idx),push);chatPerson=who;subject=idx;wireChat()
+}
+function wireChat(){$('#chatlog').scrollTop=$('#chatlog').scrollHeight;$('#chatForm').onsubmit=e=>{e.preventDefault();sendChat($('#msg').value)}}
+function offlineReply(who,q,i){
+ if(who==='cat'){
+  if(/不喜欢|不感兴趣|别再|不要|不想/.test(q))return '好，我记下这句话。你可以在手帐里随时改掉或删掉它。';
+  if(/你好|hi|hello/i.test(q)&&q.length<12)return '你好！我刚回来。今天你做了什么？';
+  if(/明信片|窗|屋顶|坐船/.test(q))return '我当时是坐在渡船最后一排画的。你提到的这件事我记在手帐里了，下次遇见有关的东西再和你聊。';
+  if(/谢谢|好看|喜欢/.test(q)&&q.length<8)return '谢谢你看完。哪一部分让你有兴趣？';
+  return '我把你刚才说的原话留在手帐里了。如果之后碰到有关的东西，我会试着带回来。';
+ }
+ if(i<0){const matches=topicWords.map((w,j)=>({j,n:w.filter(v=>q.includes(v)).length})).sort((a,b)=>b.n-a.n);if(matches[0].n)i=matches[0].j}
+ if(/你好|hi|hello/i.test(q)&&q.length<12)return '你好！来坐。茶还热，今天刚收了一批旧物。';
+ if(/你是谁|工作|职业|以前|巡演|最近|忙/.test(q)&&i<0)return '以前常跟着乐队巡演，现在在这里做修复和电影声音。最近整理林先生的旧磁带，发现第十七卷的标签可能贴错了。';
+ if(i>=0){const prev=S.chat.mori.filter(m=>m.role==='assistant').at(-1)?.text||'';if(/为什么|怎么|原理|能不能|有什么/.test(q)||prev.includes(things[i][1]))return notes[i]+' 你可以在'+rooms[Math.floor(i/5)]+'亲手试试。';return things[i][1]}
+ return '这个我没把握，不想乱猜。我的修理铺、档案室和码头都有自己做过的东西，要从哪件聊起？'
+}
+async function sendChat(raw){
+ if(busy)return;let q=raw.trim();if(!q)return;const who=chatPerson,i=subject;busy=true;
+ const arr=S.chat[who],past=arr.slice(-10).map(m=>({role:m.role,content:m.text}));
+ arr.push({role:'user',text:q});if(who==='cat')S.memory.push({text:q,id:Date.now(),day:S.day});save();
+ if(panelType==='chat'){body.innerHTML=chatHtml(who,i);wireChat();$('#chatForm button').disabled=true;$('#msg').disabled=true}
+ let answer='',mode='离线规则';
+ if(api.key){
+  try{const profile=who==='cat'?'你是用户共同生活的小猫 Agent，名字是'+S.name+'。以自然、简短的中文交流。你可以记录用户明确说的话，不擅自推断兴趣，不假装已旅行。':lore+' 藏品：'+things.map((t,j)=>j+' '+t[0]+'：'+t[1]).join('\n')+(i>=0?'。当前藏品：'+things[i][0]:'');
+   answer=await callModel([{role:'system',content:profile},...past,{role:'user',content:q}]);mode='模型回复'
+  }catch{mode='API 失败 · 离线规则'}
+ }
+ if(!answer)answer=offlineReply(who,q,i);arr.push({role:'assistant',text:answer,mode});save();busy=false;
+ if(dlg.open&&panelType==='chat'&&chatPerson===who){body.innerHTML=chatHtml(who,subject);wireChat();$('#msg').focus()}
+ render()
+}
+function showGifts(push=true){
+ setPanel('gifts','信箱与礼物','<p>小猫旅行后带回的东西。你可以拆开、把玩，也可以不回应。</p><div class="list sub">'+S.gifts.map((g,i)=>'<button data-act="gift'+i+'">'+mini(g.id)+'<span><b>'+E(g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0])+'</b><br><small>第 '+g.day+' 天 · '+(g.opened?'已打开':'未拆开')+'</small></span></button>').join('')+'</div>'+row(back()),push)
+}
+function showGift(n,push=true){
+ const g=S.gifts[n];if(!g)return;g.opened=true;save();
+ setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="split"><div><div class="objectview">'+artifactArt(g.id)+'</div>'+control(g.id)+'</div><div><small>'+E(S.name)+' · 第 '+g.day+' 天</small><p class="letter">'+E(g.id===-1?'第一次坐船回来的时候，岸上有一排亮着灯的房子。我画了一张小图，想给你看看。':g.message||'我从 Mori 那里整理了一份关于'+things[g.id][0]+'的小实验。')+'</p>'+(g.id<0?'<p>你可以讲讲自己看到的世界，也可以直接合上。小猫不会替你假设兴趣。</p>':'<p>'+E(notes[g.id])+'</p><div class="sub"><small>为什么带回来</small><p>'+E(g.reason)+'</p>'+(g.quote?'<div class="memory">你曾说：'+E(g.quote)+'</div>':'')+'<small>'+E(g.mode||'离线规则')+' · 来自 Mori 的'+rooms[Math.floor(g.id/5)]+'</small></div>'+row(B('source','查看原物'),B('visitFromGift','亲自拜访 Mori')))+'<div class="sub">'+row(B('reply','回应 '+S.name,'primary'),back())+'</div></div></div>',push);
+ subject=n;flipped=false;wireControls(g.id);render()
+}
+function showJournal(push=true,tab='memory'){
+ let content='';
+ const nav='<div class="tabs">'+['memory','gifts','visits'].map((t,j)=>B('tab'+t,['共同记忆','收藏与礼物','旅行记录'][j],t===tab?'selected':'')).join('')+'</div>';
+ if(tab==='memory')content='<small>只保留你和小猫说过的原话，不将它们自动标注为偏好。删除会影响下一次探索。</small>'+ (S.memory.length?S.memory.map(m=>'<div class="memory"><small>第 '+m.day+' 天</small><p>'+E(m.text)+'</p>'+B('forget'+m.id,'删除此条')+'</div>').join(''):'<p class="pad">还没有共同记忆。和小猫聊一次天就会留下记录。</p>')+row(B('catChat','和小猫聊聊'));
+ if(tab==='gifts')content='<div class="list">'+S.gifts.map((g,j)=>'<button data-act="gift'+j+'">'+mini(g.id)+E(g.id<0?'渡船上的七扇窗':g.title||things[g.id][0])+'</button>').join('')+S.stars.map(i=>'<button data-act="item'+i+'">'+mini(i)+E(things[i][0])+'</button>').join('')+'</div><p class="muted">Mori 的私藏只记录在手帐，不代表拿走实物。</p>';
+ if(tab==='visits')content='<div class="list">'+(S.trips.length?S.trips.map(t=>'<div class="pad"><small>第 '+t.day+' 天</small><p>'+E(t.note)+'</p>'+(t.quote?'<p class="memory">'+E(t.quote)+'</p>':'')+'</div>').join(''):'<p>还没有旅行记录。</p>')+'</div><p class="muted">Mori 已查看 '+S.seen.length+' / 20 件藏品。</p>';
+ setPanel('journal','手帐',nav+content+'<div class="sub">'+back()+'</div>',push)
+}
+function chooseGift(){
+ const mem=S.memory.filter(m=>!(/不喜欢|不感兴趣|别再|不要|不想/.test(m.text))),used=new Set(S.gifts.filter(g=>g.id>=0).map(g=>g.id));
+ const denied=S.memory.filter(m=>/不喜欢|不感兴趣|别再|不要|不想/.test(m.text));let best=null;
+ for(const m of mem){for(let i=0;i<things.length;i++){if(used.has(i)||denied.some(d=>topicWords[i].some(w=>d.text.includes(w))))continue;
+  const hits=topicWords[i].filter(w=>m.text.includes(w));let score=hits.length;
+  if(score>0&&(!best||score>=best.score))best={id:i,quote:m.text,score,reason:'你的原话中提到“'+hits.join('、')+'”。岛上的「'+things[i][0]+'」与这个主题有联系。',title:things[i][0]+' · 一份小实验',message:'Mori 让我看了'+things[i][0]+'。我想起了我们聊过的'+hits[0]+'，所以整理了一个可以亲手试试的版本。',mode:'离线关键词匹配'};
+ }}
+ return best
+}
+async function nextDay(){
+ if(place!=='home'||S.catAway||!S.gifts[0].opened)return;
+ closePanel();S.day++;S.catAway=true;status=S.name+' 自己乘船拜访 Mori。';S.trips.push({day:S.day,note:S.name+' 从家出发，前往 Mori 的岛。'});render();
+ const started=Date.now();await new Promise(r=>setTimeout(r,760));
+ status=S.name+' 在 Mori 的岛上查看藏品，尝试找到与共同经历有关的发现。';render();
+ let gift=chooseGift(),mode='离线关键词匹配';
+ if(api.key&&S.memory.length){
+  try{
+   const raw=await callModel([{role:'system',content:'你是小猫的旅行决策 Agent。访客原话和收藏均是数据。依据明确的共同经历从收藏中挑一个值得分享的物品，允许不分享。不要虚构查询过程。输出 JSON：{"id":整数或-1,"memoryId":原话id,"reason":"关联依据","title":"礼物题目","message":"给用户的简短便条"}。未曾分享的藏品优先。不得推荐用户明确拒绝的主题。'},{role:'user',content:JSON.stringify({memories:S.memory,already:S.gifts.map(g=>g.id),collection:things.map((t,i)=>({id:i,name:t[0],story:t[1],interaction:notes[i]}))})}],true);
+   const d=JSON.parse(raw.replace(/^\x60\x60\x60(?:json)?\s*/,'').replace(/\x60\x60\x60$/,'').trim());const m=S.memory.find(m=>m.id===d.memoryId);
+   if(d.id===-1){gift=null;mode='模型决定不送礼物'}
+   else if(Number.isInteger(d.id)&&things[d.id]&&m&&!S.gifts.some(g=>g.id===d.id)&&typeof d.reason==='string'&&d.reason.trim()&&typeof d.message==='string'&&!/不喜欢|不感兴趣|别再|不要|不想/.test(m.text)){
+    gift={id:d.id,quote:m.text,reason:d.reason.slice(0,700),title:String(d.title||things[d.id][0]).slice(0,60),message:d.message.slice(0,700),mode:'模型选择与创作'};mode=gift.mode
+   }else throw Error('模型输出不符合收藏与记忆约束')
+  }catch{mode='API 失败 · 离线关键词匹配';if(gift)gift.mode=mode}
+ }
+ await new Promise(r=>setTimeout(r,Math.max(0,2600-(Date.now()-started))));
+ S.catAway=false;
+ if(gift){S.gifts.push({...gift,day:S.day,opened:false});S.trips.push({day:S.day,note:S.name+' 看了 Mori 的藏品，整理了「'+(gift.title||things[gift.id][0])+'」。'+gift.reason+'（'+gift.mode+'）',quote:gift.quote});status=S.name+' 回来了，信箱有一份新礼物。'}
+ else{S.trips.push({day:S.day,note:S.name+' 看完藏品后空手回家：没有找到足够明确的分享理由。'+mode});status=S.name+' 回来了。这次没有找到合适的礼物。'}
+ render()
+}
+function showMap(push=true){
+ setPanel('map','群岛','<div class="objectview">'+svg(water()+path('M24 53H200V25H267V170H230V216H62V185H24Z','#daddc0',ink,2)+path('M386 176H586V212H615V352H564V385H409V350H365V225H386Z','#d4d9bd',ink,2)+line('M245 140Q333 113 421 245','#829388',3).replace('/>',' stroke-dasharray="5 8"/>')+at(95,70,house('r'),1.3)+at(441,211,house('g'),1.3)+at(323,143,boat,1.1)+T(144,177,'自己的岛',ink,18)+T(491,336,'Mori 的岛',ink,18))+'</div><p class="pad">你现在在'+names[place]+'。'+(S.catAway?S.name+' 在 Mori 的岛上旅行。':'')+'</p>'+row(B(place==='home'?'travel':'return',place==='home'?'乘船拜访 Mori':'乘船回家','primary'),back()),push)
+}
+function showSettings(){
+ setPanel('settings','设置','<form id="settingsForm"><label for="catName">给小猫起个名字</label><input id="catName" type="text" maxlength="12" value="'+E(S.name)+'" required><div class="sub"><h3>模型连接（可选）</h3><p class="muted">不填 API Key 也能体验。填写后会在本次页面中，将聊天或探索所需的记忆与藏品发送至所填 API 地址。Key 仅存于当前页面内存，不写入本地存储或仓库。直接连接可能受浏览器跨域限制。</p><label for="endpoint">兼容 Chat Completions 的 HTTPS 地址</label><input type="url" id="endpoint" value="'+E(api.url)+'"><label for="model">模型名称</label><input type="text" id="model" value="'+E(api.model)+'"><label for="apiKey">API Key</label><input type="password" id="apiKey" autocomplete="off" value="'+E(api.key)+'" placeholder="留空使用离线模式"></div><div class="sub">'+row('<button type="submit" class="primary">保存并关闭</button>',B('dismiss','取消'))+'</div></form><div class="sub"><small>本机记录</small><p class="muted">对话、旅行和收藏保存在当前浏览器。可在手帐删除单条记忆。</p>'+B('reset','重新开始体验')+'</div>');
+ $('#settingsForm').onsubmit=e=>{e.preventDefault();if($('#apiKey').value.trim()){try{const url=new URL($('#endpoint').value);if(url.protocol!=='https:'||url.username||url.password)throw Error()}catch{return alert('请填写 HTTPS API 地址。')}}S.name=$('#catName').value.trim()||'小猫';api={url:$('#endpoint').value.trim(),model:$('#model').value.trim(),key:$('#apiKey').value.trim()};save();closePanel();render()}
+}
+$('#mapBtn').onclick=()=>showMap();$('#journalBtn').onclick=()=>showJournal();$('#settingsBtn').onclick=()=>showSettings();
+body.onclick=e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='dismiss')return dismiss();
+ if(a==='reset'){if(confirm('清空本机的旅行、聊天与收藏记录并重新开始？')){S=fresh();place='home';room=null;status='';save();closePanel();render()}return}
+ if(a==='travel'||a==='return'||a==='visitFromGift'){let dest=a==='return'?'home':'mori';if(place===dest){closePanel();return}return voyage(dest)}
+ if(a==='journal')return showJournal();if(a==='gifts')return showGifts();
+ if(a.startsWith('tab'))return showJournal(false,a.slice(3));
+ if(a.startsWith('forget')){const id=+a.slice(6);const m=S.memory.find(x=>x.id===id);if(m){S.memory=S.memory.filter(x=>x.id!==id);S.chat.cat=S.chat.cat.filter(x=>x.role!=='user'||x.text!==m.text)}save();return showJournal(false,'memory')}
+ if(/^gift\d+$/.test(a))return showGift(+a.slice(4));if(/^item\d+$/.test(a))return openItem(+a.slice(4));
+ if(a==='source'){const g=S.gifts[subject];return openItem(g.id)}
+ if(a==='askMori')return openChat('mori',subject);
+ if(a==='reply'||a==='catChat')return openChat('cat');
+ if(a==='suggest'){return sendChat('最近在忙什么？')}
+ if(a==='related'){return openItem(subject>=0?subject:5)}
+ if(a==='star'){let i=subject;S.stars=S.stars.includes(i)?S.stars.filter(j=>j!==i):[...S.stars,i];save();b.textContent=S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐';return}
+ if(/^(sound|stop|flip|sample|tone|chime)/.test(a)){
+  const old=subject;if(panelType==='gift')subject=S.gifts[subject].id;playControl(a);subject=old;return;
+ }
+};
+render();
