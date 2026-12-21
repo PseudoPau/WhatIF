@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const B=(id,label,cls='')=>'<button type="button" data-act="'+id+'" class="'+cls+'">'+E(label)+'</button>';
 const row=(...a)=>'<div class="row">'+a.join('')+'</div>';
-const qaMode=new URLSearchParams(location.search).get('qa')==='1';
+const params=new URLSearchParams(location.search),qaMode=params.get('qa')==='1';
+if(params.get('embed')==='1')document.body?.classList.add('embed');
 const key='whatif.archipelago.20261221'+(qaMode?'.qa':'');
 const fresh=()=>({name:'小猫',day:1,gifts:[{id:-1,opened:false,day:1,reason:'自己的旅行见闻',source:'小猫第一次旅行'}],memory:[],chat:{cat:[],mori:[]},seen:[],stars:[],trips:[],catAway:false,place:'home',room:null,pos:{home:[261,271],mori:[290,335]},visited:false});
 let S=fresh();try{const old=JSON.parse(localStorage.getItem(key));if(old)S={...S,...old}}catch{}
@@ -256,7 +257,7 @@ function wireControls(i){
   $('#value').textContent=p.value;
   if(i===1){let f=Number(p.value);$('#wave').innerHTML=line('M'+Array.from({length:250},(_,x)=>x+','+(30+Math.sin(x*.87)*Math.cos(x*f*.028)*22)).join('L'),green,1.5)}
   if(i===-1){const el=$('.objectview svg');if(el){let n=Number(p.value);el.querySelectorAll('[data-window]').forEach(w=>w.setAttribute('fill',Number(w.dataset.window)<n?'#f9de8e':'#677a72'))}}
-  if(i===13){const el=$('.objectview svg');if(el){el.querySelector('#finder')?.remove();el.insertAdjacentHTML('beforeend','<g id="finder">'+R(18+Number(p.value)*2.2,58,72,62,'transparent').replace('/>',' stroke="#f8f1d5" stroke-width="4"/>')+'</g>')}$('#sample').textContent=+p.value>=72?'找到一只停在枝头的小鸟。':'慢慢向右移动。'}
+  if(i===13){const el=$('.objectview svg');if(el){el.querySelector('#finder')?.remove();el.insertAdjacentHTML('beforeend','<g id="finder">'+R(18+Number(p.value)*2.2,58,72,62,'transparent').replace('/>',' stroke="#f8f1d5" stroke-width="4"/>')+'</g>')}$('#sample').textContent=(+p.value>=64&&+p.value<=91)?'找到一只停在枝头的小鸟。':'移动取景框，找一找小鸟。'}
  }p.oninput=update;update()
 }
 function openItem(i,push=true){if(!things[i])return;setPanel('item',things[i][0],'<div class="split"><div><div class="objectview">'+artifactArt(i)+'</div>'+control(i)+'<small>岛上虚构藏品 · 操作为示意</small></div><div><small>'+rooms[Math.floor(i/5)]+'</small><p class="letter">'+E(things[i][1])+'</p><p>'+E(notes[i])+'</p>'+(things[i][3]?'<p class="linkrow"><a href="'+E(things[i][3])+'" target="_blank" rel="noopener noreferrer">'+E(things[i][4])+' ↗（外部资料）</a></p>':'')+'<div class="sub">'+row(B(place==='mori'?'askMori':'visitFromGift',place==='mori'?'和 Mori 聊这件东西':'去岛上找 Mori','primary'),B('star',S.stars.includes(i)?'已记入手帐 · 移除':'记进手帐'),B('dismiss','放回'))+'</div></div></div>',push);
@@ -355,7 +356,7 @@ function showGifts(push=true){
 }
 function showGift(n,push=true){
  const g=S.gifts[n];if(!g)return;g.opened=true;save();
- setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="split"><div><div class="objectview">'+artifactArt(g.id)+'</div>'+control(g.id)+'</div><div><small>'+E(S.name)+' · 第 '+g.day+' 天</small><p class="letter">'+E(g.id===-1?'第一次坐船回来的时候，岸上有一排亮着灯的房子。我画了一张小图，想给你看看。':g.message||'我从 Mori 那里整理了一份关于'+things[g.id][0]+'的小实验。')+'</p>'+(g.id<0?'<p>你可以讲讲自己看到的世界，也可以直接合上。小猫不会替你假设兴趣。</p>':'<p>'+E(notes[g.id])+'</p><div class="sub"><small>为什么带回来</small><p>'+E(g.reason)+'</p>'+(g.quote?'<div class="memory">你曾说：'+E(g.quote)+'</div>':'')+(g.try?'<p class="memory">要不要试试：'+E(g.try)+'</p>':'')+'<small>'+E(g.mode||'离线规则')+' · 来自 Mori 的'+rooms[Math.floor(g.id/5)]+'</small></div>'+row(B('source','查看原物'),B('visitFromGift','亲自拜访 Mori')))+'<div class="sub">'+row(B('reply','回应 '+S.name,'primary'),back())+'</div></div></div>',push);
+ setPanel('gift',g.id===-1?'渡船上的七扇窗':g.title||things[g.id][0],'<div class="split"><div><div class="objectview">'+artifactArt(g.id)+'</div>'+control(g.id)+'</div><div><small>'+E(S.name)+' · 第 '+g.day+' 天</small><p class="letter">'+E(g.id===-1?'第一次坐船回来的时候，岸上有一排亮着灯的房子。我画了一张小图，想给你看看。':g.message||'我从 Mori 那里整理了一份关于'+things[g.id][0]+'的小实验。')+'</p>'+(g.id<0?'<p>你可以讲讲自己看到的世界，也可以直接合上。小猫不会替你假设兴趣。</p>':'<p>'+E(notes[g.id])+'</p><div class="sub"><small>为什么带回来</small><p>'+E(g.reason)+'</p>'+(g.quote?'<div class="memory">你曾说：'+E(g.quote)+'</div>':'')+(g.try?'<p class="memory">要不要试试：'+E(g.try)+'</p>':'')+'<small>'+E(g.mode||'离线规则')+' · 来源：'+(Math.floor(g.id/5)===2?'Mori 的家':'Mori 的'+rooms[Math.floor(g.id/5)])+'</small></div>'+row(B('source','查看原物'),B('visitFromGift','亲自拜访 Mori')))+'<div class="sub">'+row(B('reply','回应 '+S.name,'primary'),back())+'</div></div></div>',push);
  subject=n;flipped=false;wireControls(g.id);render()
 }
 function showJournal(push=true,tab='memory'){
