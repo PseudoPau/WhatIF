@@ -62,15 +62,15 @@ let W=0,H=0,DPR=1,bg,seed=Date.now()>>>0,rand,now=0,dt=0,last=performance.now(),
 let player,friend,goal,pointer={x:0,y:0,active:false},key={};
 let playerTrail=[],friendTrail=[],history=[],memory=[],memoryLength=0,movingTime=0,stage='wander',leadPath=[],leadIdx=0,stageTime=0,waiting=false,hasTouched=false;
 let blooms=[],stars=[],motes=[],ripples=[],lastHistory=0,lastTrail=0,showUntil=0,showText='',round=0,lastCall=-100,callAt=-100;
-let audio=null,master=null,rainGain=null,soundOn=true,lastAudioMotion=-100,lastWake=-100,nextRain=0,noiseBuffer=null;
+let audio=null,master=null,leafGain=null,soundOn=true,lastAudioMotion=-100,lastWake=-100,nextRustle=0,noiseBuffer=null;
 let pendingReply=null,lastWaitSound=-100;
 const soundButton=document.querySelector('#sound');
 const pal={player:[222,233,195],friend:[250,180,107],petal:[219,191,126]};
 function randomizer(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 const rgba=(rgb,a)=>'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+clamp(a,0,1)+')';
 function message(s,duration=4){if(s!==showText){msg.textContent=s;showText=s}showUntil=now+duration;msg.classList.add('visible')}
-// The two creatures have distinct, spatially positioned voices. All sound is synthesized
-// from original envelopes in the browser; nothing is streamed or recorded.
+// All sound is synthesized in the browser from filtered noise, without pitched tones.
+const MASTER_VOLUME=.28;
 function syncSoundButton(){
  const active=!!(soundOn&&audio&&audio.state==='running');
  soundButton.dataset.active=String(active);
@@ -85,100 +85,82 @@ function ensureAudio(){
   if(!audio){
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
    audio=new AC();
-   master=audio.createGain();master.gain.value=.72;
+   master=audio.createGain();master.gain.value=0;
    const comp=audio.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.24;
    master.connect(comp).connect(audio.destination);
-   // Light rain: individual, spatially scattered droplet impacts. No wind or drone.
-   const rate=audio.sampleRate,seconds=12,buffer=audio.createBuffer(2,Math.floor(rate*seconds),rate);
+   // Overlapping soft-edged leaf movements, with a slowly varying stereo breeze.
+   // Wrap each grain across the loop boundary to avoid a click or silent seam.
+   const rate=audio.sampleRate,seconds=18,buffer=audio.createBuffer(2,Math.floor(rate*seconds),rate);
    const left=buffer.getChannelData(0),right=buffer.getChannelData(1),N=left.length;
-   for(let k=0;k<310;k++){
-     const at=Math.floor(Math.random()*N),dur=.024+Math.random()*.050,count=Math.floor(rate*dur);
-     const f=1000+Math.random()*2600,pan=Math.random(),amp=.105+Math.random()*.075;
-     let prev=0,low=0,phase=0;
+   for(let k=0;k<540;k++){
+     const at=Math.floor(Math.random()*N),dur=.08+Math.random()*.30,count=Math.floor(rate*dur);
+     const pan=.08+Math.random()*.84,amp=.035+Math.random()*.048;
+     const breeze=.57+.25*Math.sin(2*Math.PI*at/N)+.18*Math.sin(6*Math.PI*at/N+1.3);
+     const response=.09+Math.random()*.18;let slow=0,fast=0;
      for(let i=0;i<count;i++){
-       const t=i/rate,raw=Math.random()*2-1;low+=.24*(raw-low);const hi=low-prev;prev=low;
-       phase+=2*Math.PI*f*(1-.31*t/dur)/rate;
-       const env=Math.min(1,t/.0025)*Math.exp(-t/(dur*.19)),v=(hi*.69+low*.27+Math.sin(phase)*.24)*env*amp;
+       const t=i/count,raw=Math.random()*2-1;
+       slow+=response*(raw-slow);fast+=.43*(raw-fast);
+       const edge=i===count-1?0:Math.sin(Math.PI*t)**1.65;
+       const v=(fast-slow*.8)*edge*amp*breeze;
        const j=(at+i)%N;left[j]+=v*Math.sqrt(1-pan);right[j]+=v*Math.sqrt(pan);
      }
    }
-   const rain=audio.createBufferSource();rain.buffer=buffer;rain.loop=true;
-   const high=audio.createBiquadFilter();high.type='highpass';high.frequency.value=420;
-   const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.value=4300;low.Q.value=.3;
-   rainGain=audio.createGain();rainGain.gain.value=.60;
-   rain.connect(high).connect(low).connect(rainGain).connect(master);rain.start();
-   noiseBuffer=audio.createBuffer(1,Math.round(rate*.19),rate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+   const leaves=audio.createBufferSource();leaves.buffer=buffer;leaves.loop=true;
+   const high=audio.createBiquadFilter();high.type='highpass';high.frequency.value=380;high.Q.value=.5;
+   const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.value=3100;low.Q.value=.5;
+   leafGain=audio.createGain();leafGain.gain.value=.50;
+   leaves.connect(high).connect(low).connect(leafGain).connect(master);leaves.start();
+   noiseBuffer=audio.createBuffer(1,Math.round(rate*1.2),rate);const data=noiseBuffer.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
    audio.addEventListener('statechange',syncSoundButton);
   }
   if(audio.state!=='running')audio.resume().then(syncSoundButton).catch(()=>syncSoundButton());
-  master.gain.setTargetAtTime(.72,audio.currentTime,.055);syncSoundButton();return true;
+  master.gain.setTargetAtTime(MASTER_VOLUME,audio.currentTime,.12);syncSoundButton();return true;
  }catch(e){syncSoundButton();return false}
 }
-function tone(freq,duration,volume,x,opts={}){
- if(!soundOn||!audio||!master)return;
- try{
-  const start=audio.currentTime+.018+(opts.delay||0),end=start+duration;
-  const out=audio.createGain();out.gain.setValueAtTime(.0001,start);
-  out.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+Math.min(.034,duration*.22));
-  out.gain.exponentialRampToValueAtTime(.0001,end);
-  const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=opts.cutoff||2300;filter.Q.value=.35;
-  const main=audio.createOscillator();main.type=opts.type||'sine';
-  main.frequency.setValueAtTime(freq,start);main.frequency.exponentialRampToValueAtTime(freq*(opts.ratio||.91),end);
-  main.connect(filter);
-  if(opts.harmonic){
-   const over=audio.createOscillator(),g=audio.createGain();over.type='sine';g.gain.value=opts.harmonic;
-   over.frequency.setValueAtTime(freq*2.01,start);over.frequency.exponentialRampToValueAtTime(freq*2.01*(opts.ratio||.91),end);
-   over.connect(g).connect(filter);over.start(start);over.stop(end+.05);
-  }
-  filter.connect(out);
-  if(audio.createStereoPanner){const pan=audio.createStereoPanner();pan.pan.value=clamp((x/W-.5)*1.55,-.8,.8);out.connect(pan).connect(master)}
-  else out.connect(master);
-  main.start(start);main.stop(end+.055);
- }catch(e){/* Web Audio may be suspended by the browser's autoplay policy. */}
-}
-// Short water impacts and resonant bubbles, with gentle attack and a quick decay.
-// The characters keep different pitch ranges, so a call still has an identifiable answer.
-function splash(x,volume=.027,delay=0,frequency=1250,length=.11){
+// Small, unpitched rustles: the two creatures answer in different rhythms and textures.
+function rustle(x,volume=.025,delay=0,frequency=1400,length=.24){
  if(!soundOn||!audio||!master||!noiseBuffer)return;
- try{const t=audio.currentTime+delay+.014,source=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
- source.buffer=noiseBuffer;f.type='bandpass';f.frequency.setValueAtTime(frequency,t);f.frequency.exponentialRampToValueAtTime(frequency*.62,t+length);f.Q.value=.7;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+length);
- source.connect(f).connect(g);if(audio.createStereoPanner){const p=audio.createStereoPanner();p.pan.value=clamp((x/W-.5)*1.35,-.7,.7);g.connect(p).connect(master)}else g.connect(master);
- source.start(t);source.stop(t+length+.02)}catch(e){}
-}
-function droplet(f,x,d=.18,v=.032,delay=0,ratio=1.24){
- tone(f,d,v,x,{delay,ratio,harmonic:.035,cutoff:1800});
- splash(x,v*.38,delay,Math.min(2400,f*2.1),Math.min(.11,d));
+ try{
+  const t=audio.currentTime+delay+.018,end=t+length,source=audio.createBufferSource(),f=audio.createBiquadFilter(),low=audio.createBiquadFilter(),g=audio.createGain();
+  source.buffer=noiseBuffer;
+  f.type='bandpass';f.frequency.setValueAtTime(frequency,t);f.frequency.exponentialRampToValueAtTime(frequency*.8,end);f.Q.value=.55;
+  low.type='lowpass';low.frequency.value=3000;low.Q.value=.5;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(volume,t+length*.27);
+  g.gain.exponentialRampToValueAtTime(.0001,end);
+  source.connect(f).connect(low).connect(g);
+  if(audio.createStereoPanner){const p=audio.createStereoPanner();p.pan.value=clamp((x/W-.5)*1.35,-.7,.7);g.connect(p).connect(master)}else g.connect(master);
+  source.start(t,Math.random()*Math.max(0,noiseBuffer.duration-length-.02),length+.02);
+ }catch(e){}
 }
 function voice(kind,p,delay=0){
  const x=p.x;
  if(kind==='call'){
-  droplet(395,x,.22,.037,delay,1.29);droplet(530,x,.17,.022,delay+.13,1.18);
+  rustle(x,.038,delay,1100,.22);rustle(x,.024,delay+.16,1250,.18);
  }else if(kind==='reply'){
-  droplet(570,x,.19,.032,delay,1.32);droplet(740,x,.24,.023,delay+.14,1.16);
+  rustle(x,.032,delay,1900,.15);rustle(x,.027,delay+.15,1750,.27);
  }else if(kind==='idea'){
-  droplet(433,x,.23,.035,delay,1.17);droplet(618,x,.24,.025,delay+.16,1.22);droplet(810,x,.27,.017,delay+.34,1.13);
+  rustle(x,.028,delay,1250,.22);rustle(x,.023,delay+.17,1550,.24);rustle(x,.017,delay+.35,1900,.30);
  }else if(kind==='wait'){
-  droplet(443,x,.18,.021,delay,.88);droplet(345,x,.22,.016,delay+.22,1.04);
+  rustle(x,.022,delay,1050,.32);
  }else if(kind==='reunion'){
-  droplet(392,x,.30,.034,delay,1.10);droplet(588,x,.28,.026,delay+.15,1.11);droplet(784,x,.24,.016,delay+.32,1.08);
+  rustle(x,.029,delay,1250,.38);rustle(x,.019,delay+.25,1800,.32);
  }
 }
 function flowerVoice(b){
- const base=[349.2,392,440,523.25][b.petals%4];
- [1,1.33,1.66,2].forEach((r,i)=>droplet(base*r,b.x,.34-i*.039,.024/(1+i*.46),i*.12,1.13));
+ const base=1150+(b.petals%4)*140;
+ [1,1.16,1.33].forEach((r,i)=>rustle(b.x,.023/(1+i*.3),i*.14,base*r,.31));
 }
 function motionAudio(){
- if(!soundOn||!audio||!rainGain||now-lastAudioMotion<.09)return;
+ if(!soundOn||!audio||!leafGain||now-lastAudioMotion<.09)return;
  lastAudioMotion=now;const pace=clamp((player.speed+friend.speed*.65)/450,0,1);
- // A nearly constant, quiet drizzle. Occasional gentle ripples follow movement.
- if(now>nextRain){
-   nextRain=now+1.4+Math.random()*2.8;
-   const x=Math.random()*W;droplet(670+Math.random()*520,x,.095,.009,0,1.34);
+ if(now>nextRustle){
+  nextRustle=now+2.2+Math.random()*3.5;
+  rustle(Math.random()*W,.012,0,1200+Math.random()*550,.38);
  }
- if(pace>.20&&now-lastWake>.30+(1-pace)*.72){
-  lastWake=now;splash(player.x,.007+pace*.011,0,850+Math.random()*600,.09);
-  if(Math.random()<.48)droplet(270+Math.random()*220,friend.x,.10,.009+pace*.004,.04,1.31);
+ if(pace>.20&&now-lastWake>.57+(1-pace)*.85){
+  lastWake=now;rustle(player.x,.010+pace*.010,0,950+Math.random()*450,.19+pace*.12);
+  if(Math.random()<.30)rustle(friend.x,.010,.09,1650+Math.random()*220,.19);
  }
 }
 soundButton.addEventListener('click',()=>{
