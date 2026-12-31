@@ -11,7 +11,7 @@
 </style></head>
 <body id="top"><header><a class="mark" href="#top">What If.</a><nav><a href="#gift">设计说明</a><a href="#bestiario">体验原型</a><a href="#review">复盘</a></nav></header>
 <main>
-<div class="hero"><h1>What If<span>.</span></h1><div><h2>如果 AI 也能主动向我们分享呢？</h2><p>What If 是一项关于 AI 主动馈赠的产品设计实验。AI 从一段已有的对话中选取线索，找到相关知识，做成一件可以操作的作品。用户的回应为下一次选材提供依据。</p><a class="cta" href="#bestiario">体验 What If ↓</a></div></div>
+<div class="hero"><div><h1>What If<span>.</span></h1><h2>如果 AI 也能主动向我们分享呢？</h2><p>小猫带回一张声音地图。你听到了远处的钟声，朋友却想看看录音的人窗外的风景。下一次见面，小猫会带回什么？</p><a class="cta" href="#story">试试这段对话 ↓</a></div><figure><a href="#story"><img src="whatif.webp" width="1536" height="1024" alt="小猫带回一张声音地图，手机上可以试听和回应"></a><figcaption>What If · 桌面与移动端概念稿</figcaption></figure></div>
 <section id="gift"><div><small>01 / Why</small><h2>为什么人与 AI 的关系值得被重新设计？</h2></div>
 <div><p>当下，人与 AI 的互动大多由人的需求发起。我们向 AI 分享自己的经历、知识与思考，AI 则在我们提出问题或任务时提供帮助。</p>
 <p>但人的需求并不总是明确的。我们能够主动提出的问题，往往受限于已有的知识、经验与认知范围。对于尚未意识到的兴趣与可能性，我们甚至不知道应该提出怎样的问题。</p>
@@ -21,8 +21,100 @@
 <div><p><strong>What If 希望建立一种以相互分享为基础、以持续创造为动力的人机关系。它希望帮助用户发现尚未意识到的兴趣，并发展已有的兴趣。</strong></p>
 <p>与内容推荐不同，What If 是一个以认知启发为核心价值、以主动馈赠为体验形式的 AI Agent。不仅为用户寻找可能感兴趣的知识，还试图结合用户的个人经历、已有认知与新发现的知识，创造具有个体意义的内容与体验。创造的目的，是建立用户此前未曾意识到的知识联系。</p>
 <p>我们将这种创造以馈赠的形式交付给用户。馈赠不需要用户预先提出明确的需求，用户可以自由地体验、回应或忽略它。而体验过程中产生的新认识、新问题与新兴趣，又可以成为 AI 下一次探索与创造的起点。</p></div></section>
-<section id="agent"><div><small>03 / Experience</small><h2>核心体验</h2></div>
-<div><p>在这里我们围绕一个核心认知循环：“分享-探索-馈赠-体验-回应-分享”去展开。用户可以像平时一样分享自己的生活、经历与思考，这些内容构成 AI 理解用户与展开探索的起点。AI 可以带着这些线索展开一次独立的探索，并将自己的发现发展成一份礼物。用户并不知道 AI 会带回什么，但这份礼物应当与自己的经历或兴趣产生某种联系。我们希望用户获得的不是一个被动接收的信息，而是一次可以亲自参与的认知体验。用户可以通过阅读、观察、操作与创造，发展对新知识的理解，并形成自己的回应。这些回应将成为 AI 下一次探索的起点。由此，一次偶然的发现有机会发展成一段持续的兴趣探索。</p>
+<section class="section" id="story"><div class="head"><small>Interaction study / 对话样稿</small><h2>听见远处的钟声，你会想到什么？</h2></div>
+<div class="wi">
+<div class="wi-art" role="img" aria-label="小猫和桌上的红色录音机"></div>
+<div class="wi-body"><div class="wi-nav"><span id="place"></span><button id="again">重新开始 ↺</button></div>
+<div id="scene" aria-live="polite"></div></div>
+</div>
+<p class="caption">交互样稿 · 两件作品均可访问。声音为合成示意，人物回应和探索结果预先编排。文字只在本次演示中保留，不会发送给他人。</p>
+<div class="wi-review"><p>设计这个流程时，我一开始把重点放在小猫带回了什么。写到第二次见面，才发现更难的是交代它为什么带回这一件。</p><p>听完同一段声音，我可能想知道别人听到了什么，朋友却对录音的人站在哪里感兴趣。要是把这两句话都归为“喜欢城市声音”，下一次很可能又是一段录音。朋友提到的那扇窗，反倒丢了。</p><p>于是我把写笔记、寄给朋友和请小猫接着找分开了。一句话可以只留给自己。即使朋友回了信，要不要把这句话交给小猫继续研究，也由我决定。</p></div>
+</section>
+<style>
+.wi{display:grid;grid-template-columns:1.12fr 1fr;overflow:hidden;border:1px solid #dad9cc;background:#fffcf6;border-radius:20px;color:#203b2c}
+.wi-art{background:url(whatif.webp) 9% 37% / 212% auto no-repeat;background-color:#eee6d6;min-height:440px}
+.wi-body{padding:clamp(20px,3vw,43px);align-self:center;min-width:0}
+.wi-nav,.wi-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wi-nav{justify-content:space-between;color:#5b6b5c;font-size:13px;margin-bottom:22px}
+.wi button,.wi a{display:inline-block;font:500 14px/1.45 var(--sans);cursor:pointer;padding:10px 15px;background:transparent;border:1px solid #b4bbae;color:#244832;border-radius:28px;text-decoration:none}
+.wi button:hover,.wi a:hover{background:#e2ebde}
+.wi .main{background:#234f35;color:white;border-color:#234f35}
+.wi .main:hover{background:#153920}
+.wi-nav button{border:0;padding:5px 0;font-size:13px}
+#scene h3{font:600 clamp(22px,2.1vw,32px)/1.45 var(--serif);margin:0 0 14px;overflow-wrap:anywhere}
+#scene p{font:400 16px/1.75 var(--sans);margin:0 0 17px;overflow-wrap:anywhere}
+#scene blockquote{margin:0 0 17px;padding:12px 16px;background:#f4efdf;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#scene textarea{box-sizing:border-box;width:100%;background:white;color:#25372e;font:16px/1.6 var(--sans);padding:12px;border:1px solid #a3b3a5;border-radius:12px;margin:0 0 12px;resize:vertical}
+.wi-actions{margin-top:20px}.wi-review{max-width:760px;margin:32px auto 0;line-height:1.9}.wi-review p{margin:0 0 12px}
+@media(max-width:900px){.wi{grid-template-columns:1fr}.wi-art{min-height:0;aspect-ratio:1.86;background-size:151%;background-position:7% 34%}.wi-body{padding:21px}.wi-nav{margin-bottom:12px}}
+.wi-art{position:relative;isolation:isolate;background:none;overflow:hidden}.wi-art:before{content:"";position:absolute;inset:0;background:url(whatif.webp) 9% 36% / 222% auto no-repeat;background-color:#f0e5d4}.wi-art.wi-view:before{background-size:530% auto;background-position:94.7% 23%}
+@media(max-width:900px){.wi-art:before{background-size:150% auto;background-position:7% 34%}.wi-art.wi-view:before{background-size:480% auto;background-position:94.7% 23%}}
+@media(min-width:901px) and (max-width:1100px){.wi-art:before{background-size:265% auto;background-position:13% 36%}.wi-art.wi-view:before{background-size:630% auto;background-position:94% 23%}}
+@supports (width:1cqw){.wi-art{container-type:size}.wi-art:before{background-size:max(150cqw,280cqh) auto;background-position:12% 35%}.wi-art.wi-view:before{background-size:max(469cqw,560cqh) auto;background-position:94.8% 23%}}
+#story{display:block;--sans:system-ui,"PingFang SC",sans-serif;--serif:Georgia,"Songti SC",serif}#story .head{margin-bottom:24px}.wi button{text-decoration:none}#story .caption{color:#526459;font-size:13px;margin-top:14px}#story .wi-review{margin:30px 0 0 auto;max-width:640px}.wi-review p+p{margin-top:14px}.hero h1{margin-bottom:24px}.hero .cta{border-radius:24px}.hero{padding:46px 0}.hero figure img{width:100%;height:auto;display:block;border-radius:14px}.hero h2{font-size:clamp(22px,2vw,28px)}.hero figure{margin:0}.hero figure figcaption{font-size:12px}.wi-body{min-width:0}#scene h3{overflow-wrap:anywhere}
+</style>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),scene=get('scene'),art=document.querySelector('.wi-art')
+const sound='https://citiesandmemory.com/sound-map/',windowURL='https://www.window-swap.com/'
+let note='',draft='',sent=false,ctx,via='',status='',outgoing=''
+function stop(){if(ctx){ctx.close().catch(()=>{});ctx=null}}
+function bell(){
+ stop()
+ const c=new AudioContext();ctx=c
+ const b=c.createBuffer(1,c.sampleRate*5,c.sampleRate),d=b.getChannelData(0)
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()-.5)*.11*Math.sin(Math.PI*i/d.length)
+ let n=c.createBufferSource(),f=c.createBiquadFilter();n.buffer=b;f.frequency.value=600;n.connect(f).connect(c.destination);n.start()
+ for(const t of [.55,2.25])for(const [hz,gain] of [[523,.075],[1075,.026],[1564,.016],[2410,.009]]){
+ let o=c.createOscillator(),g=c.createGain(),now=c.currentTime+t;o.frequency.value=hz;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(gain,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+2.6);o.connect(g).connect(c.destination);o.start(now);o.stop(now+2.7)}
+ n.onended=()=>{if(ctx===c){stop();let el=get('listen');if(el)el.textContent='再听一次'}}
+}
+function show(id){
+ stop();
+ if(id==='home'){note=draft=via=status=outgoing='';sent=false}
+ let views={
+ home:['小屋 · 小猫','我找到一张能听的地图。','在同一个地点，你能听到两种声音。一段是现场录音，另一段是有人听完以后，重新创作的。',[['听听看','listen'],['在哪儿录的？','source'],['晚点再听','later']]],
+ source:['作品出处','Cities and Memory','地图上的每个点，都能带你去一个录音地点。这里的海边小镇是演示插画，真实的录音和地点可以去原作里找。',[['打开声音地图 ↗',sound],['听一段示意','listen'],['回小屋','home']]],
+ later:['小屋 · 待听','录音机留在桌上了。','这次没有留下新的研究问题。想听的时候再打开就好。',[['打开录音机','listen']]],
+ listen:['发现 · Cities and Memory','你听到了什么？','在原作的声音地图上，同一段街声还有另一个人重新创作的版本。',[['远处的钟声','bells'],['我想看看窗外','window'],['写下自己的想法','write'],['原作 ↗',sound],['晚点再听','later']]],
+ write:['私人笔记','你注意到了什么？','写给自己看。稍后可以选择要不要分享。',[['留下笔记','save'],['取消','cancel']]],
+ saved:['我的笔记','这句话先留给你。','想听听朋友怎么说，也可以请小猫接着找。',[['寄给朋友','card'],['沿着声音找','audio'],['去看窗外','window'],['先留在这里','end']]],
+ card:['明信片 · 寄给阿禾','想和阿禾分享什么？','明信片会附上声音地图。下面的文字可以改，私人笔记保持原样。',[['模拟寄出','send'],['取消','saved']]],
+ mail:['信箱 · 阿禾的回信','“我在想，录音的人站在哪儿？从那扇窗往外看，会是什么样子？”','要把阿禾的问题交给小猫吗？',[['请小猫找找窗外','friend'],['继续听声音','audio'],['只收下回信','end']]],
+ window:['下一次发现 · WindowSwap','我没找到那扇窗。','但我找到了许多人从自家窗口拍下的风景。'+(via==='friend'?'上次阿禾问起录音的人站在哪里，你让我沿着这个问题再找找。':'上次你说想看看窗外，这次我们可以换个角度认识一个地方。'),[['看一扇窗 ↗',windowURL],['回到群岛','world']]],
+ audio:['继续探索 · 声音地图','同一个地方，另一个人听到了什么？','这次先留在声音地图。选一个地点，依次听现场录音和再创作，看看哪种声音被放大了。',[['对照两段声音 ↗',sound],['回到群岛','world']]],
+ end:['小屋 · 已收好','今天就到这里。','笔记留在你的岛上。小猫没有收到新的研究任务。',[['回到群岛','world'],['继续看笔记','saved']]],
+ world:['群岛 · 本次足迹','这次探索从一段声音开始。',status,[['重听示意','listen'],...(note?[['看笔记','saved']]:[]),...(sent?[['看回信','mail']]:[])]]
+ }
+ let [place,title,body,actions]=views[id];get('place').textContent=place;scene.replaceChildren()
+ let add=(tag,txt,parent=scene)=>{let e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+ add('h3',title);add('p',body)
+ art.classList.toggle('wi-view',['window','world'].includes(id)&&via!=='audio'&&!!via)
+ art.setAttribute('aria-label',art.classList.contains('wi-view')?'窗外的海湾与小镇':'小猫和桌上的红色录音机')
+ if(['saved','end'].includes(id))add('blockquote',note)
+ if(id==='listen'){let player=add('button','▶  播放示意 · 5 秒');player.id='listen';player.onclick=play}
+ if(id==='card'||id==='write'){let input=add('textarea','');input.rows=3;input.maxLength=160;input.setAttribute('aria-label',id==='card'?'明信片正文':'私人笔记');input.value=id==='card'?note:draft;input.placeholder='写下你的想法…';input.oninput=()=>input.setCustomValidity('')}
+ if(id==='mail')add('blockquote','我的明信片 · '+outgoing)
+ if(id==='world')add('blockquote',['Cities and Memory',sent?'与阿禾交换明信片':'',via==='audio'?'现场录音与再创作':via?'WindowSwap':''].filter(Boolean).join('  →  '))
+ let bar=add('div','');bar.className='wi-actions'
+ actions.forEach(([text,key],i)=>{let link=key.startsWith('https:'),el=add(link?'a':'button',text,bar);if(!i)el.className='main';if(link){el.href=key;el.target='_blank';el.rel='noopener'}else el.onclick=()=>go(key)})
+}
+function play(){if(ctx){stop();get('listen').textContent='再听一次';return}try{bell();get('listen').textContent='■  停止播放'}catch{get('listen').textContent='无法播放，请查看原作'}}
+function go(k){
+ if(k==='listen'){show(k);play();return}
+ if(k==='write'){draft=note}
+ if(k==='bells'){draft='我听到了远处的钟声。';k='write'}
+ if(k==='cancel')k=note?'saved':'listen'
+ if(k==='save'||k==='send'){let e=scene.querySelector('textarea');if(!e.value.trim()){e.setCustomValidity('先写一句话，或选择取消。');e.reportValidity();return}
+ if(k==='save'){note=e.value.trim();k='saved'}else{sent=true;outgoing=e.value.trim();k='mail'}}
+ if(['window','friend','audio','end'].includes(k)){via=k==='end'?'':k;status=k==='friend'?'阿禾的回信把我们从声音带到了窗外。':k==='audio'?'你决定留下来，听同一个地点的另一种版本。':k==='end'?'这次只留下笔记，没有继续探索。':'你想看窗外，小猫沿着这条线索找到了 WindowSwap。';if(k==='friend')k='window'}
+ show(k)
+}
+get('again').onclick=()=>show('home');show('home')
+})()
+</script>
+<section id="agent"><div><small>03 / Experience</small><h2>从分享一件作品，到为一个人创作</h2></div>
+<div><p>声音地图和 WindowSwap 都是已有的作品。再往前走一步，如果用户回应的是某个具体的动作，AI 能不能用一件新的互动作品来接住这句话？下面两件作品讨论的是“同行”。</p>
 <figure><iframe title="雪地里的散步：移动指针，看看小猫怎么跟上来" loading="lazy" sandbox="allow-scripts" src="experience/snow-walk.html"></iframe><figcaption><span>《雪地里的散步》 · 移动指针，在雪地里走一走。</span><a href="experience/snow-walk.html">全屏体验</a></figcaption></figure>
 <p>第一次体验里，有意思的是小猫跟着你，却没有完全照着你的轨迹走。下一件作品把这个问题往前推了一步：如果同行不只是跟上，而是要等一等、回应对方呢？</p>
 <figure><iframe title="与谁同行 · Tandem：移动指针，点击呼唤同伴" loading="lazy" sandbox="allow-scripts" allow="autoplay" src="experience/tandem.html"></iframe><figcaption><span>《与谁同行 · Tandem》 · 移动指针，点击呼唤同伴。</span><a href="experience/tandem.html">全屏体验</a></figcaption></figure>
