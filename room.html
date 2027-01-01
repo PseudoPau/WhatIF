@@ -37,7 +37,7 @@ main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidd
 <details id="menu"><summary>Demo ···</summary><button id="next">快进到下一件事</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
 <dialog id="journal"><button id="close">×</button><h2>海边小屋 · 旅行手账</h2><div id="entries"></div></dialog>
 <section id="chat" hidden><div id="line" aria-live="polite"></div><form><input maxlength="150" aria-label="和小猫说话" autocomplete="off"><button aria-label="发送">↑</button></form></section></main>
-<script>
+<script src="trip-api.js"></script><script>
 const $=id=>document.getElementById(id),input=document.querySelector('input'),key='whatif.cabin.2',names={snow:'雪地里的散步',pond:'与谁同行',garden:'风里的花园'}
 let s={log:[],got:[],seeds:[],mode:'wait',color:'#ffda86',weather:'soft'},active='',timer,drag,skip=false
 try{
@@ -53,20 +53,29 @@ const trips={
 snow:['松林边','昨晚下了好大的雪。我走了半天，才发现一直在跟着自己的脚印。','#bfdae0','#fffbef','<path d="M0 93Q90 45 170 93T360 77V150H0" fill="#fff"/><path d="M0 102L40 22L80 102M50 98L86 45L122 98" fill="#49726a"/><path d="M270 95Q149 92 145 150" stroke="#889dab" stroke-width="5" stroke-dasharray="3 10" fill="none"/>'],
 pond:['芦苇湾','有一颗星星跟着我游了好远。我一伸爪子，它就碎了。','#243751','#477081','<circle cx="80" cy="36" r="19" fill="#ffe6a4"/><path d="M51 87h58m-47 9h42m-34 10h19m-14 12h12" stroke="#ffdf96" stroke-width="3"/><ellipse cx="272" cy="110" rx="65" ry="10" fill="none" stroke="#afcecf"/>'],
 garden:['篱笆那头','钻出去的时候明明只有我一个。回家一数，尾巴上还挂着三颗种子。','#e9c892','#889c61','<path d="M0 80Q130 25 360 100V150H0" fill="#668558"/>'+Array.from({length:17},(_,i)=>'<text x="'+i*21+'" y="'+(76+i*29%70)+'" fill="'+(i%2?'#fff0a7':'#ffbcab')+'" font-size="23">✿</text>').join('')]}
-let clock
+let clock,busy=false
 function schedule(){
 clearTimeout(clock)
 if(s.gift||(!s.pending&&s.got.length===3))return
 if(!s.due)s.due=Date.now()+16000
 save();clock=setTimeout(advance,Math.max(0,s.due-Date.now()))}
-function advance(){
+async function advance(){if(busy)return
 if(active||$('journal').open||(!input.form.hidden&&!$('chat').hidden)){clock=setTimeout(advance,1500);return}
 if(s.gift)return
 if(!s.pending){
 let choices=Object.keys(trips).filter(k=>!s.got.includes(k))
 if(!choices.length)return
-let k=s.wish&&!s.got.includes(s.wish)?s.wish:s.got.includes('snow')&&choices.includes('pond')?'pond':choices[Math.floor(Math.random()*choices.length)]
-s.wish='';s.pending=k;s.due+=11000;home()
+busy=true;$('next').disabled=true
+const cursor=s.log.length
+const q={id:s.requestId||(s.requestId=crypto.randomUUID()),previous:s.got.at(-1)||null,available:choices,notes:s.log.slice(s.cursor??cursor).slice(-4)}
+save()
+const remote=['localhost','127.0.0.1'].includes(location.hostname)&&location.search==='?api=local'
+const plan=await TripAPI.plan(q,remote?TripAPI.http:TripAPI.mock)
+busy=false
+if(active||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor){s.requestId=null;schedule();return}
+s.cursor=cursor;s.requestId=null;s.plans??={};s.plans[plan.gift]=plan
+if(plan.mode)s.mode=plan.mode
+s.wish='';s.pending=plan.gift;s.due+=11000;home()
 }else if(!s.sent){s.sent=true;s.due+=13000;home()}
 else{s.gift=s.pending;s.pending='';s.sent=false;s.due=0;home()}
 schedule()}
@@ -87,12 +96,11 @@ s.log.push((active?names[active]:'小屋')+' · '+t);save()
 let mode=/叫|喊|呼唤|回应/.test(t)?'call':/各走|分开|绕|自己走|自由/.test(t)?'roam':/等|慢|带路/.test(t)?'wait':''
 if(active){
 let msg=''
-if(active==='snow'&&/大|多|密|小|少|停|轻/.test(t)){s.weather=/停/.test(t)?'off':/小|少|轻/.test(t)?'soft':'heavy';msg='看看现在的雪。'}
+if(active==='snow'&&/雪|下大|下小/.test(t)&&/大|多|密|小|少|停|轻/.test(t)){s.weather=/停/.test(t)?'off':/小|少|轻/.test(t)?'soft':'heavy';msg='看看现在的雪。'}
 if(active==='pond'&&mode){s.mode=mode;msg=({wait:'我到前面等你。',call:'轻点水面叫我吧。',roam:'咱们各走一小段。'})[mode]}
 if(active==='garden'&&/粉|白|黄|紫/.test(t)){s.color=/粉/.test(t)?'#ffacc2':/白/.test(t)?'#fff':/紫/.test(t)?'#d7b6ff':'#ffda86';msg='下一朵也开这个颜色。'}
 if(msg){if(active==='snow'){save();$('work').children[0].contentWindow.postMessage(s.weather,location.origin)}else play(active);say(msg,false);timer=setTimeout(hide,2200)}else say(({snow:'我会下大雪、小雪，也能让雪停下来。',pond:'我会等你、各走各的，也能听你叫我。',garden:'我只找到了粉、白、黄、紫这几种颜色。'})[active])
 return}
-if(mode)s.mode=mode
 s.wish=/花|树|种子|植物|春天|garden|flower/.test(t)?'garden':/雪|冬天|snow/.test(t)?'snow':/夜航|水面|同行/.test(t)||mode&&s.got.includes('snow')?'pond':''
 save();say(s.wish==='snow'?'昨晚下了好大的雪，门口的台阶都看不见了。':s.wish==='garden'?'窗台上那盆花，今天又冒了个芽。':s.wish==='pond'?'天黑以后，水里也有星星。':'我听着呢。',false);timer=setTimeout(hide,3000)}
 input.form.onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(t){input.value='';send(t)}}
@@ -112,7 +120,7 @@ let [place,note,sky,ground,art]=trips[k],a=add(d,'article',''),pic=add(a,s.got.i
 pic.innerHTML='<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="'+sky+'"/><rect y="80" width="360" height="70" fill="'+ground+'"/>'+art+'<g fill="#312d31"><ellipse cx="270" cy="95" rx="16" ry="17"/><path d="M253 81V60L264 68H276L287 60V81Q270 98 253 81Z"/><path d="M282 102Q304 108 300 89" stroke="#312d31" stroke-width="7" fill="none"/><path d="M256 86h28" stroke="#cd4d2d" stroke-width="5"/></g></svg>'
 add(pic,'strong',place+(s.got.includes(k)?'　↗':s.gift===k?'　·　已到家':'　·　途中来信'))
 if(s.got.includes(k))pic.onclick=()=>play(k)
-add(a,'p',note);if(s.got.includes(k))add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''))
+add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k))add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''))
 }
 if(!cards.length)add(d,'p',s.pending?'小猫出门了，第一封信还在路上。':'小猫还在家。')
 if(s.log.length){let l=add(d,'details','');add(l,'summary','我留下的话 · '+s.log.length);for(let t of s.log.slice().reverse())add(l,'p',t)}
@@ -123,5 +131,5 @@ $('next').onclick=()=>{$('menu').open=false;if(active||s.gift)return;hide();clea
 $('reset').onclick=()=>{if(confirm('清空这台设备上的小屋和手账？')){try{localStorage.removeItem(key);localStorage.removeItem('whatif.room.v1')}catch{}location.reload()}}
 $('room').onclick=e=>{if(!e.target.closest('button')&&!s.pending)hide()}
 onkeydown=e=>{if(e.key==='Escape'&&!s.pending)hide()}
-home();schedule()
+s.cursor??=s.log.length;home();schedule()
 </script></html>
