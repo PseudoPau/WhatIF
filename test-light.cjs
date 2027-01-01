@@ -11,7 +11,7 @@ if(k!=='veil'){await a.tick();await a.tick();a.click('mail');a.click('close');aw
 assert.equal(a.read().gift,k);a.click('gift');assert(a.$('work').children[0].src.endsWith('#'+k));a.click('talk');a.send('想起海边');a.click('back');a=run()}
 assert.equal(a.read().log.length,3);console.log(a.read().got)
 for(let hash of ['#veil','#shade','#leaf']){
-let canvas={getContext:()=>new Proxy({},{get:()=>()=>{}}),setPointerCapture(){}}
+let canvas={getBoundingClientRect:()=>({left:0,top:0}),getContext:()=>new Proxy({},{get:()=>()=>{}}),setPointerCapture(){}}
 let ctx={document:{body:{style:{}},querySelector:()=>canvas},location:{hash},innerWidth:390,innerHeight:844,devicePixelRatio:2}
 vm.runInNewContext(require('fs').readFileSync('experience/light.html','utf8').split('<script>')[1].split('</script>')[0],ctx)
 canvas.onpointerdown({clientX:7,clientY:78});ctx.onkeydown({key:'ArrowRight',preventDefault(){}});console.log(hash,'ok')}
