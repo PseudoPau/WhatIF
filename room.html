@@ -1,139 +1,101 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What If · 小屋里的相遇</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What If · 海边小屋</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#233b32;font:16px/1.65 system-ui,"PingFang SC",sans-serif}button,a,textarea{font:inherit;color:inherit}button,a{cursor:pointer;border:none;background:none;text-decoration:none;padding:8px 13px;border-radius:22px}button:hover,a:hover{background:#e5ebdf}button:focus-visible,a:focus-visible{outline:3px solid #e67a3d}main{width:min(100%,1180px);margin:auto;background:#fffcf5;min-height:100dvh;display:flex;flex-direction:column}nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav,footer{padding:9px 2%;font-size:14px}nav{border-bottom:1px solid #e6e3d8}.brand{font:bold 25px Georgia,serif;margin-right:auto;letter-spacing:-1px}footer{font-size:12px;justify-content:space-between;color:#57675d}#stage{display:grid;grid-template-columns:52% 48%;flex:1;min-height:340px}.art{position:relative;overflow:hidden;background:#ded3c2;container-type:size}.art:before{content:"";position:absolute;inset:0;background:url(whatif.webp) 16% 36%/max(154cqw,279cqh) auto no-repeat}.night:before{filter:brightness(.78) saturate(.85)}.night:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#19274966,transparent 70%);pointer-events:none}.talk{align-self:center;padding:clamp(22px,3vw,46px);min-width:0;overflow-wrap:anywhere}.talk small{color:#7e6645;letter-spacing:.06em}.talk h1{font:600 clamp(22px,2.45vw,32px)/1.45 Georgia,"Songti SC",serif;margin:12px 0}.talk p{margin:0 0 20px}.row button{font-size:15px;background:#fffdf8;border:1px solid #cdd4c9}.row button:hover{background:#e5eadc}.row button:first-child,.bar button{background:#204d37;color:white;border-color:transparent}.row button:first-child:hover,.bar button:hover{background:#32654a}textarea{background:white;width:100%;padding:12px;border:1px solid #abb7a5;border-radius:12px;resize:vertical;margin:5px 0 12px}blockquote{margin:10px 0 18px;padding:12px 16px;background:#f2eddf;border-radius:10px;white-space:pre-wrap}#stage.play{display:flex;flex-direction:column;background:#f6f3eb}iframe{width:100%;border:0;flex:1;min-height:300px;display:block}.bar{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffcf5;font-size:14px}.bar button{flex:none}#hot{position:absolute;inset:0;width:100%;z-index:1;border-radius:0;background:none}.tag{position:absolute;left:6%;bottom:6%;background:#fffbed;color:#263829;padding:9px 18px;border-radius:25px;box-shadow:0 4px 18px #39250830;font-size:14px}#hot:hover .tag{transform:translateY(-2px)}.book{grid-column:1/-1;width:min(720px,100%);margin:auto}.entry{border-top:1px solid #dcd9cb;padding:14px 0}.entry strong{display:block}.entry button{padding:3px 0;color:#305f48;text-decoration:underline;text-underline-offset:4px}button[aria-pressed=true]{background:#e4eadf}#stage.play{min-height:0;height:calc(100dvh - 115px);flex:none}
-@media(max-width:760px){nav{gap:1px;padding:7px 10px}nav button,nav a{font-size:13px;padding:7px 9px}.brand{font-size:21px}#stage{display:flex;flex-direction:column}.art{height:clamp(146px,32dvh,260px);flex:none}.talk{width:100%;padding:18px 20px}.talk h1{margin:6px 0 10px}.talk p{font-size:15px;margin-bottom:14px}.row button{font-size:14px;padding:8px 12px}.bar{font-size:12px}.bar button{font-size:14px}footer{padding:8px 14px}#stage.play{height:calc(100dvh - 128px)}iframe{min-height:170px}.tag{font-size:12px;padding:5px 12px}}
-@media(max-height:490px){footer{display:none}#stage.play{height:calc(100dvh - 54px)}}
- .map:before{background:repeating-linear-gradient(90deg,#8b73431a 0 1px,transparent 1px 34px),repeating-linear-gradient(#8b73431a 0 1px,transparent 1px 34px),radial-gradient(ellipse at 100% 5%,#9bc9bf 22%,#fbefd1 22.4% 25%,#dfd9ae 25.4% 44%,#f6e8c8 44.5%);box-shadow:inset 0 0 70px #81570e24}
-.route{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6%;transform:rotate(-23deg);color:#714834}
-.route strong{font:60px Georgia;color:#b34930}.paw{width:5%;aspect-ratio:1.26;border-radius:60% 55% 40% 40%;background:currentColor;position:relative;transform:rotate(90deg);animation:step 3s infinite both}
-.paw:before{content:"";position:absolute;left:33%;top:-65%;width:33%;height:52%;background:currentColor;border-radius:50%;box-shadow:-1.9cqw 1cqw,1.9cqw 1cqw}
-.paw:nth-child(odd){top:3cqw}.paw:nth-child(even){bottom:3cqw}
-@keyframes step{0%,100%{opacity:.08}12%,80%{opacity:1}}
-.flakes i,.lights i{position:absolute;width:7px;height:7px;border-radius:50%;background:white;animation:fall 6s linear infinite;box-shadow:0 0 9px white}
-.lights i{background:#ffe698;box-shadow:0 0 12px 3px #ffc14a;animation:glow 3s ease-in-out infinite alternate}
-@keyframes fall{from{transform:translateY(-105cqh)}to{transform:translateY(105cqh)}}@keyframes glow{from{opacity:.1}to{transform:translate(15px,-30px)}}
-.art i:nth-child(1){animation-delay:-0s}.map i:nth-child(1){animation-delay:0s}.art :is(.flakes,.lights) i:nth-child(1){left:0%;top:0%}
-.art i:nth-child(2){animation-delay:-1.67s}.map i:nth-child(2){animation-delay:0.3s}.art :is(.flakes,.lights) i:nth-child(2){left:37%;top:23%}
-.art i:nth-child(3){animation-delay:-3.34s}.map i:nth-child(3){animation-delay:0.6s}.art :is(.flakes,.lights) i:nth-child(3){left:74%;top:46%}
-.art i:nth-child(4){animation-delay:-5.01s}.map i:nth-child(4){animation-delay:0.8999999999999999s}.art :is(.flakes,.lights) i:nth-child(4){left:14%;top:69%}
-.art i:nth-child(5){animation-delay:-0.6799999999999997s}.map i:nth-child(5){animation-delay:1.2s}.art :is(.flakes,.lights) i:nth-child(5){left:51%;top:92%}
-.art i:nth-child(6){animation-delay:-2.3499999999999996s}.map i:nth-child(6){animation-delay:1.5s}.art :is(.flakes,.lights) i:nth-child(6){left:88%;top:18%}
-.art i:nth-child(7){animation-delay:-4.02s}.map i:nth-child(7){animation-delay:1.7999999999999998s}.art :is(.flakes,.lights) i:nth-child(7){left:28%;top:41%}
-.art i:nth-child(8){animation-delay:-5.6899999999999995s}.map i:nth-child(8){animation-delay:2.1s}.art :is(.flakes,.lights) i:nth-child(8){left:65%;top:64%}
-.art i:nth-child(9){animation-delay:-1.3599999999999994s}.map i:nth-child(9){animation-delay:2.4s}.art :is(.flakes,.lights) i:nth-child(9){left:5%;top:87%}
-.art i:nth-child(10){animation-delay:-3.0299999999999994s}.map i:nth-child(10){animation-delay:2.6999999999999997s}.art :is(.flakes,.lights) i:nth-child(10){left:42%;top:13%}
-.art i:nth-child(11){animation-delay:-4.699999999999999s}.map i:nth-child(11){animation-delay:3s}.art :is(.flakes,.lights) i:nth-child(11){left:79%;top:36%}
-.art i:nth-child(12){animation-delay:-0.36999999999999744s}.map i:nth-child(12){animation-delay:3.3s}.art :is(.flakes,.lights) i:nth-child(12){left:19%;top:59%}
-.art i:nth-child(13){animation-delay:-2.039999999999999s}.map i:nth-child(13){animation-delay:3.5999999999999996s}.art :is(.flakes,.lights) i:nth-child(13){left:56%;top:82%}
-.art i:nth-child(14){animation-delay:-3.710000000000001s}.map i:nth-child(14){animation-delay:3.9s}.art :is(.flakes,.lights) i:nth-child(14){left:93%;top:8%}
-.art i:nth-child(15){animation-delay:-5.379999999999999s}.map i:nth-child(15){animation-delay:4.2s}.art :is(.flakes,.lights) i:nth-child(15){left:33%;top:31%}
-.art i:nth-child(16){animation-delay:-1.0499999999999972s}.map i:nth-child(16){animation-delay:4.5s}.art :is(.flakes,.lights) i:nth-child(16){left:70%;top:54%}
-.art i:nth-child(17){animation-delay:-2.719999999999999s}.map i:nth-child(17){animation-delay:4.8s}.art :is(.flakes,.lights) i:nth-child(17){left:10%;top:77%}
-.art i:nth-child(18){animation-delay:-4.390000000000001s}.map i:nth-child(18){animation-delay:5.1s}.art :is(.flakes,.lights) i:nth-child(18){left:47%;top:3%}
-@media(prefers-reduced-motion:reduce){.art i{animation:none}}
-.plot{display:flex;align-items:end;background:radial-gradient(circle at 75% 15%,#fff9d1 6%,transparent 6.3%),radial-gradient(ellipse at 18% 110%,#66835c 58%,transparent 58.3%),radial-gradient(ellipse at 85% 105%,#96ad71 63%,transparent 63.3%),linear-gradient(#8bc5ce,#ffecc2 50%);min-height:290px}.soil{display:grid;width:100%;grid-template-columns:repeat(6,1fr);padding:4%;height:62%;min-height:185px}.soil button{padding:0;color:#fff8d4;font-size:clamp(26px,4vw,52px);line-height:1}.soil button:hover{background:#fff3}.soil .flower{cursor:default;animation:sway 2s ease-in-out infinite alternate;transform-origin:bottom;text-shadow:0 4px #405a3a}.flower:nth-child(3n){color:#ffb997;animation-delay:-1s}.flower:nth-child(3n+1){color:#ffdf79}@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@media(prefers-reduced-motion:reduce){.soil .flower{animation:none}}</style>
-<main><nav><span class="brand">What If.</span><button id="house">小屋</button><button id="journal">手账</button><a href="./#story" id="outside">复盘 ↗</a></nav><div id="stage"></div><footer><span>Demo · 预设作品 · 部分关键词会改变顺序</span><span id="saved"></span></footer></main>
+*{box-sizing:border-box}body{margin:0;color:#423326;background:#e9d4ad;font:16px/1.6 system-ui}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:#fff9e9;border-radius:24px;padding:9px 16px;text-decoration:none}button:hover,a:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid #de623d}
+main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border:0}main{background:linear-gradient(#f5dfaf 58%,#ad6b40 58%,#75422e)}#room{position:absolute;width:max(100vw,100dvh);height:max(100vw,100dvh);left:50%;top:50%;transform:translate(-50%,-50%)}svg{width:100%;height:100%;display:block}#room button,#talk{position:absolute;padding:0;background:none;border-radius:18%;transition:scale .2s}#room button:hover,#talk:hover{scale:1.045}
+#cat{width:21%;left:39%;top:41%;touch-action:none}#book{width:13%;left:25%;top:60%}#gift{width:12%;left:61%;top:54%;animation:bob 3s ease-in-out infinite}#chat{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);width:min(92%,510px);background:#fff9e9;border-radius:25px;padding:14px 20px;box-shadow:0 10px 40px #4d2b2330}form{display:flex;gap:5px;align-items:center;margin-top:8px}input{min-width:0;flex:1;border:0;background:#eee6d4;border-radius:30px;padding:11px}form button{background:#36584d;color:white}#talk{bottom:4%;right:4%;width:72px}#back,details{position:fixed;top:14px;left:14px}details{left:auto;right:14px;z-index:5;background:#fff9e9;border-radius:20px;padding:6px 14px;font-size:14px}summary{cursor:pointer;list-style:none;text-align:right}details button,details a{display:block}dialog{width:min(90%,460px);border:none;border-radius:20px;padding:26px;color:inherit;background:repeating-linear-gradient(#fff8e5 0 31px,#eadfc6 31px 32px);overflow-wrap:anywhere}dialog::backdrop{background:#2f241a66}dialog button{background:#eadbbd;margin:5px}#close{float:right}#line{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22dvh;overflow:auto}
+#work{background:linear-gradient(#a7cfd6,#ffe7ad 38%,#91ab6e 38%,#527949)}#soil{display:grid;grid-template-columns:repeat(6,1fr);position:absolute;inset:38% 6% 15%}#soil button{background:none;font-size:clamp(25px,6vmin,68px);padding:0;color:#fff1aa;line-height:1}#soil button:disabled{animation:bob 3s infinite;color:var(--petal);text-shadow:0 4px #405634;opacity:1}
+[hidden]{display:none!important}.eyes{transform-origin:100px 71px;animation:blink 5s infinite}.tail{transform-origin:145px 152px;animation:wave 3s alternate infinite ease-in-out}@keyframes wave{to{transform:rotate(-19deg)}}@keyframes blink{47%,53%{transform:scaleY(1)}50%{transform:scaleY(.05)}}@keyframes bob{50%{translate:0 -5px}}@media(max-aspect-ratio:4/5){#room{width:160vw;height:160vw;top:46%}main{background:linear-gradient(#f5dfaf 50%,#aa673a 50%,#76432b)}#chat{bottom:2%}}@media(min-aspect-ratio:8/5){#room{width:160dvh;height:160dvh}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main>
+<div id="room">
+<svg viewBox="0 0 1000 1000" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80bcca"/><stop offset="1" stop-color="#fff2cf"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e4a95f"/><stop offset="1" stop-color="#995536"/></linearGradient><pattern id="grain" width="430" height="58" patternUnits="userSpaceOnUse"><path d="M0 2H430M22 17Q89 11 240 19M290 39H412" fill="none" stroke="#673c25" stroke-opacity=".23" stroke-width="3"/></pattern></defs>
+<rect width="1000" height="1000" fill="#efd6a5"/><path d="M0 0H1000V580H0Z" fill="url(#grain)" opacity=".3"/>
+<rect x="150" y="70" width="700" height="448" rx="17" stroke="#925433" stroke-width="32" fill="url(#sky)"/><circle cx="622" cy="315" r="49" fill="#fff7d8"/>
+<path fill="#69a6aa" d="M165 403H835V508H165Z"/><path fill="#71917b" d="M165 357Q230 328 340 410L165 417M835 372Q755 379 701 415H835"/>
+<path stroke="#fff1cd" stroke-width="4" d="M310 452h85m179-27h100m-77 11h36m-58 12h80m-130 26h93m-39 10h88"/>
+<path d="M368 319q15 -7 24 6 9 -13 24 -9m-81 27q10 -4 17 5 8 -10 17 -6" fill="none" stroke="#495f61" stroke-width="4"/>
+<path stroke="#ad7046" stroke-width="19" d="M260 75V514M742 75V514M150 249H850"/><path stroke="#834a2d" stroke-width="26" d="M117 514H883"/>
+<path fill="#fdf1ca" d="M110 0H328Q292 294 202 379L238 533Q160 560 82 537ZM890 0H672Q708 294 798 379L762 533Q840 560 918 537Z"/>
+<path d="M0 540H1000V1000H0Z" fill="url(#wood)"/><path d="M0 540H1000V1000H0Z" fill="url(#grain)"/>
+<path fill="#fff1aa" opacity=".26" d="M260 540H725L450 960H0Z"/>
+<ellipse cx="486" cy="599" rx="119" ry="18" fill="#56372055"/>
+<g transform="translate(269 505)"><path d="M20 24Q-25 -20 4 -48Q37 -31 20 24M18 18Q28 -41 61 -31Q64 2 18 18" fill="#557555"/><path fill="#b75131" d="M-8 7H48L41 59H0Z"/><path stroke="#e38651" stroke-width="12" d="M-12 9H52"/></g>
+</svg>
+<button id="cat" aria-label="和小猫说话"><svg viewBox="0 0 200 190">
+<path class="tail" stroke="#302d31" stroke-width="19" fill="none" stroke-linecap="round" d="M137 153Q192 169 181 112"/>
+<ellipse cx="100" cy="130" rx="59" ry="51" fill="#302d31"/><path d="M72 111L100 161L130 111" fill="#fff3d9"/>
+<path fill="#ca482e" d="M47 92L150 93L145 118L60 122L29 143L40 119L22 114Z"/>
+<path fill="#302d31" d="M37 55L31 7Q31 0 70 31Q98 22 128 30Q170 -4 169 9L163 56C194 139 6 139 37 55"/>
+<path fill="#b77b69" d="M42 23L60 36L44 44M158 23L140 36L156 44"/>
+<g class="eyes" fill="#f5c768"><circle cx="69" cy="71" r="13"/><circle cx="131" cy="71" r="13"/><g fill="#28272b"><ellipse cx="70" cy="71" rx="6" ry="11"/><ellipse cx="132" cy="71" rx="6" ry="11"/></g></g>
+<path d="M95 84Q100 80 105 84L100 89Z" fill="#ffb899"/><path d="M91 92Q97 98 100 89Q104 98 109 92M51 84L12 78M53 91L15 96M149 84L188 78M147 91L185 96" fill="none" stroke="#fff1da" stroke-width="2"/>
+<g fill="#fff1da"><ellipse cx="70" cy="172" rx="20" ry="11"/><ellipse cx="130" cy="172" rx="20" ry="11"/></g></svg></button>
+<button id="book" aria-label="翻手账"><svg viewBox="0 0 140 110"><g transform="rotate(-9 70 55)"><rect x="15" y="14" width="109" height="84" rx="8" fill="#493934"/><rect x="17" y="9" width="104" height="83" rx="6" fill="#fff3cc"/><rect x="12" y="5" width="112" height="80" rx="6" fill="#355c52"/><path stroke="#799383" stroke-width="3" d="M26 6V84"/><text x="74" y="50" text-anchor="middle" fill="#fff1cc" font-size="17">手账</text><path fill="#c64f2d" d="M92 86v19l6 -5 6 5V86Z"/></g></svg></button>
+<button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120"><ellipse cx="57" cy="108" rx="55" ry="9" fill="#45281644"/><rect x="10" y="45" width="100" height="62" rx="6" fill="#edbd75"/><rect x="5" y="30" width="110" height="28" rx="5" fill="#ffe2a4"/><path stroke="#c84b33" stroke-width="13" d="M60 30V108"/><path d="M60 31C9 26 32 -17 60 31C87 -16 107 27 60 31" fill="none" stroke="#c84b33" stroke-width="8"/></svg></button></div>
+<div id="work" hidden></div><button id="back" hidden aria-label="返回小屋">←</button><button id="talk" hidden aria-label="和小猫说话"></button>
+<details id="menu"><summary>Demo ···</summary><button id="next">模拟下次见面</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
+<dialog id="journal"><button id="close">×</button><h2>一起走过的路</h2><div id="entries"></div></dialog>
+<section id="chat" hidden><div id="line" aria-live="polite"></div><form><input maxlength="150" aria-label="和小猫说话" autocomplete="off"><button aria-label="发送">↑</button></form></section></main>
 <script>
-const $=id=>document.getElementById(id),stage=$('stage'),key='whatif.room.v1'
-const paths={
-wait:['我停下来等你了。','这次换我等你。','你先游一段，我会到前面带路。如果你停下，我也会停下来等。','同伴会更早带路，拉开距离就会等你。'],
-roam:['我喜欢你偶尔自己走开。','那就各走一小段。','我会绕到你身边的另一条路上。想让我靠近时，就叫我一声。','同伴会绕开原路，呼唤时向你靠拢。'],
-call:['我想叫你一声。','要是隔着一片水呢？','我把声音送得更远了。轻点水面，看看远处有没有回应。','轻点呼唤，回应可以跨过更远的水面。']}
-const fresh=()=>({page:'home',note:'',mode:'',draft:'',played:false,first:false,after:'',event:'',history:[],origin:'',hello:'',pet:false,early:false,seeds:[],seen:false,visits:0})
-let state=fresh(),view='',frame=null,replay=false
-try{let s=JSON.parse(localStorage.getItem(key));if(s&&Object.hasOwn(s,'page')&&(!s.mode||Object.hasOwn(paths,s.mode)))state={...state,...s}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='进度保存在此浏览器'}catch{$('saved').textContent='进度仅保留在本页'}}
-if(self!==top){$('outside').href='room.html';$('outside').textContent='全屏 ↗';$('outside').target='_blank';$('outside').rel='noopener'}
-function el(p,tag,str,cl){const e=document.createElement(tag);if(str)e.textContent=str;if(cl)e.className=cl;p.append(e);return e}
-function btn(p,name,fn){let b=el(p,'button',name);b.onclick=fn;return b}
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){state=JSON.parse(e.newValue);if(!frame)render(state.page==='done'?'return':'pause')}});
-function go(id){state.page=id;save();render(id)}
-function start(){render(state.page)}
-function next(){enter()}
-function enter(){
-state.visits++;
-if(state.page==='packing')state.page=state.early&&!state.seen?'seed':'gift'
-else if(state.page==='away')state.page='seed'
-else if(state.page==='desk'&&state.mode)state.page='second'
-save()
-if(state.page==='done')render('return')
-else if(state.page==='seed'||state.page==='gift'||state.page==='second'||state.page==='home')start()
-else render('resume')
-}
-function archive(){
-let h=state.history.slice()
-if(state.played)h.unshift({note:state.note,mode:state.mode,after:state.after})
-state={...fresh(),early:state.early,seeds:state.seeds,seen:state.seen,pet:state.pet,first:true,visits:state.visits,origin:state.origin,history:h}
-go('reply')
-}
-$('house').onclick=()=>render(state.page==='done'?'return':'pause');$('journal').onclick=()=>render('book')
-function choose(mode){state.mode=mode;state.note=state.draft.trim()||paths[mode][0];go('desk')}
-function work(second,again=false){
-$('journal').setAttribute('aria-pressed','false');replay=again;view=second?'pond':'snow';stage.replaceChildren();stage.className='play'
-frame=el(stage,'iframe');frame.title=second?'与谁同行':'雪地里的散步';frame.allow='autoplay';frame.src=second?'experience/tandem-room.html?mode='+state.mode:'experience/snow-room.html'
-let bar=el(stage,'div','','bar'),hint=el(bar,'span',second?paths[state.mode][3]:'移动鼠标或拖动，走几步再停下来。小猫会跟上来。')
-hint.id='hint'
-btn(bar,again?'回手账':second?'回到小屋':'和小猫聊聊',()=>{if(again)return render('book');if(second){state.played=true;go('after')}else{state.first=true;go('reply')}})
-}
-addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin)return
-const m={wait:'它停下来等你了。游近一点，一起出发。',call:'另一圈涟漪，是它的回答。',roam:'它走出了自己的弧线。点一下水面呼唤它。'}
-if(view==='pond'&&Object.hasOwn(m,e.data)){$('hint').textContent=m[e.data];if(!replay){state.event=e.data;save()}}})
-function render(id){
-if(id==='snow'||id==='pond')return work(id==='pond')
-view=id;frame=null;stage.replaceChildren();stage.className=''
-$('journal').setAttribute('aria-pressed',String(id==='book'))
-let art=el(stage,'div','','art'+(state.mode?' night':'')),box=el(stage,'div','','talk'),row
-function title(a,b,c){el(box,'small',a);el(box,'h1',b);if(c)el(box,'p',c)}
-function option(a,f){if(!row)row=el(box,'div','','row');btn(row,a,typeof f==='string'?()=>go(f):f)}
-function hot(a,f){let b=btn(art,'',f);b.id='hot';el(b,'span',a,'tag')}
-function input(field,hint){let e=el(box,'textarea');e.placeholder=hint;e.setAttribute('aria-label',hint);e.maxLength=150;e.rows=2;e.value=state[field];e.oninput=()=>{state[field]=e.value;save()};return e}
-let p=paths[state.mode]
-if(id==='packing'||id==='desk'||id==='away'){
-art.className='art map'
-let route=el(art,'div','','route')
-for(let j=0;j<6;j++)el(route,'i','','paw')
-el(route,'strong',id==='desk'?'☾':'✧')
-el(art,'span',id==='desk'?'海边小屋　·　去往湖畔':'海边小屋　·　沿着小路出发','tag')
-}else if(['gift','second','why'].includes(id)){
-let sky=el(art,'div','',id==='second'?'lights':'flakes')
-for(let j=0;j<18;j++)el(sky,'i')
-}
-switch(id){
-case 'home':{
-title('初次见面　·　海边小屋','你好呀，第一次见你。','我正准备出门呢。你今天过得怎么样？')
-let e=input('hello','想说点什么？')
-function meet(pet){state.pet=pet;state.origin=pet?'':e.value.trim();state.early=/花|植物|树|种子|春天|花园|garden|flower|plant/i.test(state.origin);state.hello='';go('hello')}
-option('跟它说',()=>{if(!e.value.trim()){e.placeholder='写一句，或者摸摸小猫';e.focus();return}meet(false)})
-hot('摸摸小猫 ♡',()=>meet(true));option('摸摸它',()=>meet(true));option('你要去哪儿？',()=>{e.value='你要去哪儿？';meet(false)});break}
-case 'hello':title('海边小屋',state.pet?'呼噜噜……':state.origin==='你要去哪儿？'?'还没想好呢。':state.early?'我也想去院子里转转。':/雪|冬天|snow|winter/i.test(state.origin)?'我喜欢踩在雪上的声音。':'嗯，我听着呢。',state.pet?'小猫蹭了蹭你的手，叼起门边的小包。':'趁天还亮，我去外面逛逛。回头见！');option('挥挥手','packing');option('换句话说',()=>{state.hello=state.origin;state.origin='';state.pet=false;go('home')});break
-case 'packing':case 'away':title('小猫出门了','门口只剩下一串小脚印。','桌上压着一张纸条。「回来给你讲路上的事！」');option('模拟下次打开',next);option('翻手账',()=>render('book'));break
-case 'seed':title('小猫的口袋　·　风里的花园','你看，我尾巴上粘了什么？','一粒种子！我在篱笆边打了个滚，回来才发现的。');hot('去院子里 ↗',()=>go('garden'));option('种下看看','garden');option('等会儿再看',()=>render('pause'));break
-case 'garden':{
-art.className='plot';let field=el(art,'div','','soil')
-title('风里的花园','风一吹，花就摇起来了。','点一点草地，种几朵花。下次回来看，它们还在。')
-function grow(i){let b=field.children[i];b.textContent=['✿','❀','✽'][i%3];b.className='flower';b.disabled=true}
-for(let i=0;i<24;i++){let b=btn(field,'·',()=>{state.seeds.push(i);grow(i);save()});b.setAttribute('aria-label','种花 '+(i+1));if(state.seeds.includes(i))grow(i)}
-option(state.seen?'回手账':'回小屋',()=>{if(state.seen)return render('book');state.seen=true;go(state.early?'packing':'done')});break}
-case 'resume':title('再次打开　·　没有新礼物','要接着上次吗？',({gift:'雪地还没打开。',why:'上次聊到了雪地里的脚印。',snow:'上次的散步还没结束。重新进入时，脚印会从头开始。',reply:'上次走完了雪地，还没聊聊你注意到了什么。',write:'你写了一半的话还在。',pond:'上次的夜航还没结束。重新进入时会从岸边出发。',after:'上次的夜航已经结束，可以继续写手账。'})[state.page]||'手账里还留着上次的记录。');option('继续上次',start);option('看看手账',()=>render('book'));break
-case 'return':title('再次打开　·　小屋','今天没有新的礼物。',state.after.trim()?'上次回到岸上，你写下了这句话。':'我们去过雪地，也一起走过夜路。要不要换一种方式同行？');if(state.after.trim())el(box,'blockquote',state.after);option('翻开手账',()=>render('book'));if(!state.seen)option('送小猫出门','away');option('换一种回答',archive);break
-case 'gift':title('小猫的礼物　·　雪地里的散步',/雪|冬天|snow|winter/i.test(state.origin)&&!state.early?'你说的冬天，我带回来了一小段。':'我找到一条还没人走过的雪路。','走在我前面吧。回头看看，雪上会多出一串小脚印。');hot('打开雪地 ↗',()=>go('snow'));option('走进雪地','snow');option('为什么是雪地？','why');option('等会儿再看',()=>render('pause'));break
-case 'why':title('小猫　·　来信','雪会留下脚印呀。','走过以后再回头，就能看见我们走过的路，有多少是重叠的。');option('走进雪地','snow');option('返回','gift');break
-case 'reply':title('小屋　·　散步之后','刚才，你留意到了什么？','下一次同行，你想改变什么？');for(let k in paths)option(paths[k][0],()=>{state.draft='';choose(k)});option('自己写一句','write');option('再走一次','snow');option('先到这里',()=>render('pause'));break
-case 'write':{title('手账　·　我的回应','你想把什么留下来？','写一句话，再选一个方向。小猫会按你选的方向调整下一次同行。');let e=input('draft','我注意到……');for(let [i,k] of Object.keys(paths).entries())option(['等一等','各走各的','叫一声'][i],()=>{if(!e.value.trim()){e.focus();return}choose(k)});option('返回','reply');break}
-case 'desk':title('小屋　·　小猫的工作桌','这句话，我记在地图上了。');el(box,'blockquote',state.note);el(box,'p','我去水边试试。下次来，一起走条不一样的路。');option('模拟下次打开',next);option('换个想法',()=>{state.mode='';state.note='';go('reply')});option('先收进手账',()=>render('book'));break
-case 'second':title('再见面　·　与谁同行 · Tandem','还记得上次走过的雪地吗？','你那天说过：');el(box,'blockquote',state.note);el(box,'p','这次我们到水上去。试试看，我还会像上次那样跟着你吗？');hot('打开夜航 ↗',()=>go('pond'));option('进入水面','pond');option('看看上次的回应',()=>render('book'));break
-case 'after':title('小屋　·　回到岸上',({wait:'这次，换我等你了。',call:'我听见你叫我了。',roam:'我们走了两条不同的路。'})[state.event]||'和雪地里有什么不同？','还想再试一次，或把刚才的感受留在手账里？');input('after','可选 · 留下一句话');option('收进手账','done');option('再去水边',()=>{state.event='';go('pond')});break
-case 'pause':title('小屋　·　随时回来','我把东西留在桌上了。','下次回来，可以从刚才的地方继续。');option('接着上次',start);option('翻手账',()=>render('book'));break
-case 'reset':title('手账','开始一段新旅程？','这会清除本次手账和进度。');option('保留记录',()=>render('book'));option('清空并重新开始',()=>{state=fresh();enter()});break
-case 'done':case 'book':art.remove();box.classList.add('book');title('What If　/　手账',state.played?'从雪地到夜航':'一起走过的路')
-if(state.origin.trim())el(box,'blockquote','初次见面 · '+state.origin);if(state.pet)el(box,'p','初次见面，你摸了摸小猫。');if(state.seen)option('看看花园',()=>render('garden'));if(state.first){let a=el(box,'div','','entry');el(a,'strong','雪地里的散步');if(state.note)el(a,'blockquote',state.note);btn(a,'重走雪地 ↗',()=>work(false,true))}
-else el(box,'p','结束第一次散步后，你可以在这里重走那条路。')
-if(state.page==='desk')el(box,'p','留给下一次的问题 · '+p[1]);else if(p){let a=el(box,'div','','entry');el(a,'strong','与谁同行 · Tandem');el(a,'p',p[3]);if(state.after.trim())el(a,'blockquote',state.after);if(state.played)btn(a,'重返夜航 ↗',()=>work(true,true))}
-for(let rec of state.history){let old=el(box,'div','','entry');el(old,'strong','此前的路线 · '+paths[rec.mode][1]);el(old,'blockquote',rec.note);if(rec.after)el(old,'p',rec.after)}
-if(['packing','desk','away'].includes(state.page))option('模拟下次打开',next);else if(state.page!=='done')option('继续旅程',start)
-else {if(!state.seen)option('送小猫出门','away');else option('模拟再次回来',enter);option('试试另一种回答',archive)}
-option('重新开始',()=>render('reset'));break
-default:state=fresh();go('home')
-}}
-enter()
+const $=id=>document.getElementById(id),input=document.querySelector('input'),key='whatif.cabin.2',names={snow:'雪地里的散步',pond:'与谁同行',garden:'风里的花园'}
+let s={log:[],got:[],seeds:[],mode:'wait',color:'#ffda86',weather:'soft'},active='',timer,drag,skip=false
+try{
+const saved=JSON.parse(localStorage.getItem(key)),old=JSON.parse(localStorage.getItem('whatif.room.v1'))
+if(saved)s=saved
+else if(old){s.log=[old.origin,old.note,old.after].filter(Boolean);if(old.first)s.got.push('snow');if(old.played)s.got.push('pond');if(old.seen)s.got.push('garden');s.seeds=old.seeds||[];s.mode=old.mode||'wait';s.pending=({packing:old.early?'garden':'snow',desk:'pond',away:'garden',gift:'snow',snow:'snow',second:'pond',pond:'pond',seed:'garden',garden:'garden'})[old.page]}
+}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function say(t,reply=true){clearTimeout(timer);$('line').textContent=t;$('chat').hidden=false;input.form.hidden=!reply;input.placeholder=active?names[active]+' · 想改点什么？':'今天过得怎么样？'}
+function hide(){clearTimeout(timer);$('chat').hidden=true;input.value=''}
+function home(){hide();active='';$('work').replaceChildren();$('work').hidden=$('back').hidden=$('talk').hidden=true;$('room').hidden=false;$('cat').hidden=!!s.pending;$('gift').hidden=!s.gift;$('next').disabled=!s.pending;save()}
+function arrive(){if(!s.pending)return; s.gift=s.pending;s.pending='';home();say(({snow:'我带回来一条还没人踩过的雪路。',garden:'猜猜我尾巴上粘了什么？一粒种子！',pond:s.got.includes('snow')?'还记得雪地里的脚印吗？这回咱们去水上走走。':'今晚去水边吧。'})[s.gift],false);timer=setTimeout(hide,3200)}
+function depart(k,t){s.pending=k;$('next').disabled=false;save();say(t,false);timer=setTimeout(()=>{home();say('小猫出门了。',false);timer=setTimeout(arrive,3200)},1850)}
+function play(k){if(s.pending)arrive();
+hide();active=k;$('journal').close();$('room').hidden=true;$('back').hidden=$('talk').hidden=$('work').hidden=false
+if(!s.got.includes(k))s.got.push(k)
+if(s.gift===k)s.gift=''
+save();let w=$('work');w.replaceChildren()
+if(k==='garden'){let soil=document.createElement('div');soil.id='soil';w.append(soil)
+for(let i=0;i<24;i++){let b=document.createElement('button');b.textContent='·';b.setAttribute('aria-label','种花 '+(i+1));soil.append(b)
+function bloom(){b.textContent=['✿','❀','✽'][i%3];b.style.setProperty('--petal',s.color);b.disabled=true}
+if(s.seeds.includes(i))bloom();b.onclick=()=>{if(!s.seeds.includes(i))s.seeds.push(i);bloom();save()}}
+}else{let f=document.createElement('iframe');f.title=names[k];f.src=k==='pond'?'experience/tandem-room.html?mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f)}}
+function chat(){if(!$('chat').hidden&&!input.form.hidden){hide();return}
+say(active?({snow:'雪还要再大一点吗？',pond:'要我等你，还是各走各的？',garden:'要不要换个花色？我喜欢粉色。'})[active]:s.gift?'包裹在桌上，拆开看看吧。':s.got.includes('snow')&&!s.got.includes('pond')?'刚才在雪地里，你留意到了什么？':s.log.length?'今天过得怎么样？':'你好呀，我正准备出门呢。');input.focus()}
+function send(t){
+s.log.push((active?names[active]:'小屋')+' · '+t);save()
+let mode=/叫|喊|呼唤|回应/.test(t)?'call':/各走|分开|绕|自己走|自由/.test(t)?'roam':/等|慢|带路/.test(t)?'wait':''
+if(active){
+let msg=''
+if(active==='snow'&&/大|多|密|小|少|停|轻/.test(t)){s.weather=/停/.test(t)?'off':/小|少|轻/.test(t)?'soft':'heavy';msg='看看现在的雪。'}
+if(active==='pond'&&mode){s.mode=mode;msg=({wait:'我到前面等你。',call:'轻点水面叫我吧。',roam:'咱们各走一小段。'})[mode]}
+if(active==='garden'&&/粉|白|黄|紫/.test(t)){s.color=/粉/.test(t)?'#ffacc2':/白/.test(t)?'#fff':/紫/.test(t)?'#d7b6ff':'#ffda86';msg='下一朵也开这个颜色。'}
+if(msg){if(active==='snow'){save();$('work').children[0].contentWindow.postMessage(s.weather,location.origin)}else play(active);say(msg,false);timer=setTimeout(hide,2200)}else say(({snow:'我会下大雪、小雪，也能让雪停下来。',pond:'我会等你、各走各的，也能听你叫我。',garden:'我只找到了粉、白、黄、紫这几种颜色。'})[active])
+return}
+if(s.gift)return say('我记下啦。先拆开桌上的包裹吧。',false)
+if(mode)s.mode=mode
+let k=/花|树|种子|植物|春天|garden|flower/.test(t)?'garden':/雪|冬天|snow/.test(t)?'snow':/夜航|水面|同行/.test(t)||mode&&s.got.includes('snow')?'pond':''
+if(!k)k=['snow','pond','garden'].find(x=>!s.got.includes(x))
+if(!k)return say('今天想在家陪你待一会儿。',false)
+depart(k,/摸摸/.test(t)?'呼噜噜……':'我出去逛逛，回头见！')}
+input.form.onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(t){input.value='';send(t)}}
+$('talk').innerHTML=$('cat').innerHTML
+$('cat').onclick=()=>{if(!skip&&!s.pending)chat();skip=false}
+$('cat').onpointerdown=e=>{skip=false;drag=[e.clientX,e.clientY];$('cat').setPointerCapture(e.pointerId)}
+$('cat').onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>22){drag=null;skip=true;if(!s.pending)send('摸摸小猫')}}
+$('cat').onpointerup=$('cat').onpointercancel=()=>drag=null
+$('talk').onclick=chat;$('gift').onclick=()=>play(s.gift)
+$('back').onclick=()=>{let k=active;home();if(k==='snow'&&!s.gift&&!s.got.includes('pond'))say('刚才在雪地里，你留意到了什么？');else if(k==='pond'&&!s.got.includes('garden')&&!s.gift)depart('garden','我去篱笆那头瞧瞧。')}
+$('book').onclick=()=>{if(!s.pending)hide();let d=$('entries');d.replaceChildren()
+for(let k of s.got){let b=document.createElement('button');b.textContent=names[k];b.onclick=()=>play(k);d.append(b)}
+for(let t of s.log){let p=document.createElement('p');p.textContent=t;d.append(p)}
+if(!d.children.length)d.textContent='第一页还空着。'
+$('journal').showModal()}
+$('close').onclick=()=>$('journal').close()
+$('next').onclick=()=>{$('menu').open=false;arrive()}
+$('reset').onclick=()=>{if(confirm('清空这台设备上的小屋和手账？')){try{localStorage.removeItem(key);localStorage.removeItem('whatif.room.v1')}catch{}location.reload()}}
+$('room').onclick=e=>{if(!e.target.closest('button')&&!s.pending)hide()}
+onkeydown=e=>{if(e.key==='Escape'&&!s.pending)hide()}
+if(s.pending)arrive();else {home();if(!s.log.length&&!s.got.length&&!s.gift)say('你好呀，我正准备出门呢。',false)}
 </script></html>
