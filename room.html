@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What If · 海边小屋</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#423326;background:#e9d4ad;font:16px/1.6 system-ui}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:#fff9e9;border-radius:24px;padding:9px 16px;text-decoration:none}button:hover,a:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid #de623d}
+*{box-sizing:border-box}body{margin:0;color:#423326;background:#e9d4ad;font:16px/1.6 system-ui}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:#fff9e9;border-radius:24px;padding:9px 16px;text-decoration:none}button:hover,a:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid #111}
 main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border:0}main{background:linear-gradient(#f5dfaf 58%,#ad6b40 58%,#75422e)}#room{position:absolute;width:max(100vw,100dvh);height:max(100vw,100dvh);left:50%;top:50%;transform:translate(-50%,-50%)}svg{width:100%;height:100%;display:block}#room button,#talk{position:absolute;padding:0;background:none;border-radius:18%;transition:scale .2s}#room button:hover,#talk:hover{scale:1.045}
 #cat{width:21%;left:39%;top:41%;touch-action:none}#book{width:13%;left:25%;top:60%}#gift{width:12%;left:61%;top:54%;animation:bob 3s ease-in-out infinite}#chat{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);width:min(92%,510px);background:#fff9e9;border-radius:25px;padding:14px 20px;box-shadow:0 10px 40px #4d2b2330}form{display:flex;gap:5px;align-items:center;margin-top:8px}input{min-width:0;flex:1;border:0;background:#eee6d4;border-radius:30px;padding:11px}form button{background:#36584d;color:white}#talk{bottom:4%;right:4%;width:72px}#back,details{position:fixed;top:14px;left:14px}details{left:auto;right:14px;z-index:5;background:#fff9e9;border-radius:20px;padding:6px 14px;font-size:14px}summary{cursor:pointer;list-style:none;text-align:right}details button,details a{display:block}dialog{width:min(90%,460px);border:none;border-radius:20px;padding:26px;color:inherit;background:repeating-linear-gradient(#fff8e5 0 31px,#eadfc6 31px 32px);overflow-wrap:anywhere}dialog::backdrop{background:#2f241a66}dialog button{background:#eadbbd;margin:5px}#close{float:right}#line{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22dvh;overflow:auto}
 #work{background:linear-gradient(#a7cfd6,#ffe7ad 38%,#91ab6e 38%,#527949)}#soil{display:grid;grid-template-columns:repeat(6,1fr);position:absolute;inset:38% 6% 15%}#soil button{background:none;font-size:clamp(25px,6vmin,68px);padding:0;color:#fff1aa;line-height:1}#soil button:disabled{animation:bob 3s infinite;color:var(--petal);text-shadow:0 4px #405634;opacity:1}
@@ -8,24 +8,33 @@ main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidd
 #tokens [hidden]{display:none}#mail{width:12%;left:45%;top:56%;rotate:-8deg;box-shadow:1px 5px 7px #4d2b2344}#journal{width:min(94%,480px);max-height:87dvh;background:#faf3df;padding:24px;box-shadow:inset 9px 0 #46685d,0 15px 60px #21160e50}#journal h2{font:600 23px Georgia,serif;margin:4px 0 22px}#journal #close{margin:0;padding:1px 10px}#entries article{margin:0 0 22px;padding:12px;background:#fffdf4;box-shadow:0 3px 10px #49361714}#entries button{display:block;width:100%;margin:0;padding:0;background:none;text-align:left;border-radius:0}#entries strong{display:block;font-size:18px;margin:12px 0 3px}#entries p{margin:0 0 6px;font-size:15px}#entries details{position:static;background:transparent;border-top:1px solid #dfd5bd;border-radius:0;padding:10px 0 0;color:#76664d}#entries summary{text-align:left}#entries details p{margin-top:10px;font-size:14px}#entries svg{height:auto}#entries small{color:#91643b}#mail svg{background:#fff4d5}#entries summary:after{content:' ＋'}#entries details[open] summary:after{content:' −'}button,summary,#menu a{min-height:46px;min-width:46px;touch-action:manipulation}
 :focus-visible,button:focus-visible{outline:3px solid #102e37;outline-offset:3px;box-shadow:0 0 0 7px #fffbe6}
 #menu{padding:0;max-height:85dvh;overflow:auto;border-radius:23px;box-shadow:0 3px 12px #39271622}#menu summary{display:grid;place-items:center;padding:0 14px;font-size:25px;line-height:1}#menu[open] summary{justify-content:end}#menu button,#menu a{font-size:16px;width:100%;text-align:left}#menu button:disabled{color:#746858}
-#back,#voice,#dismiss{width:48px;height:48px;padding:11px;background:#fff9e9;color:#183e35;box-shadow:0 3px 10px #3c241b20}
-#voice{position:fixed;left:16px;top:14px}#dismiss{float:right;box-shadow:none;font-size:23px;padding:0}
+#back,#dismiss{width:48px;height:48px;padding:11px;background:#fff9e9;color:#183e35;box-shadow:0 3px 10px #3c241b20}
+#dismiss{float:right;box-shadow:none;font-size:23px;padding:0}
 #entries p,#entries details p,#entries small{font-size:16px;line-height:1.7;color:#433d2c}#entries summary{text-align:left;display:flex;align-items:center}#journal #close{font-size:23px}
 #room button{min-width:46px;min-height:46px}#room button svg{height:auto}
-#room button.spot{filter:drop-shadow(0 0 3px #fffbd4) drop-shadow(0 0 10px #ffed9c)}
-#room button.spot:after{content:"";position:absolute;inset:-4px;border:2px dashed #fffbe1;border-radius:25%;box-shadow:0 0 0 1px #68482566}
-#room button.spot .finger{display:block;position:absolute;right:-14px;bottom:-22px;width:46px;transform:rotate(-22deg);animation:tap 1.3s 3;z-index:3}
-@keyframes tap{50%{translate:3px 7px}}
-#guide{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);background:#fff9e9;color:#223f36;border-radius:22px;padding:11px 22px;max-width:86vw;width:max-content;box-shadow:0 4px 18px #59381725;text-align:center;pointer-events:none;line-height:1.55;font-weight:550;font-size:clamp(17px,2vw,21px)}
-#guide:after{content:"";position:absolute;bottom:-8px;left:47%;width:18px;height:18px;background:inherit;rotate:45deg}
-#guide small{display:block;font-size:15px;color:#675039;font-weight:400}
-#room{top:48%}#gift,.tail,.eyes,#soil button:disabled{animation-iteration-count:1}#talk{width:58px;bottom:15px;right:14px}
-@media(max-aspect-ratio:4/5){#guide{top:25%}#room{top:49%}}
-@media(max-height:490px){#guide{top:37%;font-size:16px;padding:6px 14px}#guide small{display:none}#chat{bottom:1%}}
+#guide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html,body{height:100%;background:#e8e8e8}
+main,dialog{filter:grayscale(1)}
+#room{top:48%}#talk{width:58px;bottom:15px;right:14px}
+#gift{animation:none;filter:drop-shadow(0 4px 2px #2223)}
+#gift .lid{transform-origin:10px 46px;transform:rotate(-4deg);animation:peek 2.6s 1}
+#gift:is(:hover,:focus-visible) .lid{transform:rotate(-10deg)}
+#cat .eyes g{transition:transform .35s}
+#room:has(#gift:not([hidden])) #cat .eyes g{transform:translate(5px,3px)}
+#room:has(#mail:not([hidden])) #cat .eyes g{transform:translate(0,4px)}
+@keyframes peek{0%,38%,70%,100%{transform:rotate(-4deg)}55%{transform:rotate(-13deg)}}
+#gift:active,#book:active,#mail:active{scale:.96}
+#gift,.tail,.eyes,#soil button:disabled{animation-iteration-count:1}
+#menu,#back{background:#ffffffeb;box-shadow:0 1px 4px #0001}
+#journal{background:#f8f8f8;box-shadow:inset 6px 0 #252525}
+#entries article{padding:0 0 20px;margin-bottom:24px;background:transparent;box-shadow:none;border-bottom:1px solid #ccc}
+#entries strong{font-size:20px;letter-spacing:.04em}#entries p{font-size:16px;line-height:1.7;color:#333}#entries small{font-size:14px;color:#555}
+#room svg[aria-hidden=true]>path[fill="url(#grain)"]{opacity:.3}
+@media(max-height:490px){#chat{bottom:1%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+#entries article a{display:inline-block;min-height:44px;padding:10px 12px;text-decoration:underline;color:#444;background:none;font-size:14px}#room button:focus-visible{outline-color:black;outline-offset:4px;box-shadow:0 0 0 8px white}</style>
 <main>
-<div id="room"><div id="guide" role="status" hidden style="z-index:2"></div>
+<div id="room"><div id="guide" role="status"></div>
 <svg viewBox="0 0 1000 1000" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80bcca"/><stop offset="1" stop-color="#fff2cf"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e4a95f"/><stop offset="1" stop-color="#995536"/></linearGradient><pattern id="grain" width="430" height="58" patternUnits="userSpaceOnUse"><path d="M0 2H430M22 17Q89 11 240 19M290 39H412" fill="none" stroke="#673c25" stroke-opacity=".23" stroke-width="3"/></pattern></defs>
 <rect width="1000" height="1000" fill="#efd6a5"/><path d="M0 0H1000V580H0Z" fill="url(#grain)" opacity=".3"/>
@@ -42,17 +51,17 @@ main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidd
 </svg>
 <svg style="position:absolute;inset:0;pointer-events:none" viewBox="0 0 1000 1000"><g id="tokens"><g id="pine"><path d="M369 502L385 470L401 502Z" fill="#486448"/><path d="M377 486L385 468L393 486Z" fill="#fff"/></g><g id="moon"><rect x="625" y="466" width="26" height="35" rx="8" fill="#33717a"/><circle cx="638" cy="485" r="8" fill="#ffe095"/><path d="M626 466h24" stroke="#794736" stroke-width="7"/></g><g id="bloom"><path d="M287 520L284 462" stroke="#597643" stroke-width="4"/><text x="266" y="474" font-size="42" fill="#ef906a">✿</text></g></g></svg><button id="cat" aria-label="和小猫说话"><svg viewBox="0 0 200 190">
 <path class="tail" stroke="#302d31" stroke-width="19" fill="none" stroke-linecap="round" d="M137 153Q192 169 181 112"/>
-<ellipse cx="100" cy="130" rx="59" ry="51" fill="#302d31"/><path d="M72 111L100 161L130 111" fill="#fff3d9"/>
-<path fill="#ca482e" d="M47 92L150 93L145 118L60 122L29 143L40 119L22 114Z"/>
+<ellipse cx="100" cy="130" rx="59" ry="51" fill="#222"/><path d="M72 111L100 161L130 111" fill="#fff3d9"/>
+<path fill="#858585" d="M47 92L150 93L145 118L60 122L29 143L40 119L22 114Z"/>
 <path fill="#302d31" d="M37 55L31 7Q31 0 70 31Q98 22 128 30Q170 -4 169 9L163 56C194 139 6 139 37 55"/>
 <path fill="#b77b69" d="M42 23L60 36L44 44M158 23L140 36L156 44"/>
-<g class="eyes" fill="#f5c768"><circle cx="69" cy="71" r="13"/><circle cx="131" cy="71" r="13"/><g fill="#28272b"><ellipse cx="70" cy="71" rx="6" ry="11"/><ellipse cx="132" cy="71" rx="6" ry="11"/></g></g>
+<g class="eyes" fill="#fff"><circle cx="69" cy="71" r="13"/><circle cx="131" cy="71" r="13"/><g fill="#28272b"><ellipse cx="70" cy="71" rx="6" ry="11"/><ellipse cx="132" cy="71" rx="6" ry="11"/></g></g>
 <path d="M95 84Q100 80 105 84L100 89Z" fill="#ffb899"/><path d="M91 92Q97 98 100 89Q104 98 109 92M51 84L12 78M53 91L15 96M149 84L188 78M147 91L185 96" fill="none" stroke="#fff1da" stroke-width="2"/>
 <g fill="#fff1da"><ellipse cx="70" cy="172" rx="20" ry="11"/><ellipse cx="130" cy="172" rx="20" ry="11"/></g></svg></button>
-<button id="book" aria-label="翻手账"><svg viewBox="0 0 140 110"><g transform="rotate(-9 70 55)"><rect x="15" y="14" width="109" height="84" rx="8" fill="#493934"/><rect x="17" y="9" width="104" height="83" rx="6" fill="#fff3cc"/><rect x="12" y="5" width="112" height="80" rx="6" fill="#355c52"/><path stroke="#799383" stroke-width="3" d="M26 6V84"/><text x="74" y="50" text-anchor="middle" fill="#fff1cc" font-size="17">手账</text><path fill="#c64f2d" d="M92 86v19l6 -5 6 5V86Z"/></g></svg></button>
-<button id="mail" hidden aria-label="读小猫寄来的信"><svg viewBox="0 0 120 78"><path d="M0 0L60 48L120 0M0 78L49 39M120 78L71 39" fill="none" stroke="#c29c68" stroke-width="3"/><circle cx="60" cy="46" r="12" fill="#b84430"/></svg></button><button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120"><ellipse cx="57" cy="108" rx="55" ry="9" fill="#45281644"/><rect x="10" y="45" width="100" height="62" rx="6" fill="#edbd75"/><rect x="5" y="30" width="110" height="28" rx="5" fill="#ffe2a4"/><path stroke="#c84b33" stroke-width="13" d="M60 30V108"/><path d="M60 31C9 26 32 -17 60 31C87 -16 107 27 60 31" fill="none" stroke="#c84b33" stroke-width="8"/></svg></button></div>
-<button id="voice" aria-label="听小猫说话"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><div id="work" hidden></div><button id="back" title="回家" hidden aria-label="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="talk" hidden aria-label="和小猫说话"></button>
-<details id="menu"><summary aria-label="更多选项">···</summary><button id="help">再看一次提示</button><a id="series" href="?trip=light">追光记 ↗</a><button id="next">快进到下一件事</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
+<button id="book" aria-label="打开手账，重玩收到的礼物"><svg viewBox="0 0 140 110"><g transform="rotate(-9 70 55)"><rect x="15" y="14" width="109" height="84" rx="8" fill="#493934"/><rect x="17" y="9" width="104" height="83" rx="6" fill="#fff3cc"/><rect x="12" y="5" width="112" height="80" rx="6" fill="#355c52"/><path stroke="#799383" stroke-width="3" d="M26 6V84"/><text x="74" y="50" text-anchor="middle" fill="#fff" font-size="26">✧</text><path fill="#c64f2d" d="M92 86v19l6 -5 6 5V86Z"/></g></svg></button>
+<button id="mail" hidden aria-label="读小猫寄来的信"><svg viewBox="0 0 120 78"><path d="M0 0L60 48L120 0M0 78L49 39M120 78L71 39" fill="none" stroke="#c29c68" stroke-width="3"/><circle cx="60" cy="46" r="12" fill="#b84430"/></svg></button><button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120"><ellipse cx="57" cy="108" rx="55" ry="9" fill="#45281644"/><rect x="10" y="45" width="100" height="62" rx="6" fill="#fafafa" stroke="#272727" stroke-width="2"/><path d="M60 49V108" stroke="#222" stroke-width="13"/><g class="lid"><rect x="5" y="30" width="110" height="28" rx="5" fill="white" stroke="#272727" stroke-width="2"/><path stroke="#222" stroke-width="13" d="M60 30V58"/><path d="M60 31C9 26 32 -17 60 31C87 -16 107 27 60 31" fill="none" stroke="#222" stroke-width="8"/></g></svg></button></div>
+<div id="work" hidden></div><button id="back" title="回家" hidden aria-label="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="talk" hidden aria-label="和小猫说话"></button>
+<details id="menu"><summary aria-label="更多选项">···</summary><a id="series" href="?trip=light">追光记 ↗</a><button id="next">快进到下一件事</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
 <dialog id="journal" aria-label="旅行手账"><button id="close" aria-label="关上手账">×</button><h2>海边小屋 · 旅行手账</h2><div id="entries"></div></dialog>
 <section id="chat" hidden><button id="dismiss" aria-label="结束聊天">×</button><div id="line" aria-live="polite"></div><form><input maxlength="150" aria-label="和小猫说话" autocomplete="off"><button aria-label="发送">↑</button></form></section></main>
 <script src="trip-api.js"></script><script>
@@ -65,25 +74,14 @@ if(saved)s=saved
 else if(old){s.log=[old.origin,old.note,old.after].filter(Boolean);if(old.first)s.got.push('snow');if(old.played)s.got.push('pond');if(old.seen)s.got.push('garden');s.seeds=old.seeds||[];s.mode=old.mode||'wait';s.pending=({packing:old.early?'garden':'snow',desk:'pond',away:'garden',gift:'snow',snow:'snow',second:'pond',pond:'pond',seed:'garden',garden:'garden'})[old.page]}
 }catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
-function say(t,reply=true){$('guide').hidden=true;clearTimeout(timer);$('line').textContent=t;$('chat').hidden=false;input.form.hidden=!reply;input.placeholder=active?names[active]+' · 想改点什么？':'今天过得怎么样？'}
+function say(t,reply=true){clearTimeout(timer);$('line').textContent=t;$('chat').hidden=false;input.form.hidden=!reply;input.placeholder=active?names[active]+' · 想改点什么？':'今天过得怎么样？'}
 function hide(){clearTimeout(timer);$('chat').hidden=true;input.value=''}
-let cue='',target
-function guide(force=false){
-if(typeof window==='undefined')return
-let id=s.gift?'gift':s.sent&&s.pending?'mail':s.pending?'book':s.got.length?'book':'cat'
-let label=id==='gift'?'点开礼物':id==='cat'?'点点小猫':id==='mail'?'拆信吧':s.pending?'翻翻手账':'再玩一次'
-let note=id==='gift'?(s.got.length?'我回来啦！':'给你带了个小玩意儿。'):id==='cat'?'你好呀，我准备出门了。':id==='mail'?'小猫寄信来了。':s.pending?'我出去逛逛，等我回来。':'礼物都在手账里。'
-cue=note+label+'。'
+let target
+function guide(){
+const id=s.gift?'gift':s.sent&&s.pending?'mail':s.pending||s.got.length?'book':'cat'
 target=$(id)
-for(let e of document.querySelectorAll('.spot')){e.classList.remove('spot');e.querySelector('.finger')?.remove()}
-let box=$('guide');box.hidden=!force&&!!s.guided?.[id]
-if(!box.hidden){box.textContent=label;let line=elHint(note);box.prepend(line);target.classList.add('spot');let finger=document.createElement('span');finger.className='finger';finger.innerHTML='<svg aria-hidden="true" viewBox="0 0 48 48" fill="#fff8de" stroke="#293d39" stroke-width="2.5" stroke-linejoin="round"><path d="M17 29V9a3.5 3.5 0 0 1 7 0v12q3-6 7-1 4-4 7 2 6-1 5 7l-4 14H20L7 28q0-7 6-3Z"/><path d="M9 9H3m10-5L9 1m19 8h6"/></svg>';target.append(finger)}
-$('voice').hidden=!window.speechSynthesis
+$('guide').textContent=s.gift?'桌上有一份礼物。':id==='mail'?'小猫来信了。':s.pending?'小猫出门了。':s.got.length?'作品已收入手账。':'小猫在窗边。'
 }
-function elHint(text){let e=document.createElement('small');e.textContent=text;return e}
-function learned(id){if(typeof window==='undefined')return;s.guided??={};s.guided[id]=true;save();$('guide').hidden=true;let e=$(id);e.classList.remove('spot');e.querySelector('.finger')?.remove()}
-$('voice').onclick=()=>{let u=new SpeechSynthesisUtterance(cue);u.lang='zh-CN';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}
-$('help').onclick=()=>{$('menu').open=false;if(active){$('work').querySelector('iframe')?.contentWindow.postMessage('guide',location.origin);return}hide();guide(true);target?.focus?.()}
 $('dismiss').onclick=()=>{hide();$(active?'talk':'cat').focus()}
 function home(){hide();for(let [id,k] of [['pine','snow'],['moon','pond'],['bloom','garden']])$(id).style.display=s.got.includes(k)?'':'none';active='';$('work').replaceChildren();$('work').hidden=$('back').hidden=$('talk').hidden=true;$('room').hidden=false;$('cat').hidden=!!s.pending;$('gift').hidden=!s.gift;$('mail').hidden=!s.sent||!s.pending;$('next').disabled=!!s.gift||(!s.pending&&s.got.length===3);guide();save()}
 const trips=light?{
@@ -101,7 +99,7 @@ if(s.gift||(!s.pending&&s.got.length===3))return
 if(!s.due)s.due=Date.now()+(light?5000:16000)
 save();clock=setTimeout(advance,Math.max(0,s.due-Date.now()))}
 async function advance(){if(busy)return
-if(active||$('journal').open||(!input.form.hidden&&!$('chat').hidden)){clock=setTimeout(advance,1500);return}
+if(active||$('menu').open||$('journal').open||(!input.form.hidden&&!$('chat').hidden)){clock=setTimeout(advance,1500);return}
 if(s.gift)return
 if(!s.pending){
 let choices=Object.keys(trips).filter(k=>!s.got.includes(k))
@@ -113,14 +111,14 @@ save()
 const remote=['localhost','127.0.0.1'].includes(location.hostname)&&location.search==='?api=local'
 const plan=light?{gift:choices[0],letter:trips[choices[0]][1],source:'authored'}:await TripAPI.plan(q,remote?TripAPI.http:TripAPI.mock)
 busy=false
-if(active||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor){s.requestId=null;schedule();return}
+if(active||$('menu').open||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor){s.requestId=null;schedule();return}
 s.cursor=cursor;s.requestId=null;s.plans??={};s.plans[plan.gift]=plan
 if(plan.mode)s.mode=plan.mode
 s.wish='';s.pending=plan.gift;s.due+=light?3500:11000;home()
 }else if(!s.sent){s.sent=true;s.due+=light?4200:13000;home()}
 else{s.gift=s.pending;s.pending='';s.sent=false;s.due=0;home()}
 schedule()}
-function play(k){if(s.gift===k)learned('gift');$('voice').hidden=true;clearTimeout(clock);$('next').disabled=true;
+function play(k){clearTimeout(clock);$('next').disabled=true;
 hide();active=k;$('journal').close();$('room').hidden=true;$('back').hidden=$('talk').hidden=$('work').hidden=false
 if(!s.got.includes(k))s.got.push(k)
 if(s.gift===k)s.gift=''
@@ -129,8 +127,8 @@ if(k==='garden'){let soil=document.createElement('div');soil.id='soil';w.append(
 for(let i=0;i<24;i++){let b=document.createElement('button');b.textContent='·';b.setAttribute('aria-label','种花 '+(i+1));soil.append(b)
 function bloom(){b.textContent=['✿','❀','✽'][i%3];b.style.setProperty('--petal',s.color);b.disabled=true}
 if(s.seeds.includes(i))bloom();b.onclick=()=>{if(!s.seeds.includes(i))s.seeds.push(i);bloom();save()}}
-}else{let f=document.createElement('iframe');f.title=names[k];f.src=light?'experience/light.html?v=2#'+k:k==='pond'?'experience/tandem-room.html?mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f);f.focus?.()}}
-function chat(){if(!active)learned('cat');if(!$('chat').hidden&&!input.form.hidden){hide();return}
+}else{let f=document.createElement('iframe');f.title=names[k];f.src=light?'experience/light.html?v=3#'+k:k==='pond'?'experience/tandem-room.html?mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f);f.focus?.()}}
+function chat(){if(!$('chat').hidden&&!input.form.hidden){hide();return}
 if(light){say(active?'玩的时候，你发现了什么？':'我在收集光。你今天见过什么样的光？');input.focus();return}
 say(active?({snow:'雪还要再大一点吗？',pond:'要我等你，还是各走各的？',garden:'要不要换个花色？我喜欢粉色。'})[active]:s.gift?'包裹在桌上，拆开看看吧。':s.got.includes('snow')&&!s.got.includes('pond')?'刚才在雪地里，你留意到了什么？':s.log.length?'今天过得怎么样？':'你好呀，我正准备出门呢。');input.focus()}
 function send(t){
@@ -163,16 +161,17 @@ let [place,note,sky,ground,art]=trips[k],a=add(d,'article',''),pic=add(a,s.got.i
 pic.innerHTML='<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="'+sky+'"/><rect y="80" width="360" height="70" fill="'+ground+'"/>'+art+'<g fill="#312d31"><ellipse cx="270" cy="95" rx="16" ry="17"/><path d="M253 81V60L264 68H276L287 60V81Q270 98 253 81Z"/><path d="M282 102Q304 108 300 89" stroke="#312d31" stroke-width="7" fill="none"/><path d="M256 86h28" stroke="#cd4d2d" stroke-width="5"/></g></svg>'
 add(pic,'strong',place+(s.got.includes(k)?'　↗':s.gift===k?'　·　已到家':'　·　途中来信'))
 if(s.got.includes(k))pic.onclick=()=>play(k)
-add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k))add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''))
+add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k)){add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''));if(light){let link=add(a,'a','出处 ↗');link.href=({veil:'https://annex.exploratorium.edu/xref/exhibits/moire_patterns_table.html',shade:'https://www.exploratorium.edu/snacks/colored-shadows',leaf:'https://science.nasa.gov/image-article/apod-2023-october-15-an-eclipse-tree/'})[k];link.target='_blank';link.rel='noreferrer'}}
 }
 if(!cards.length)add(d,'p',s.pending?'小猫出门了，第一封信还在路上。':'小猫还在家。')
 if(s.log.length){let l=add(d,'details','');add(l,'summary','我留下的话 · '+s.log.length);for(let t of s.log.slice().reverse())add(l,'p',t)}
 $('journal').showModal();$('journal').scrollTop=0}
-$('mail').onclick=()=>{learned('mail');journal()};$('book').onclick=()=>{learned('book');journal()}
+$('mail').onclick=$('book').onclick=journal
 $('close').onclick=()=>$('journal').close()
 $('next').onclick=()=>{$('menu').open=false;if(active||s.gift)return;hide();clearTimeout(clock);s.due=Date.now();advance()}
 $('reset').onclick=()=>{if(confirm('清空这台设备上的小屋和手账？')){try{localStorage.removeItem(key);if(!light)localStorage.removeItem('whatif.room.v1')}catch{}location.reload()}}
 $('room').onclick=e=>{if(!e.target.closest('button')&&!s.pending)hide()}
-onkeydown=e=>{if(e.key==='Escape'&&!s.pending)hide()}
+onkeydown=e=>{if(e.key==='Escape'&&!$('chat').hidden)$('dismiss').onclick()}
+if(typeof window!=='undefined')window.addEventListener('message',e=>{if(active&&e.source===$('work').querySelector('iframe')?.contentWindow&&e.origin===location.origin&&e.data==='return-home')$('back').click()})
 s.cursor??=s.log.length;home();schedule()
 </script></html>
