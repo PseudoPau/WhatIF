@@ -55,6 +55,38 @@ main:has(#work:not([hidden])) .brand{display:none}
 #entries article svg{filter:saturate(.55);border-radius:8px}
 @media(max-aspect-ratio:4/5){#room{width:116vw;top:48%}#cat{width:34%;left:31%;top:37%}#book{left:13%;width:20%}#gift{width:18%;left:67%}}
 @media(max-height:480px){.brand{top:14px;font-size:22px}#menu{top:5px}#room{top:53%}}
+:root{--paper:#faf9f5;--ink:#333530;--muted:#64655e;--rule:#deddd5;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif}
+body,button,input{color:var(--ink)}
+#room{width:min(94vw,940px,117dvh);top:49%}
+#room>svg:first-of-type{opacity:.94}
+#chat{width:min(92%,480px);padding:16px 20px;border:1px solid var(--rule);border-radius:16px;box-shadow:0 6px 24px #4737260c;background:#fffefa}
+#chat:has(form[hidden]){width:max-content;max-width:88%;background:none;box-shadow:none;padding:0;border:0;bottom:7%;font:18px/1.7 var(--serif);text-align:center}
+#chat:has(form[hidden]) #dismiss{display:none}
+#chat:has(form[hidden]) #line{max-width:32em;padding:8px 14px;border-radius:10px;background:var(--paper)}
+#chat[data-answer=yes] #line{cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#c9ada0}
+#dismiss,#back,#menu,#menu a,#menu button,#journal #close{background:var(--paper);color:var(--ink)}
+#dismiss{min-height:32px;width:32px;height:32px;min-width:32px}
+#chat input{background:#f4f3ee;border-radius:10px}
+#journal{padding:0 clamp(20px,4vw,44px) 26px;width:min(92vw,730px);background:var(--paper);box-shadow:0 16px 80px #18181020;border-radius:14px;max-height:85dvh;scrollbar-width:thin}
+#journal::backdrop{background:#34352f55;backdrop-filter:blur(4px)}
+#journal header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:14px 0;background:var(--paper);z-index:1;border-bottom:1px solid var(--rule)}
+#journal h2{font:600 21px/1.4 var(--serif);margin:0;letter-spacing:.05em}
+#journal #close{margin-right:-10px;font:24px system-ui}
+#entries article{margin:0;padding:26px 0;display:grid;grid-template-columns:42% 1fr;gap:0 26px;border-bottom:1px solid var(--rule)}
+#entries article:last-child{border:0}
+#entries article>button,#entries article>.post{grid-row:span 6;align-self:start;display:block;margin:0;border-radius:6px;background:#eeede5}
+#entries article svg{border-radius:6px;filter:none}
+#entries article>button:hover{box-shadow:0 0 0 2px #98988b}
+#entries strong{margin:5px 0 8px;font:600 22px/1.45 var(--serif)}
+#entries p{font:16px/1.8 var(--serif);margin:0 0 8px}
+#entries small,#entries article a,#entries summary{font:14px/1.6 system-ui;color:var(--muted)}
+#entries article a{padding:9px 0;justify-self:start}
+#entries details{border:0;padding:0}#entries summary{min-height:44px;justify-content:space-between}
+#entries article>:not(.post):not(button){grid-column:2}
+#entries article .post{grid-column:1}
+#entries article .mark{font:14px/1.7 system-ui;letter-spacing:.06em;color:#82513e}
+@media(max-width:620px){#entries article{display:block;padding:20px 0}#entries article .post{margin-bottom:16px}#entries article svg{max-height:154px}#entries strong{font-size:20px}#journal header{padding:5px 0}#room{width:116vw;top:46%}#chat:has(form[hidden]){bottom:14%;font-size:17px}}
+@media(max-height:530px){#chat:has(form[hidden]){bottom:1%;font-size:15px}#room{top:45%}}
 </style>
 <main><div class="brand">What If<span>.</span></div>
 <div id="room"><div id="guide" role="status"></div>
@@ -86,7 +118,7 @@ main:has(#work:not([hidden])) .brand{display:none}
 <button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120" fill="#fffefa" stroke="#323431" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 46L16 105L103 106L105 46Z"/><path d="M53 54L54 105H67V54" fill="#bc604c"/><g class="lid"><path d="M10 37L110 38L111 58L9 57Z"/><path d="M54 37L53 57H67L68 38Z" fill="#bc604c"/><path d="M60 37C7 37 31-13 60 37C87-11 112 35 60 37" fill="#bc604c"/></g></svg></button></div>
 <div id="work" hidden></div><button id="back" title="回家" hidden aria-label="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="talk" hidden aria-label="和小猫说话"></button>
 <details id="menu"><summary aria-label="更多选项">···</summary><button id="next">快进到下一件事</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
-<dialog id="journal" aria-label="旅行手账"><button id="close" aria-label="关上手账">×</button><h2>海边小屋 · 旅行手账</h2><div id="entries"></div></dialog>
+<dialog id="journal" aria-label="旅行手账"><header><h2>旅行手账</h2><button id="close" aria-label="关上手账">×</button></header><div id="entries"></div></dialog>
 <section id="chat" hidden><button id="dismiss" aria-label="结束聊天">×</button><div id="line" aria-live="polite"></div><form><input maxlength="150" aria-label="和小猫说话" autocomplete="off"><button aria-label="发送">↑</button></form></section></main>
 <script src="trip-api.js?v=6"></script><script>
 const $=id=>document.getElementById(id),input=document.querySelector('input'),startLight=location.search==='?trip=light',key='whatif.home.3',names={veil:'纱窗里的海',shade:'一只猫，三条尾巴',leaf:'一地小月牙',snow:'雪地里的散步',pond:'与谁同行',garden:'风里的花园'}
@@ -107,12 +139,12 @@ s.got=[...new Set([...s.got,...b.got])];s.log.push(...b.log);s.plans={...s.plans
 if(b.gift||b.pending){if(s.pending||s.gift)s.queue.push(b.gift||b.pending);else Object.assign(s,{pending:b.pending,sent:b.sent,due:b.due,gift:b.gift})}
 }
 s.cursor=s.log.length
-if(!s.gift&&!s.pending&&!s.got.length&&startLight)s.gift='veil'
+if(!s.gift&&!s.pending&&!s.got.length)s.gift=startLight?'veil':'snow'
 }
 restore()
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
-function say(t,reply=true){clearTimeout(timer);$('line').textContent=t;$('chat').hidden=false;input.form.hidden=!reply;input.placeholder=active?names[active]+' · 想改点什么？':'今天过得怎么样？'}
-function hide(){clearTimeout(timer);$('chat').hidden=true;input.value=''}
+function say(t,reply=true){$('line').removeAttribute?.('role');$('line').removeAttribute?.('tabindex');$('chat').setAttribute('data-answer','no');clearTimeout(timer);$('line').textContent=t;$('chat').hidden=false;input.form.hidden=!reply;input.placeholder=active?names[active]+' · 想改点什么？':'今天过得怎么样？'}
+function hide(){clearTimeout(timer);$('chat').setAttribute('data-answer','no');$('chat').hidden=true;input.value=''}
 let target
 function guide(){
 const id=s.gift?'gift':s.sent&&s.pending?'mail':s.pending||s.got.length?'book':'cat'
@@ -154,7 +186,7 @@ s.from=null;s.responses=[];s.cursor=cursor;s.requestId=null;s.plans??={};s.plans
 if(plan.mode)s.mode=plan.mode
 s.pending=plan.gift;s.due+=4500;home();if(s.due>Date.now()){say('我出门啦。',false);timer=setTimeout(hide,1800)}
 }else if(!s.sent){s.sent=true;s.due+=6000;home()}
-else{s.gift=s.pending;s.pending='';s.sent=false;s.due=0;home();if(s.last){say('我回来啦。',false);timer=setTimeout(hide,1800)}}
+else{s.gift=s.pending;s.pending='';s.sent=false;s.due=0;home();say(s.plans?.[s.gift]?.letter||trips[s.gift][1],false)}
 schedule()}
 function play(k){clearTimeout(clock);$('next').disabled=true;
 hide();active=k;$('journal').close();$('room').hidden=true;$('back').hidden=$('talk').hidden=$('work').hidden=false
@@ -168,7 +200,7 @@ for(let i=0;i<24;i++){let b=document.createElement('button');b.textContent='·';
 function bloom(){b.textContent=['✿','❀','✽'][i%3];b.style.setProperty('--petal',s.petals[i]||s.color);b.disabled=true}
 if(s.seeds.includes(i))bloom();b.onclick=()=>{if(!s.seeds.includes(i))s.seeds.push(i);s.petals[i]=s.color;bloom();save()}}
 }else{let f=document.createElement('iframe');f.title=names[k];if(optical(k))f.onload=()=>{if(s.points?.[k])f.contentWindow.postMessage({point:s.points[k]},location.origin);else if(s.settings?.[k]!=null)f.contentWindow.postMessage({setting:s.settings[k]},location.origin)};f.src=optical(k)?'experience/light.html?v=5#'+k:k==='pond'?'experience/tandem-room.html?v=2&mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f);f.focus?.()}}
-function chat(){if(!$('chat').hidden&&!input.form.hidden){hide();return}
+function chat(){if($('chat').getAttribute?.('data-answer')==='yes'){say($('line').textContent);input.placeholder='我想说……';input.focus();return}if(!$('chat').hidden&&!input.form.hidden){hide();return}
 say(active?({veil:'波浪要宽一点，还是密一点？',shade:'影子要分开，还是靠近？',leaf:'想看月牙，还是圆太阳？',snow:'雪还要再大一点吗？',pond:'要我等你，还是各走各的？',garden:'要不要换个花色？我喜欢粉色。'})[active]:s.gift?'包裹在桌上，拆开看看吧。':s.last==='snow'&&!s.got.includes('pond')?'刚才在雪地里，你留意到了什么？':s.log.length?'今天过得怎么样？':'你好呀，我正准备出门呢。');input.focus()}
 function send(t){
 const owner=active||s.last
@@ -191,6 +223,8 @@ respond(t)}
 function respond(t){
 s.responses??=[];s.responses.push(t);s.from=active||s.last||null
 save();say(/雪|冬天/.test(t)?'我想起了松林那边的雪。':/各走|跑远|分开|别等|不用等/.test(t)?'好呀，我们可以分头走走。':/叫|呼唤/.test(t)?'隔得远了，试着叫我一声。':'这句话我留在手账里了。',false);timer=setTimeout(hide,2700)}
+$('line').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('line').click()}}
+$('line').onclick=()=>{if($('chat').getAttribute?.('data-answer')==='yes')chat()}
 input.form.onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(t){input.value='';send(t)}}
 $('talk').innerHTML=$('cat').innerHTML
 $('cat').onclick=()=>{if(!skip&&!s.pending)chat();skip=false}
@@ -200,18 +234,32 @@ $('cat').onpointerup=$('cat').onpointercancel=()=>drag=null
 $('talk').onclick=chat;$('gift').onclick=()=>play(s.gift)
 $('back').onclick=()=>{let k=active;s.opened=null;home();schedule();target?.focus?.()
 if(!replay&&!s.pending&&!s.gift&&!s.responses?.length&&s.got.length<6&&!s.asked?.[k]){
-s.asked??={};s.asked[k]=true;save();say(({snow:'刚才在雪里，你有没有回头看我？',veil:'你也看见窗上的浪了吗？',shade:'你数到了几条尾巴？',leaf:'你想把哪一枚月牙带回家？',garden:'下次想去哪儿找种子？',pond:'刚才在水上，你更喜欢怎么走？'})[k],false);timer=setTimeout(hide,4400)}}
+s.asked??={};s.asked[k]=true;save();say(({snow:'刚才在雪里，你有没有回头看我？',veil:'你也看见窗上的浪了吗？',shade:'你数到了几条尾巴？',leaf:'你想把哪一枚月牙带回家？',garden:'下次想去哪儿找种子？',pond:'刚才在水上，你更喜欢怎么走？'})[k],false);$('chat').setAttribute('data-answer','yes');$('line').setAttribute('tabindex','0');$('line').setAttribute('role','button')}}
+function postcard(k){
+const cat=$('cat').innerHTML||''
+const lines={
+snow:'<path d="M0 126Q87 89 168 123T360 110V200H0" fill="#fffefa"/><path d="M29 120l27-66 28 61M72 113l25-39 18 38" fill="#d4dbd2"/><path d="M17 171Q91 127 169 155" stroke-dasharray="2 12" stroke-width="5"/>',
+pond:'<path d="M0 106Q85 96 178 106T360 106V200H0" fill="#c8d5d2"/><path d="M64 120h63m-50 13h36m-31 14h25M172 151h152l-23 19H204Z" fill="#f8f6eb"/>',
+garden:'<path d="M0 136Q110 82 360 141V200H0" fill="#d9dfd1"/>'+[40,76,116,310].map((x,i)=>'<g transform="translate('+x+' '+(84+i%2*32)+')"><path d="M0 0v51l-17-20"/><circle r="12" fill="#fbf7ec"/><circle r="4" fill="#bc604c"/></g>').join(''),
+veil:'<path d="M32 152V35H324V152H32M176 34v119M32 88h292"/>'+Array.from({length:8},(_,i)=>'<path transform="translate(0 '+i*5+')" d="M34 90Q89 62 166 96T324 90" stroke="#939c97"/>').join(''),
+shade:'<path d="M47 0L8 161H159L65 0M124 0L49 161H230L141 0" stroke="none" fill="#d9d5c6" opacity=".7"/><path d="M0 161H360M20 172h302"/>',
+leaf:'<path d="M10 0Q38 96 200 34M62 44Q121 81 95 126"/>'+Array.from({length:13},(_,i)=>'<path transform="translate('+((i*47)%275+16)+' '+(i*29%82+77)+')" d="M0 0a11 11 0 1 0 9 17Q-2 14 0 0" fill="#fffefa" stroke="none"/>').join('')}
+return '<svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="'+(k==='leaf'?'#cbd3c5':'#eeede5')+'"/><circle cx="101" cy="61" r="26" fill="#e6d7b7"/><g stroke="#767870" fill="none" stroke-width="2" stroke-linecap="round">'+lines[k]+'</g>'+cat.replace('<svg ','<svg x="178" y="48" width="134" height="116" ')+'</svg>'}
 function journal(){
 hide();let d=$('entries');d.replaceChildren()
 function add(parent,tag,t){let x=document.createElement(tag);x.textContent=t;parent.append(x);return x}
 let cards=s.got.slice().reverse();if(s.gift&&!cards.includes(s.gift))cards.unshift(s.gift);if(s.sent&&s.pending)cards.unshift(s.pending)
 for(let k of cards){
 let [place,note,sky,ground,art]=trips[k],a=add(d,'article',''),pic=add(a,s.got.includes(k)||s.gift===k?'button':'div','')
-pic.innerHTML='<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="'+sky+'"/><rect y="80" width="360" height="70" fill="'+ground+'"/>'+art+'<g fill="#312d31"><ellipse cx="270" cy="95" rx="16" ry="17"/><path d="M253 81V60L264 68H276L287 60V81Q270 98 253 81Z"/><path d="M282 102Q304 108 300 89" stroke="#312d31" stroke-width="7" fill="none"/><path d="M256 86h28" stroke="#cd4d2d" stroke-width="5"/></g></svg>'
-add(pic,'strong',place+(s.got.includes(k)?'　↗':s.gift===k?'　·　已到家':'　·　途中来信'))
+pic.className='post';pic.innerHTML=postcard(k)
+let label=s.got.includes(k)?'重玩':s.gift===k?'拆开':'途中来信'
+pic.setAttribute('aria-label',label+names[k])
+add(a,'small',place+'  /  '+label).className='mark'
+let heading=add(a,'strong',names[k])
+if(s.got.includes(k)||s.gift===k){heading.style.cursor='pointer';heading.onclick=()=>play(k)}
 if(s.got.includes(k)||s.gift===k)pic.onclick=()=>play(k)
-if(s.links?.[k])add(a,'small',names[s.links[k].from]+'之后，你写下「'+s.links[k].text+'」')
-add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k)){add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''));if(optical(k)){let link=add(a,'a','出处 ↗');link.href=({veil:'https://annex.exploratorium.edu/xref/exhibits/moire_patterns_table.html',shade:'https://www.exploratorium.edu/snacks/colored-shadows',leaf:'https://science.nasa.gov/image-article/apod-2023-october-15-an-eclipse-tree/'})[k];link.target='_blank';link.rel='noreferrer'}}
+if(s.links?.[k])add(a,'small','「'+s.links[k].text+'」')
+add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k)){if(k==='garden')add(a,'small','开了 '+s.seeds.length+' 朵花');if(optical(k)){let link=add(a,'a','出处 ↗');link.href=({veil:'https://annex.exploratorium.edu/xref/exhibits/moire_patterns_table.html',shade:'https://www.exploratorium.edu/snacks/colored-shadows',leaf:'https://science.nasa.gov/image-article/apod-2023-october-15-an-eclipse-tree/'})[k];link.target='_blank';link.rel='noreferrer'}}
 const lines=s.log.filter(t=>t.startsWith(names[k]+' · ')).map(t=>t.slice(names[k].length+3))
 if(lines.length){let l=add(a,'details','');add(l,'summary','我留下的话 · '+lines.length);for(let t of lines)add(l,'p',t)}
 }
@@ -229,5 +277,5 @@ if(typeof window!=='undefined')window.addEventListener('message',e=>{if(!active|
 if(e.data==='return-home')$('back').click()
 else if(optical(active)&&Array.isArray(e.data?.point)&&e.data.point.length===2&&e.data.point.every(n=>Number.isFinite(n)&&n>=0&&n<=1)){s.points??={};s.points[active]=e.data.point;save()}})
 s.cursor??=s.log.length;home();if(s.opened&&s.got.includes(s.opened)){play(s.opened);replay=s.opened!==s.last}else schedule()
-if(!s.met){s.met=true;save();say(s.gift?'我带了件东西回来，放桌上啦。':'你好呀。我正要出门，回来再见。',false);timer=setTimeout(hide,3400)}
+if(!s.met){s.met=true;save()}if(!active&&s.gift)say(s.plans?.[s.gift]?.letter||trips[s.gift][1],false)
 </script></html>
