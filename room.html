@@ -87,6 +87,12 @@ body,button,input{color:var(--ink)}
 #entries article .mark{font:14px/1.7 system-ui;letter-spacing:.06em;color:#82513e}
 @media(max-width:620px){#entries article{display:block;padding:20px 0}#entries article .post{margin-bottom:16px}#entries article svg{max-height:154px}#entries strong{font-size:20px}#journal header{padding:5px 0}#room{width:116vw;top:46%}#chat:has(form[hidden]){bottom:14%;font-size:17px}}
 @media(max-height:530px){#chat:has(form[hidden]){bottom:1%;font-size:15px}#room{top:45%}}
+#entries .places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;padding:20px 0}
+#entries .places button{font:16px/1.5 var(--serif);color:var(--ink);border-radius:6px}
+#entries .places svg{display:block;width:100%;border-radius:6px;margin-bottom:6px}
+#entries .places button:hover svg,#entries .places button:focus-visible svg{outline:2px solid #82513e}
+#entries .places h3{grid-column:1/-1;font:600 18px/1.4 var(--serif);margin:0}
+@media(max-width:620px){#entries .places{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#entries .places button{font-size:15px}}
 </style>
 <main><div class="brand">What If<span>.</span></div>
 <div id="room"><div id="guide" role="status"></div>
@@ -113,7 +119,7 @@ body,button,input{color:var(--ink)}
 <path d="M112 52L116 36L128 48M191 50L204 38L204 57" fill="#e6c4b6" stroke="none"/>
 <path d="M126 98Q133 106 140 98M177 98Q185 105 192 97" fill="none"/>
 <path d="M155 107h7l-3 3Z" fill="#363736" stroke-width="2"/><path d="M151 114q5 5 8-2 3 6 8 1M112 108l-23-4m23 12-21 3m111-12 25-6m-25 13 23 3" fill="none" stroke-width="2.8"/></g></svg></button>
-<button id="book" aria-label="打开手账，重玩收到的礼物"><svg viewBox="0 0 160 120" fill="#fffefa" stroke="#3c3c38" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-10 80 60)"><path d="M14 83L39 20H145L130 99H17Z" fill="#535955"/><path d="M15 86L35 25H144L130 95H19Q15 95 15 86Z"/><path d="M15 87L32 15H146L129 87Z" fill="#dcdfd5"/><path d="M44 16L28 86M100 92L94 111L104 107L111 112L116 92" fill="#bc604c"/><path d="M74 34H118L113 56H69Z" stroke-width="2"/><path d="M80 45h24" stroke-width="2"/></g></svg></button>
+<button id="book" aria-label="打开旅行手账，选择场景"><svg viewBox="0 0 160 120" fill="#fffefa" stroke="#3c3c38" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-10 80 60)"><path d="M14 83L39 20H145L130 99H17Z" fill="#535955"/><path d="M15 86L35 25H144L130 95H19Q15 95 15 86Z"/><path d="M15 87L32 15H146L129 87Z" fill="#dcdfd5"/><path d="M44 16L28 86M100 92L94 111L104 107L111 112L116 92" fill="#bc604c"/><path d="M74 34H118L113 56H69Z" stroke-width="2"/><path d="M80 45h24" stroke-width="2"/></g></svg></button>
 <button id="mail" hidden aria-label="读小猫寄来的信"><svg viewBox="0 0 120 84" stroke="#383936" stroke-width="3" fill="#fffefa" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="5"/><path d="M4 4L60 49L116 4M4 80L48 40M116 80L72 40" fill="none"/><circle cx="60" cy="46" r="10" fill="#bc604c"/></svg></button>
 <button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120" fill="#fffefa" stroke="#323431" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 46L16 105L103 106L105 46Z"/><path d="M53 54L54 105H67V54" fill="#bc604c"/><g class="lid"><path d="M10 37L110 38L111 58L9 57Z"/><path d="M54 37L53 57H67L68 38Z" fill="#bc604c"/><path d="M60 37C7 37 31-13 60 37C87-11 112 35 60 37" fill="#bc604c"/></g></svg></button></div>
 <div id="work" hidden></div><button id="back" title="回家" hidden aria-label="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="talk" hidden aria-label="和小猫说话"></button>
@@ -174,13 +180,13 @@ if(!s.pending){
 let choices=['snow','pond','garden','veil','shade','leaf'].filter(k=>!s.got.includes(k))
 if(!choices.length)return
 busy=true;$('next').disabled=true
-const cursor=s.log.length
+const cursor=s.log.length,lastBeforePlan=s.last
 const q={id:s.requestId||(s.requestId=crypto.randomUUID()),previous:s.from||s.last||s.got.at(-1)||null,available:choices,notes:(s.responses||[]).slice(-4)}
 save()
 const remote=['localhost','127.0.0.1'].includes(location.hostname)&&location.search==='?api=local'
 const plan=await TripAPI.plan(q,remote?TripAPI.http:TripAPI.mock)
 busy=false
-if(active||$('menu').open||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor){s.requestId=null;schedule();return}
+if(active||$('menu').open||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor||s.got.includes(plan.gift)||s.last!==lastBeforePlan){s.requestId=null;schedule();return}
 if(q.previous&&q.notes.length){s.links??={};s.links[plan.gift]={from:q.previous,text:q.notes.at(-1)}}
 s.from=null;s.responses=[];s.cursor=cursor;s.requestId=null;s.plans??={};s.plans[plan.gift]=plan
 if(plan.mode)s.mode=plan.mode
@@ -193,6 +199,8 @@ hide();active=k;$('journal').close();$('room').hidden=true;$('back').hidden=$('t
 replay=s.got.includes(k)
 if(!replay){s.got.push(k);s.last=k}
 s.opened=k
+if(s.pending===k){s.pending='';s.sent=false;s.due=0}
+if(s.queue)s.queue=s.queue.filter(id=>id!==k)
 if(s.gift===k)s.gift=s.queue?.shift()||''
 save();let w=$('work');w.replaceChildren()
 if(k==='garden'){s.petals??=Object.fromEntries(s.seeds.map(i=>[i,s.color]));let soil=document.createElement('div');soil.id='soil';w.append(soil)
@@ -248,22 +256,29 @@ return '<svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="
 function journal(){
 hide();let d=$('entries');d.replaceChildren()
 function add(parent,tag,t){let x=document.createElement(tag);x.textContent=t;parent.append(x);return x}
-let cards=s.got.slice().reverse();if(s.gift&&!cards.includes(s.gift))cards.unshift(s.gift);if(s.sent&&s.pending)cards.unshift(s.pending)
+let cards=s.got.slice().reverse();if(s.gift&&!cards.includes(s.gift))cards.unshift(s.gift);if(s.sent&&s.pending)cards.unshift(s.pending);
 for(let k of cards){
-let [place,note,sky,ground,art]=trips[k],a=add(d,'article',''),pic=add(a,s.got.includes(k)||s.gift===k?'button':'div','')
+let [place,note,sky,ground,art]=trips[k],a=add(d,'article',''),pic=add(a,'button','')
 pic.className='post';pic.innerHTML=postcard(k)
 let label=s.got.includes(k)?'重玩':s.gift===k?'拆开':'途中来信'
 pic.setAttribute('aria-label',label+names[k])
 add(a,'small',place+'  /  '+label).className='mark'
 let heading=add(a,'strong',names[k])
-if(s.got.includes(k)||s.gift===k){heading.style.cursor='pointer';heading.onclick=()=>play(k)}
-if(s.got.includes(k)||s.gift===k)pic.onclick=()=>play(k)
+{heading.style.cursor='pointer';heading.onclick=()=>play(k)}
+pic.onclick=()=>play(k)
 if(s.links?.[k])add(a,'small','「'+s.links[k].text+'」')
 add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k)){if(k==='garden')add(a,'small','开了 '+s.seeds.length+' 朵花');if(optical(k)){let link=add(a,'a','出处 ↗');link.href=({veil:'https://annex.exploratorium.edu/xref/exhibits/moire_patterns_table.html',shade:'https://www.exploratorium.edu/snacks/colored-shadows',leaf:'https://science.nasa.gov/image-article/apod-2023-october-15-an-eclipse-tree/'})[k];link.target='_blank';link.rel='noreferrer'}}
 const lines=s.log.filter(t=>t.startsWith(names[k]+' · ')).map(t=>t.slice(names[k].length+3))
 if(lines.length){let l=add(a,'details','');add(l,'summary','我留下的话 · '+lines.length);for(let t of lines)add(l,'p',t)}
 }
-if(!cards.length)add(d,'p',s.pending?'小猫出门了，第一封信还在路上。':'小猫还在家。')
+const remaining=['snow','pond','garden','veil','shade','leaf'].filter(k=>!cards.includes(k))
+if(remaining.length){
+const grid=add(d,'section','');grid.className='places'
+add(grid,'h3','还没去过的地方')
+for(const k of remaining){
+const b=add(grid,'button','');b.innerHTML=postcard(k);add(b,'span',names[k]);b.onclick=()=>play(k)
+}
+}
 const earlier=s.log.filter(t=>t&&!Object.values(names).some(n=>t.startsWith(n+' · ')))
 if(earlier.length){let l=add(d,'details','');add(l,'summary','小屋里的话 · '+earlier.length);for(let t of earlier.reverse())add(l,'p',t)}
 $('journal').showModal();$('journal').scrollTop=0}
