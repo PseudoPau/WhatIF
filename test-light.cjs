@@ -1,9 +1,9 @@
 const vm=require('vm'),assert=require('assert')
 let mem={},run=()=>{let els={},timer;class E{constructor(){this.children=[];this.contentWindow={postMessage:x=>this.msg=x}}append(b){this.children.push(b)}replaceChildren(){this.children=[]}close(){}showModal(){}focus(){}setAttribute(){}style={setProperty(){}}}
 let $=k=>els[k]??=new E(),input=$('input');input.form=new E()
-let c={crypto,TripAPI:require('./trip-api.js'),document:{getElementById:$,querySelector:()=>input,createElement:()=>new E()},localStorage:{getItem:k=>mem[k]||null,setItem:(k,v)=>mem[k]=v},location:{search:'?trip=light'},setTimeout:f=>timer=f,clearTimeout:f=>{if(f===timer)timer=null}}
+let c={crypto,TripAPI:require('./trip-api.js'),document:{getElementById:$,querySelector:()=>input,createElement:()=>new E()},localStorage:{getItem:k=>mem[k]||null,setItem:(k,v)=>mem[k]=v},location:{search:'?trip=light'},setTimeout:(f,n)=>{if(f.name==='advance')timer=f;return f},clearTimeout:f=>{if(f===timer)timer=null}}
 vm.runInNewContext(require('fs').readFileSync('room.html','utf8').split('<script>')[1].split('</script>')[0],c)
-return {click:k=>$(k).onclick(),send:t=>{input.value=t;input.form.onsubmit({preventDefault(){}})},tick:()=>timer(),$,read:()=>JSON.parse(mem['whatif.light.1'])}}
+return {click:k=>$(k).onclick(),send:t=>{input.value=t;input.form.onsubmit({preventDefault(){}})},tick:()=>timer(),$,read:()=>JSON.parse(mem['whatif.home.3'])}}
 ;(async()=>{
 let a=run()
 for(let k of ['veil','shade','leaf']){
