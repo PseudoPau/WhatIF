@@ -50,7 +50,7 @@
   </footer>
 </div>
 <script>
-const route=new URLSearchParams(location.search).get('mode'),report=x=>parent.postMessage(x,location.origin)
+let route=new URLSearchParams(location.search).get('mode'),report=x=>parent.postMessage(x,location.origin)
 let didRoam=false;
 'use strict';
 (() => {
@@ -250,6 +250,11 @@ function addTrail(){
  while(playerTrail.length&&now-playerTrail[0].t>4.8)playerTrail.shift();
  while(friendTrail.length&&now-friendTrail[0].t>5.4)friendTrail.shift();
 }
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==parent||!['wait','roam','call'].includes(e.data?.route)||route===e.data.route)return
+ route=e.data.route
+ if(stage==='lead'||stage==='turn'){stage='wander';waiting=false;movingTime=0}
+})
 function startLead(){
  stage='turn';stageTime=now;waiting=false;round++;
  let lastP=friend,rev=[];

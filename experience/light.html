@@ -27,17 +27,20 @@ document.body.style.background=k===2?'#303030':'#f4f4f4'
 if(k===2)document.body.style.color='#fff'
 let touched=false
 if(typeof window!=='undefined')window.addEventListener('message',e=>{
- if(e.source!==parent||e.origin!==location.origin||![0,1].includes(e.data?.setting))return
+ if(e.source!==parent||e.origin!==location.origin)return
+ if(Array.isArray(e.data?.point)&&e.data.point.length===2&&e.data.point.every(Number.isFinite)){update(...e.data.point);return}
+ if(![0,1].includes(e.data?.setting))return
  let n=e.data.setting;update(...[[[.55,.45],[.58,.1]],[[.5,.08],[.5,.92]],[[.59,.5],[.97,.5]]][k][n])
 })
 let x=.62,y=.32,w,h,drag=false
 const clamp=n=>Math.max(0,Math.min(1,n))
 function update(a,b){x=clamp(a);y=clamp(b);touched=true;draw();let t=k===2?(Math.abs(x-.5)>.4?'圆圆的太阳':Math.abs(x-.5)<.13?'细细的月牙':'太阳缺了一块'):k===1?(y>.85?'影子合在一起':y<.45?'三道影子分开了':'影子叠在一起'):(Math.abs(y-.5)<.1?'波纹慢慢合拢':'波纹散开了');if(d('#feedback').textContent!==t)d('#feedback').textContent=t}
+function remember(){if(typeof window!=='undefined'&&parent!==window)parent.postMessage({point:[x,y]},location.origin)}
 function point(e){let r=c.getBoundingClientRect();update((e.clientX-r.left)/w,(e.clientY-r.top)/h)}
 c.onpointerdown=e=>{drag=true;c.setPointerCapture(e.pointerId);point(e)}
 c.onpointermove=e=>{if(drag)point(e)}
-c.onpointerup=c.onpointercancel=()=>drag=false
-onkeydown=e=>{if(e.key==='Escape'&&parent!==window){parent.postMessage('return-home',location.origin);return}const v={ArrowRight:[.03,0],ArrowLeft:[-.03,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]}[e.key];if(v){e.preventDefault();update(x+v[0],y+v[1])}}
+c.onpointerup=c.onpointercancel=()=>{drag=false;remember()}
+onkeydown=e=>{if(e.key==='Escape'&&parent!==window){parent.postMessage('return-home',location.origin);return}const v={ArrowRight:[.03,0],ArrowLeft:[-.03,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]}[e.key];if(v){e.preventDefault();update(x+v[0],y+v[1]);remember()}}
 function disk(a,b,r,color){g.beginPath();g.arc(a,b,r,0,2*pi);g.fillStyle=color;g.fill()}
 function cat(a,b,z,color){
 g.save();g.translate(a,b);g.scale(z,z);g.fillStyle=g.strokeStyle=color;g.lineWidth=13;g.lineCap='round'

@@ -129,7 +129,7 @@ leaf:['榆树底下','今天太阳缺了一小口。树下每一枚光斑，也�
 snow:['松林边','昨晚下了好大的雪。我走了半天，才发现一直在跟着自己的脚印。','#bfdae0','#fffbef','<path d="M0 93Q90 45 170 93T360 77V150H0" fill="#fff"/><path d="M0 102L40 22L80 102M50 98L86 45L122 98" fill="#49726a"/><path d="M270 95Q149 92 145 150" stroke="#889dab" stroke-width="5" stroke-dasharray="3 10" fill="none"/>'],
 pond:['芦苇湾','有一颗星星跟着我游了好远。我一伸爪子，它就碎了。','#243751','#477081','<circle cx="80" cy="36" r="19" fill="#ffe6a4"/><path d="M51 87h58m-47 9h42m-34 10h19m-14 12h12" stroke="#ffdf96" stroke-width="3"/><ellipse cx="272" cy="110" rx="65" ry="10" fill="none" stroke="#afcecf"/>'],
 garden:['篱笆那头','钻出去的时候明明只有我一个。回家一数，尾巴上还挂着三颗种子。','#e9c892','#889c61','<path d="M0 80Q130 25 360 100V150H0" fill="#668558"/>'+Array.from({length:17},(_,i)=>'<text x="'+i*21+'" y="'+(76+i*29%70)+'" fill="'+(i%2?'#fff0a7':'#ffbcab')+'" font-size="23">✿</text>').join('')]}
-let clock,busy=false
+let clock,busy=false,replay=false
 function schedule(){
 clearTimeout(clock)
 if(s.gift||(!s.pending&&s.got.length>=6))return
@@ -143,14 +143,14 @@ let choices=['snow','pond','garden','veil','shade','leaf'].filter(k=>!s.got.incl
 if(!choices.length)return
 busy=true;$('next').disabled=true
 const cursor=s.log.length
-const q={id:s.requestId||(s.requestId=crypto.randomUUID()),previous:s.last||s.got.at(-1)||null,available:choices,notes:(s.responses||[]).slice(-4)}
+const q={id:s.requestId||(s.requestId=crypto.randomUUID()),previous:s.from||s.last||s.got.at(-1)||null,available:choices,notes:(s.responses||[]).slice(-4)}
 save()
 const remote=['localhost','127.0.0.1'].includes(location.hostname)&&location.search==='?api=local'
 const plan=await TripAPI.plan(q,remote?TripAPI.http:TripAPI.mock)
 busy=false
 if(active||$('menu').open||$('journal').open||(!input.form.hidden&&!$('chat').hidden)||s.log.length!==cursor){s.requestId=null;schedule();return}
-if(s.last&&q.notes.length){s.links??={};s.links[plan.gift]={from:s.last,text:q.notes.at(-1)}}
-s.responses=[];s.cursor=cursor;s.requestId=null;s.plans??={};s.plans[plan.gift]=plan
+if(q.previous&&q.notes.length){s.links??={};s.links[plan.gift]={from:q.previous,text:q.notes.at(-1)}}
+s.from=null;s.responses=[];s.cursor=cursor;s.requestId=null;s.plans??={};s.plans[plan.gift]=plan
 if(plan.mode)s.mode=plan.mode
 s.pending=plan.gift;s.due+=4500;home();if(s.due>Date.now()){say('我出门啦。',false);timer=setTimeout(hide,1800)}
 }else if(!s.sent){s.sent=true;s.due+=6000;home()}
@@ -158,34 +158,38 @@ else{s.gift=s.pending;s.pending='';s.sent=false;s.due=0;home();if(s.last){say('�
 schedule()}
 function play(k){clearTimeout(clock);$('next').disabled=true;
 hide();active=k;$('journal').close();$('room').hidden=true;$('back').hidden=$('talk').hidden=$('work').hidden=false
-if(!s.got.includes(k))s.got.push(k);s.last=k
+replay=s.got.includes(k)
+if(!replay){s.got.push(k);s.last=k}
+s.opened=k
 if(s.gift===k)s.gift=s.queue?.shift()||''
 save();let w=$('work');w.replaceChildren()
-if(k==='garden'){let soil=document.createElement('div');soil.id='soil';w.append(soil)
+if(k==='garden'){s.petals??=Object.fromEntries(s.seeds.map(i=>[i,s.color]));let soil=document.createElement('div');soil.id='soil';w.append(soil)
 for(let i=0;i<24;i++){let b=document.createElement('button');b.textContent='·';b.setAttribute('aria-label','种花 '+(i+1));soil.append(b)
-function bloom(){b.textContent=['✿','❀','✽'][i%3];b.style.setProperty('--petal',s.color);b.disabled=true}
-if(s.seeds.includes(i))bloom();b.onclick=()=>{if(!s.seeds.includes(i))s.seeds.push(i);bloom();save()}}
-}else{let f=document.createElement('iframe');f.title=names[k];if(optical(k))f.onload=()=>{if(s.settings?.[k]!=null)f.contentWindow.postMessage({setting:s.settings[k]},location.origin)};f.src=optical(k)?'experience/light.html?v=4#'+k:k==='pond'?'experience/tandem-room.html?mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f);f.focus?.()}}
+function bloom(){b.textContent=['✿','❀','✽'][i%3];b.style.setProperty('--petal',s.petals[i]||s.color);b.disabled=true}
+if(s.seeds.includes(i))bloom();b.onclick=()=>{if(!s.seeds.includes(i))s.seeds.push(i);s.petals[i]=s.color;bloom();save()}}
+}else{let f=document.createElement('iframe');f.title=names[k];if(optical(k))f.onload=()=>{if(s.points?.[k])f.contentWindow.postMessage({point:s.points[k]},location.origin);else if(s.settings?.[k]!=null)f.contentWindow.postMessage({setting:s.settings[k]},location.origin)};f.src=optical(k)?'experience/light.html?v=5#'+k:k==='pond'?'experience/tandem-room.html?v=2&mode='+s.mode:'experience/snow-room.html?weather='+s.weather;w.append(f);f.focus?.()}}
 function chat(){if(!$('chat').hidden&&!input.form.hidden){hide();return}
 say(active?({veil:'波浪要宽一点，还是密一点？',shade:'影子要分开，还是靠近？',leaf:'想看月牙，还是圆太阳？',snow:'雪还要再大一点吗？',pond:'要我等你，还是各走各的？',garden:'要不要换个花色？我喜欢粉色。'})[active]:s.gift?'包裹在桌上，拆开看看吧。':s.last==='snow'&&!s.got.includes('pond')?'刚才在雪地里，你留意到了什么？':s.log.length?'今天过得怎么样？':'你好呀，我正准备出门呢。');input.focus()}
 function send(t){
-s.log.push((active?names[active]:'小屋')+' · '+t);save()
-let mode=/叫|喊|呼唤|回应/.test(t)?'call':/各走|分开|绕|自己走|自由/.test(t)?'roam':/等|慢|带路/.test(t)?'wait':''
+const owner=active||s.last
+
+s.log.push((owner?names[owner]:'小屋')+' · '+t);save()
+let mode=/别等|不用等|各走|分开|绕|自己走|自由|跑远|走远/.test(t)?'roam':/叫|喊|呼唤|回应/.test(t)?'call':/等|慢|带路/.test(t)?'wait':''
 if(active){
 let msg=''
 if(optical(active)){
 const pair={veil:[/宽|稀/,/密|窄/],shade:[/分开|远/,/近|合/],leaf:[/月牙|弯/,/圆|满/]}[active]
 let v=pair.findIndex(r=>r.test(t))
-if(v>=0){s.settings??={};s.settings[active]=v;save();$('work').children[0].contentWindow.postMessage({setting:v},location.origin);say('这样呢？',false);timer=setTimeout(hide,1800);return}
+if(v>=0){s.settings??={};s.settings[active]=v;if(s.points)delete s.points[active];save();$('work').children[0].contentWindow.postMessage({setting:v},location.origin);say('这样呢？',false);timer=setTimeout(hide,1800);return}
 }
-if(active==='snow'&&/雪|下大|下小/.test(t)&&/大|多|密|小|少|停|轻/.test(t)){s.weather=/停/.test(t)?'off':/小|少|轻/.test(t)?'soft':'heavy';msg='看看现在的雪。'}
+if(active==='snow'&&/停雪|雪停|雪.{0,3}停[下吧了]|停止下雪|别下雪|不下雪|雪.{0,3}[大小多少密轻]|[大小]雪|下[大小]|[大小]一点/.test(t)&&!/停下来等/.test(t)){s.weather=/停|别下|不下/.test(t)?'off':/小|少|轻/.test(t)?'soft':'heavy';msg='看看现在的雪。'}
 if(active==='pond'&&mode){s.mode=mode;msg=({wait:'我到前面等你。',call:'轻点水面叫我吧。',roam:'咱们各走一小段。'})[mode]}
-if(active==='garden'&&/粉|白|黄|紫/.test(t)){s.color=/粉/.test(t)?'#ffacc2':/白/.test(t)?'#fff':/紫/.test(t)?'#d7b6ff':'#ffda86';msg='下一朵也开这个颜色。'}
-if(msg){if(active==='snow'){save();$('work').children[0].contentWindow.postMessage(s.weather,location.origin)}else play(active);say(msg,false);timer=setTimeout(hide,2200)}else respond(t)
+if(active==='garden'&&/粉|白|黄|紫/.test(t)){s.color=/粉/.test(t)?'#ffacc2':/白/.test(t)?'#fff':/紫/.test(t)?'#d7b6ff':'#ffda86';msg='下一朵就开这个颜色。'}
+if(msg){if(active==='snow'){save();$('work').children[0].contentWindow.postMessage(s.weather,location.origin)}else{save();if(active==='pond')$('work').children[0].contentWindow.postMessage({route:s.mode},location.origin)}say(msg,false);timer=setTimeout(hide,2200)}else respond(t)
 return}
 respond(t)}
 function respond(t){
-s.responses??=[];s.responses.push(t)
+s.responses??=[];s.responses.push(t);s.from=active||s.last||null
 save();say(/雪|冬天/.test(t)?'我想起了松林那边的雪。':/各走|跑远|分开|别等|不用等/.test(t)?'好呀，我们可以分头走走。':/叫|呼唤/.test(t)?'隔得远了，试着叫我一声。':'这句话我留在手账里了。',false);timer=setTimeout(hide,2700)}
 input.form.onsubmit=e=>{e.preventDefault();let t=input.value.trim();if(t){input.value='';send(t)}}
 $('talk').innerHTML=$('cat').innerHTML
@@ -194,8 +198,8 @@ $('cat').onpointerdown=e=>{skip=false;drag=[e.clientX,e.clientY];$('cat').setPoi
 $('cat').onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>22){drag=null;skip=true;if(!s.pending)hide()}}
 $('cat').onpointerup=$('cat').onpointercancel=()=>drag=null
 $('talk').onclick=chat;$('gift').onclick=()=>play(s.gift)
-$('back').onclick=()=>{let k=active;home();schedule();target?.focus?.()
-if(!s.pending&&!s.gift&&!s.responses?.length&&s.got.length<6&&!s.asked?.[k]){
+$('back').onclick=()=>{let k=active;s.opened=null;home();schedule();target?.focus?.()
+if(!replay&&!s.pending&&!s.gift&&!s.responses?.length&&s.got.length<6&&!s.asked?.[k]){
 s.asked??={};s.asked[k]=true;save();say(({snow:'刚才在雪里，你有没有回头看我？',veil:'你也看见窗上的浪了吗？',shade:'你数到了几条尾巴？',leaf:'你想把哪一枚月牙带回家？',garden:'下次想去哪儿找种子？',pond:'刚才在水上，你更喜欢怎么走？'})[k],false);timer=setTimeout(hide,4400)}}
 function journal(){
 hide();let d=$('entries');d.replaceChildren()
@@ -208,9 +212,12 @@ add(pic,'strong',place+(s.got.includes(k)?'　↗':s.gift===k?'　·　已到家
 if(s.got.includes(k)||s.gift===k)pic.onclick=()=>play(k)
 if(s.links?.[k])add(a,'small',names[s.links[k].from]+'之后，你写下「'+s.links[k].text+'」')
 add(a,'p',s.plans?.[k]?.letter||note);if(s.got.includes(k)){add(a,'small',names[k]+(k==='garden'?'　·　开了 '+s.seeds.length+' 朵花':''));if(optical(k)){let link=add(a,'a','出处 ↗');link.href=({veil:'https://annex.exploratorium.edu/xref/exhibits/moire_patterns_table.html',shade:'https://www.exploratorium.edu/snacks/colored-shadows',leaf:'https://science.nasa.gov/image-article/apod-2023-october-15-an-eclipse-tree/'})[k];link.target='_blank';link.rel='noreferrer'}}
+const lines=s.log.filter(t=>t.startsWith(names[k]+' · ')).map(t=>t.slice(names[k].length+3))
+if(lines.length){let l=add(a,'details','');add(l,'summary','我留下的话 · '+lines.length);for(let t of lines)add(l,'p',t)}
 }
 if(!cards.length)add(d,'p',s.pending?'小猫出门了，第一封信还在路上。':'小猫还在家。')
-if(s.log.length){let l=add(d,'details','');add(l,'summary','我留下的话 · '+s.log.length);for(let t of s.log.slice().reverse())add(l,'p',t)}
+const earlier=s.log.filter(t=>t&&!Object.values(names).some(n=>t.startsWith(n+' · ')))
+if(earlier.length){let l=add(d,'details','');add(l,'summary','小屋里的话 · '+earlier.length);for(let t of earlier.reverse())add(l,'p',t)}
 $('journal').showModal();$('journal').scrollTop=0}
 $('mail').onclick=$('book').onclick=journal
 $('close').onclick=()=>$('journal').close()
@@ -218,7 +225,9 @@ $('next').onclick=()=>{$('menu').open=false;if(active||s.gift)return;hide();clea
 $('reset').onclick=()=>{if(confirm('清空这台设备上的小屋和手账？')){try{localStorage.removeItem(key);for(let k of ['whatif.room.v1','whatif.cabin.2','whatif.light.1'])localStorage.removeItem(k)}catch{}location.reload()}}
 $('room').onclick=e=>{if(!e.target.closest('button')&&!s.pending)hide()}
 onkeydown=e=>{if(e.key==='Escape'&&!$('chat').hidden)$('dismiss').onclick()}
-if(typeof window!=='undefined')window.addEventListener('message',e=>{if(active&&e.source===$('work').querySelector('iframe')?.contentWindow&&e.origin===location.origin&&e.data==='return-home')$('back').click()})
-s.cursor??=s.log.length;home();schedule()
+if(typeof window!=='undefined')window.addEventListener('message',e=>{if(!active||e.source!==$('work').querySelector('iframe')?.contentWindow||e.origin!==location.origin)return
+if(e.data==='return-home')$('back').click()
+else if(optical(active)&&Array.isArray(e.data?.point)&&e.data.point.length===2&&e.data.point.every(n=>Number.isFinite(n)&&n>=0&&n<=1)){s.points??={};s.points[active]=e.data.point;save()}})
+s.cursor??=s.log.length;home();if(s.opened&&s.got.includes(s.opened)){play(s.opened);replay=s.opened!==s.last}else schedule()
 if(!s.met){s.met=true;save();say(s.gift?'我带了件东西回来，放桌上啦。':'你好呀。我正要出门，回来再见。',false);timer=setTimeout(hide,3400)}
 </script></html>
