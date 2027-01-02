@@ -42,7 +42,7 @@ c.onpointermove=e=>{if(drag)point(e)}
 c.onpointerup=c.onpointercancel=()=>{drag=false;remember()}
 onkeydown=e=>{if(e.key==='Escape'&&parent!==window){parent.postMessage('return-home',location.origin);return}const v={ArrowRight:[.03,0],ArrowLeft:[-.03,0],ArrowUp:[0,-.04],ArrowDown:[0,.04]}[e.key];if(v){e.preventDefault();update(x+v[0],y+v[1]);remember()}}
 function disk(a,b,r,color){g.beginPath();g.arc(a,b,r,0,2*pi);g.fillStyle=color;g.fill()}
-const doodleParts=[["M98 142Q48 158 45 118Q44 106 32 110","none"],["M104 149L102 179L90 181M147 151L150 180L163 178","none"],["M99 101L90 153Q124 157 159 152L152 100Z","#fffdf6"],["M98 114L61 132M153 113L184 99","none"],["M90 96L157 94L158 113L98 117L72 133L65 116L88 108Z","#ef573d"],["M65 85L68 19L102 42Q126 39 151 41L178 15L184 87Q184 105 130 106Q62 109 65 85Z","#fffdf6"],["M101 68l0 6M149 67l0 6M118 83q4 6 8 0q4 6 8-1M77 78l-25 -4M77 86l-22 4M172 77l23 -5M173 85l22 4","none"]]
+const doodleParts=[["M98 142Q48 158 45 118Q44 106 32 110","none"],["M104 149L102 179L90 181M147 151L150 180L163 178","none"],["M99 101L90 153Q124 157 159 152L152 100Z","#fffdf6"],["M96 123L75 143M155 123Q182 130 187 111","none"],["M90 96L157 94L158 113L98 117L72 133L65 116L88 108Z","#ef573d"],["M65 85L68 19L102 42Q126 39 151 41L178 15L184 87Q184 105 130 106Q62 109 65 85Z","#fffdf6"],["M101 68l0 6M149 67l0 6M118 83q4 6 8 0q4 6 8-1M77 78l-25 -4M77 86l-22 4M172 77l23 -5M173 85l22 4","none"]]
 function doodle(g,x,y,z,phase=0,flip=false,human=false,shadow=''){
 if(typeof Path2D==='undefined')return
 g.save();g.translate(x,y);g.scale(flip?-z:z,z);g.translate(-124,-181);g.lineJoin=g.lineCap='round';g.strokeStyle=shadow||'#292925'
