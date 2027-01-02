@@ -14,7 +14,7 @@ main,#work,iframe{position:absolute;inset:0;width:100%;height:100%;overflow:hidd
 #room button{min-width:46px;min-height:46px}#room button svg{height:auto}
 #guide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html,body{height:100%;background:#e8e8e8}
-main,dialog{filter:grayscale(1)}
+
 #room{top:48%}#talk{width:58px;bottom:15px;right:14px}
 #gift{animation:none;filter:drop-shadow(0 4px 2px #2223)}
 #gift .lid{transform-origin:10px 46px;transform:rotate(-4deg);animation:peek 2.6s 1}
@@ -32,34 +32,58 @@ main,dialog{filter:grayscale(1)}
 #room svg[aria-hidden=true]>path[fill="url(#grain)"]{opacity:.3}
 @media(max-height:490px){#chat{bottom:1%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#entries article a{display:inline-block;min-height:44px;padding:10px 12px;text-decoration:underline;color:#444;background:none;font-size:14px}#room button:focus-visible{outline-color:black;outline-offset:4px;box-shadow:0 0 0 8px white}</style>
-<main>
+#entries article a{display:inline-block;min-height:44px;padding:10px 12px;text-decoration:underline;color:#444;background:none;font-size:14px}#room button:focus-visible{outline-color:black;outline-offset:4px;box-shadow:0 0 0 8px white}
+html,body,main{background:#faf9f5;color:#353732}
+.brand{position:absolute;left:clamp(20px,4vw,58px);top:24px;font:600 26px/1.2 Georgia,serif;letter-spacing:-1.3px}
+.brand span{color:#bc604c}
+main:has(#work:not([hidden])) .brand{display:none}
+#menu{right:clamp(16px,4vw,58px);top:18px;background:transparent;box-shadow:none}
+#menu[open]{background:#fffefa;box-shadow:0 6px 34px #352c2419}
+#menu summary{letter-spacing:2px}
+#room{width:min(94vw,820px,122dvh);height:auto;aspect-ratio:800/540;top:51%}
+#room>svg{width:100%;height:auto}
+#cat{left:33%;top:40%;width:31%}
+#book{left:15%;top:67%;width:18%}
+#gift{left:66%;top:63%;width:16%;filter:none}
+#mail{left:43%;top:68%;width:16%;box-shadow:none}
+#mail svg{background:none}
+#book,#mail,#gift{filter:drop-shadow(0 3px 1px #4a403613)}
+#room button:focus-visible{outline-color:#363732}
+#chat{background:#fffefa;border:1px solid #dcd9d0;box-shadow:0 8px 30px #4135260e}
+#chat input{background:#f3f1ea;color:#333}#chat form button{background:#414743}
+#journal{background:#faf9f5;box-shadow:inset 5px 0 #636961}
+#entries article svg{filter:saturate(.55);border-radius:8px}
+@media(max-aspect-ratio:4/5){#room{width:116vw;top:48%}#cat{width:34%;left:31%;top:37%}#book{left:13%;width:20%}#gift{width:18%;left:67%}}
+@media(max-height:480px){.brand{top:14px;font-size:22px}#menu{top:5px}#room{top:53%}}
+</style>
+<main><div class="brand">What If<span>.</span></div>
 <div id="room"><div id="guide" role="status"></div>
-<svg viewBox="0 0 1000 1000" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80bcca"/><stop offset="1" stop-color="#fff2cf"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e4a95f"/><stop offset="1" stop-color="#995536"/></linearGradient><pattern id="grain" width="430" height="58" patternUnits="userSpaceOnUse"><path d="M0 2H430M22 17Q89 11 240 19M290 39H412" fill="none" stroke="#673c25" stroke-opacity=".23" stroke-width="3"/></pattern></defs>
-<rect width="1000" height="1000" fill="#efd6a5"/><path d="M0 0H1000V580H0Z" fill="url(#grain)" opacity=".3"/>
-<rect x="150" y="70" width="700" height="448" rx="17" stroke="#925433" stroke-width="32" fill="url(#sky)"/><circle cx="622" cy="315" r="49" fill="#fff7d8"/>
-<path fill="#69a6aa" d="M165 403H835V508H165Z"/><path fill="#71917b" d="M165 357Q230 328 340 410L165 417M835 372Q755 379 701 415H835"/>
-<path stroke="#fff1cd" stroke-width="4" d="M310 452h85m179-27h100m-77 11h36m-58 12h80m-130 26h93m-39 10h88"/>
-<path d="M368 319q15 -7 24 6 9 -13 24 -9m-81 27q10 -4 17 5 8 -10 17 -6" fill="none" stroke="#495f61" stroke-width="4"/>
-<path stroke="#ad7046" stroke-width="19" d="M260 75V514M742 75V514M150 249H850"/><path stroke="#834a2d" stroke-width="26" d="M117 514H883"/>
-<path fill="#fdf1ca" d="M110 0H328Q292 294 202 379L238 533Q160 560 82 537ZM890 0H672Q708 294 798 379L762 533Q840 560 918 537Z"/>
-<path d="M0 540H1000V1000H0Z" fill="url(#wood)"/><path d="M0 540H1000V1000H0Z" fill="url(#grain)"/>
-<path fill="#fff1aa" opacity=".26" d="M260 540H725L450 960H0Z"/>
-<ellipse cx="486" cy="599" rx="119" ry="18" fill="#56372055"/>
-<g transform="translate(269 505)"><path d="M20 24Q-25 -20 4 -48Q37 -31 20 24M18 18Q28 -41 61 -31Q64 2 18 18" fill="#557555"/><path fill="#b75131" d="M-8 7H48L41 59H0Z"/><path stroke="#e38651" stroke-width="12" d="M-12 9H52"/></g>
+<svg viewBox="0 0 800 540" fill="none" stroke="#66645e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M151 355L153 157C153 70 202 42 278 42L528 44Q650 40 649 156L647 355" fill="#f2f1eb"/>
+<path d="M168 343L170 151Q172 57 270 58L528 60Q632 56 632 151L630 343Z" fill="#fffefa"/>
+<circle cx="513" cy="164" r="42" fill="#f5e8cd" stroke="none"/>
+<path d="M177 252Q258 244 312 252T462 251T623 250M470 273h62m-43 15h55m-332-15h36m-14 11h37m269 15h27" stroke="#b8b8af" stroke-width="2"/>
+<path d="M173 242Q211 213 253 232L286 249H173m455-15q-38-13-91 15h92" fill="#e5e6dd" stroke="#a1a296"/>
+<path d="M262 146q12-4 21 9 6-13 20-14m11-24q9-2 15 6 3-8 12-9"/>
+<path d="M158 189L639 191M383 63L382 342M116 351Q433 346 680 351L681 364L120 365Z" fill="#faf9f5"/>
+<path d="M64 387Q286 382 738 386M87 391h43m524 1h29M39 454l28-36m697 40-22-33M83 506q327 6 646-1" stroke="#b4afa5"/>
+<g transform="translate(194 304)"><path d="M-23 0L-16 44H17L23 1Z" fill="#fffcf1"/><path d="M-26 0H26V8H-26Z" fill="white"/><path d="M0 0Q-5-29 18-61M2-23Q-26-69-42-55Q-36-26 2-23M6-31Q37-67 41-47Q32-26 6-31M13-51Q5-79 23-83Q33-67 13-51" fill="#dce0d4"/></g>
+<g id="tokens"><path id="pine" d="M545 348l14-35 14 35Z" fill="#b6b9ae"/><g id="moon"><path d="M581 348v-30h20v30Z" fill="#eee4d1"/><path d="M584 317v-7h14v7"/></g><path id="bloom" d="M210 233q-21-14-2-17 7-23 13-3 21-4 6 14Z" fill="#efc7ac"/></g>
 </svg>
-<svg style="position:absolute;inset:0;pointer-events:none" viewBox="0 0 1000 1000"><g id="tokens"><g id="pine"><path d="M369 502L385 470L401 502Z" fill="#486448"/><path d="M377 486L385 468L393 486Z" fill="#fff"/></g><g id="moon"><rect x="625" y="466" width="26" height="35" rx="8" fill="#33717a"/><circle cx="638" cy="485" r="8" fill="#ffe095"/><path d="M626 466h24" stroke="#794736" stroke-width="7"/></g><g id="bloom"><path d="M287 520L284 462" stroke="#597643" stroke-width="4"/><text x="266" y="474" font-size="42" fill="#ef906a">✿</text></g></g></svg><button id="cat" aria-label="和小猫说话"><svg viewBox="0 0 200 190">
-<path class="tail" stroke="#302d31" stroke-width="19" fill="none" stroke-linecap="round" d="M137 153Q192 169 181 112"/>
-<ellipse cx="100" cy="130" rx="59" ry="51" fill="#222"/><path d="M72 111L100 161L130 111" fill="#fff3d9"/>
-<path fill="#858585" d="M47 92L150 93L145 118L60 122L29 143L40 119L22 114Z"/>
-<path fill="#302d31" d="M37 55L31 7Q31 0 70 31Q98 22 128 30Q170 -4 169 9L163 56C194 139 6 139 37 55"/>
-<path fill="#b77b69" d="M42 23L60 36L44 44M158 23L140 36L156 44"/>
-<g class="eyes" fill="#fff"><circle cx="69" cy="71" r="13"/><circle cx="131" cy="71" r="13"/><g fill="#28272b"><ellipse cx="70" cy="71" rx="6" ry="11"/><ellipse cx="132" cy="71" rx="6" ry="11"/></g></g>
-<path d="M95 84Q100 80 105 84L100 89Z" fill="#ffb899"/><path d="M91 92Q97 98 100 89Q104 98 109 92M51 84L12 78M53 91L15 96M149 84L188 78M147 91L185 96" fill="none" stroke="#fff1da" stroke-width="2"/>
-<g fill="#fff1da"><ellipse cx="70" cy="172" rx="20" ry="11"/><ellipse cx="130" cy="172" rx="20" ry="11"/></g></svg></button>
-<button id="book" aria-label="打开手账，重玩收到的礼物"><svg viewBox="0 0 140 110"><g transform="rotate(-9 70 55)"><rect x="15" y="14" width="109" height="84" rx="8" fill="#493934"/><rect x="17" y="9" width="104" height="83" rx="6" fill="#fff3cc"/><rect x="12" y="5" width="112" height="80" rx="6" fill="#355c52"/><path stroke="#799383" stroke-width="3" d="M26 6V84"/><text x="74" y="50" text-anchor="middle" fill="#fff" font-size="26">✧</text><path fill="#c64f2d" d="M92 86v19l6 -5 6 5V86Z"/></g></svg></button>
-<button id="mail" hidden aria-label="读小猫寄来的信"><svg viewBox="0 0 120 78"><path d="M0 0L60 48L120 0M0 78L49 39M120 78L71 39" fill="none" stroke="#c29c68" stroke-width="3"/><circle cx="60" cy="46" r="12" fill="#b84430"/></svg></button><button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120"><ellipse cx="57" cy="108" rx="55" ry="9" fill="#45281644"/><rect x="10" y="45" width="100" height="62" rx="6" fill="#fafafa" stroke="#272727" stroke-width="2"/><path d="M60 49V108" stroke="#222" stroke-width="13"/><g class="lid"><rect x="5" y="30" width="110" height="28" rx="5" fill="white" stroke="#272727" stroke-width="2"/><path stroke="#222" stroke-width="13" d="M60 30V58"/><path d="M60 31C9 26 32 -17 60 31C87 -16 107 27 60 31" fill="none" stroke="#222" stroke-width="8"/></g></svg></button></div>
+<button id="cat" aria-label="和小猫说话"><svg viewBox="0 0 240 200" fill="#fffefa" stroke="#363736" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4" aria-hidden="true">
+<ellipse cx="119" cy="176" rx="103" ry="9" fill="#eae7de" stroke="none"/>
+<path d="M73 157C30 172 17 150 25 131C32 114 18 110 13 122C-5 177 35 182 83 171"/>
+<path d="M46 156Q31 104 79 86Q105 74 154 101Q202 114 196 159Q178 181 71 171Q51 172 46 156Z"/>
+<path d="M51 110q9 27 19 26 10-4 3-45M93 89q-2 26 8 28 11-1 13-26" fill="#b8b7ae" stroke="none"/>
+<path d="M90 151C87 173 109 177 135 174Q147 173 143 161M166 156Q184 182 212 170Q222 159 201 153"/>
+<g transform="rotate(6 155 101)"><path d="M104 123Q139 150 197 122L190 143Q153 163 103 139L78 152L86 135L72 128Z" fill="#bc604c"/>
+<path d="M98 85Q98 54 109 25Q115 17 141 46Q157 42 179 47Q207 16 211 29L216 82C240 139 176 145 141 141Q78 134 98 85Z"/>
+<path d="M112 52L116 36L128 48M191 50L204 38L204 57" fill="#e6c4b6" stroke="none"/>
+<path d="M126 98Q133 106 140 98M177 98Q185 105 192 97" fill="none"/>
+<path d="M155 107h7l-3 3Z" fill="#363736" stroke-width="2"/><path d="M151 114q5 5 8-2 3 6 8 1M112 108l-23-4m23 12-21 3m111-12 25-6m-25 13 23 3" fill="none" stroke-width="2.8"/></g></svg></button>
+<button id="book" aria-label="打开手账，重玩收到的礼物"><svg viewBox="0 0 160 120" fill="#fffefa" stroke="#3c3c38" stroke-width="3.4" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-10 80 60)"><path d="M14 83L39 20H145L130 99H17Z" fill="#535955"/><path d="M15 86L35 25H144L130 95H19Q15 95 15 86Z"/><path d="M15 87L32 15H146L129 87Z" fill="#dcdfd5"/><path d="M44 16L28 86M100 92L94 111L104 107L111 112L116 92" fill="#bc604c"/><path d="M74 34H118L113 56H69Z" stroke-width="2"/><path d="M80 45h24" stroke-width="2"/></g></svg></button>
+<button id="mail" hidden aria-label="读小猫寄来的信"><svg viewBox="0 0 120 84" stroke="#383936" stroke-width="3" fill="#fffefa" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="5"/><path d="M4 4L60 49L116 4M4 80L48 40M116 80L72 40" fill="none"/><circle cx="60" cy="46" r="10" fill="#bc604c"/></svg></button>
+<button id="gift" aria-label="拆礼物" hidden><svg viewBox="0 0 120 120" fill="#fffefa" stroke="#323431" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 46L16 105L103 106L105 46Z"/><path d="M53 54L54 105H67V54" fill="#bc604c"/><g class="lid"><path d="M10 37L110 38L111 58L9 57Z"/><path d="M54 37L53 57H67L68 38Z" fill="#bc604c"/><path d="M60 37C7 37 31-13 60 37C87-11 112 35 60 37" fill="#bc604c"/></g></svg></button></div>
 <div id="work" hidden></div><button id="back" title="回家" hidden aria-label="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="talk" hidden aria-label="和小猫说话"></button>
 <details id="menu"><summary aria-label="更多选项">···</summary><a id="series" href="?trip=light">追光记 ↗</a><button id="next">快进到下一件事</button><button id="reset">重新开始</button><a href="./#story" target="_blank">复盘 ↗</a></details>
 <dialog id="journal" aria-label="旅行手账"><button id="close" aria-label="关上手账">×</button><h2>海边小屋 · 旅行手账</h2><div id="entries"></div></dialog>
