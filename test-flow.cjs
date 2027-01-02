@@ -6,10 +6,10 @@ vm.runInNewContext(require('fs').readFileSync('room.html','utf8').split('<script
 return {click:k=>$(k).onclick(),send:t=>{input.value=t;input.form.onsubmit({preventDefault(){}})},tick:()=>timer(),$,read:()=>JSON.parse(mem['whatif.home.3'])}}
 ;(async()=>{
 let a=run();a.click('book')
-const places=()=>a.$('entries').children.find(el=>el.className==='places')
+const places=()=>a.$('places')
 assert.equal(places().children.length,6)
-for(let i=0;i<5;i++){places().children[1].onclick();assert.equal(a.read().gift,'snow');a.click('back');a.click('book')}
-assert(!places());a.click('close');a.click('gift');assert.equal(new Set(a.read().got).size,6)
+for(let i=0;i<5;i++){places().children[i+1].onclick();assert.equal(a.read().gift,'snow');a.click('back');a.click('book')}
+assert.equal(places().children.length,6);a.click('close');a.click('gift');assert.equal(new Set(a.read().got).size,6)
 mem={};a=run();a.click('gift');a.click('back');await a.tick();a.click('book');places().children[1].onclick();assert(!a.read().pending)
 mem={};a=run();for(let i=0;i<6;i++){if(i){await a.tick();assert(a.read().pending);await a.tick();assert(a.read().sent);a.click('mail');a.click('close');await a.tick()}assert(a.read().gift);a.click('gift');a.click('back')}
 assert.equal(new Set(a.read().got).size,6)
