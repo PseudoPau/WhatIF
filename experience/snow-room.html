@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What If · 雪地里的散步</title>
-<style>body{margin:0;background:#f6f3eb;color:#263c60;overflow:hidden}canvas{width:100vw;height:100dvh;touch-action:none;cursor:crosshair}header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;pointer-events:none;font:11px monospace;letter-spacing:2px}header{top:6%}footer{bottom:6%}</style>
+<style>body{margin:0;background:#fffdf7;color:#263c60;overflow:hidden}canvas{width:100vw;height:100dvh;touch-action:none;cursor:crosshair}header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;pointer-events:none;font:11px monospace;letter-spacing:2px}header{top:6%}footer{bottom:6%}</style>
 <canvas aria-label="雪地里的散步"></canvas>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d'),pi=Math.PI,{cos,sin,hypot}=Math;
@@ -13,11 +13,27 @@ function move(o,x,y,v,step,cat){
 let a=Math.atan2(y-o.y,x-o.x),l=Math.min(v,hypot(x-o.x,y-o.y));if(l<.15)return 0;
 o.a=a;o.x+=l*cos(a);o.y+=l*sin(a);o.walk=(o.walk||0)+l
 if(o.walk>=step){o.walk%=step;o.s=-(o.s||1);let k=o.s*(cat?3:5);trail.push({x:o.x-k*sin(a),y:o.y+k*cos(a),a:a+o.s*.11,cat,t})}return l}
+const doodleParts=[["M98 142Q48 158 45 118Q44 106 32 110","none"],["M104 149L102 179L90 181M147 151L150 180L163 178","none"],["M99 101L90 153Q124 157 159 152L152 100Z","#fffdf6"],["M98 114L61 132M153 113L184 99","none"],["M90 96L157 94L158 113L98 117L72 133L65 116L88 108Z","#ef573d"],["M65 85L68 19L102 42Q126 39 151 41L178 15L184 87Q184 105 130 106Q62 109 65 85Z","#fffdf6"],["M101 68l0 6M149 67l0 6M118 83q4 6 8 0q4 6 8-1M77 78l-25 -4M77 86l-22 4M172 77l23 -5M173 85l22 4","none"]]
+function doodle(g,x,y,z,phase=0,flip=false,human=false,shadow=''){
+if(typeof Path2D==='undefined')return
+g.save();g.translate(x,y);g.scale(flip?-z:z,z);g.translate(-124,-181);g.lineJoin=g.lineCap='round';g.strokeStyle=shadow||'#292925'
+for(let i=0;i<7;i++){
+if(human&&!i)continue
+let [d,f]=doodleParts[i]
+if(human&&i===5)d='M72 62C68 -5 178 -4 175 63C176 121 72 119 72 62Z'
+if(human&&i===6)d='M104 55l0 7M142 55l0 7M114 77q9 10 20-1'
+if(human&&(i===2||i===4))f='#589ddb'
+if(i===1)d='M104 150l'+(phase*15)+' 29h-12M147 150l'+(-phase*15)+' 29h13'
+let path=new Path2D(d);g.lineWidth=Math.max(i===6?5:6,1.45/z)
+if(f!=='none'){g.fillStyle=shadow||f;g.fill(path)}g.stroke(path)
+}
+g.restore()}
 function frame(now){
 let dt=Math.min(.045,(now-prev)/1000);prev=now;t+=dt;
-g.clearRect(0,0,w,h);
-g.strokeStyle='#597da22a';g.lineWidth=.7;
-for(let i=0;i<33;i++){g.beginPath();for(let x=-2;x<w+10;x+=8)g.lineTo(x,(i<17?0:h)+(i<17?1:-1)*(i%17*7+26+31*cos(x/w*6+i*.05)+14*sin(x/w*12+i*.13)));g.stroke()}
+g.clearRect(0,0,w,h);g.fillStyle='#cae5ee';g.strokeStyle='#353732';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h*.16);g.quadraticCurveTo(w*.7,h*.07,w*.5,h*.15);g.quadraticCurveTo(w*.23,h*.21,0,h*.13);g.fill();g.stroke()
+for(let i of [.15,.22,.74,.79,.85]){g.save();g.translate(w*i,h*.16+sin(i*89)*15);let z=Math.min(h/800,w/700,1);g.scale(z,z);g.fillStyle='#88af8c';let pine=new Path2D('M0 8V-12M-24 -12L-9 -39H-18L0 -71L18 -39H10L24 -12Z');g.fill(pine);g.stroke(pine);g.restore()}
+g.strokeStyle='#6ca5bf60';g.lineWidth=.7;
+for(let i=0;i<5;i++){g.beginPath();for(let x=-2;x<w+10;x+=8)g.lineTo(x,(i<17?0:h)+(i<17?1:-1)*(i%17*7+26+31*cos(x/w*6+i*.05)+14*sin(x/w*12+i*.13)));g.stroke()}
 g.fillStyle='#43596922';for(let i=0;i<950;i++)oval((i*123.4321)%w,(i*i*2.718)%h,.8,.6)
 g.fillStyle='#6488a94a';for(let i=0;i<(weather==='off'?0:weather==='heavy'?420:48);i++)oval(((i*83+t*14+7*sin(t+i))%w+w)%w,(i*151+t*(45+i%55))%h,1.6,1.6)
 let speed=active?390:Math.max(90,w*.12);
@@ -27,8 +43,8 @@ let back=rest>.55?0:29;
 let n=move(q,p.x+cos(a)*32-back*cos(p.a),p.y+sin(a)*32-back*sin(p.a),(active?355:speed*1.2)*dt,9,true);
 trail=trail.filter(o=>t-o.t<27)
 for(let o of trail)local(o,()=>{g.globalAlpha=.57*Math.min(1,(27-t+o.t)/10);g.fillStyle=o.cat?'#ac5934':'#34577e';if(o.cat){oval(0,0,1.6,2);for(let i=-1;i<=1;i++)oval(2.6,i*1.8,.8,.68)}else{oval(2,0,4,2.6);oval(-3.6,0,1.35,2.3)}})
-g.fillStyle='#193d70';oval(p.x,p.y,5,5);g.strokeStyle='#193d7066';g.beginPath();g.arc(p.x,p.y,9+sin(t*2),0,2*pi);g.stroke()
-local(q,()=>{let curl=!n&&rest>.8;g.fillStyle=g.strokeStyle='#c3532a';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(-6,0);if(curl)g.bezierCurveTo(-13,11,6,14,8,4);else g.bezierCurveTo(-14,0,-15,7*sin(t*5),-21,4*sin(t*5));g.stroke();oval(0,0,9,curl?7:5);g.translate(curl?5:8,curl?4:0);if(curl)g.rotate(2.6);oval(0,0,5,5);for(let i of [-1,1]){g.beginPath();g.moveTo(-3,i*3);g.lineTo(2,i*7);g.lineTo(3,i*2);g.fill()}})
+doodle(g,p.x,p.y,.23,m?sin(t*14):0,cos(p.a)<0,true)
+doodle(g,q.x,q.y,.20,n?sin(t*16):0,cos(q.a)<0)
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script>
